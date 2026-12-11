@@ -726,3 +726,54 @@ select.search{appearance:auto}
 #path .node.lock .n svg{width:28px;height:28px}
 #path .node.lock .n:hover{filter:none;border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
 #path .node.lock .n:active{transform:none}
+/* ===== Điểm nhấn hồng (bổ sung cho đỏ) ===== */
+:root{--pk:light-dark(#ff4f8b,#ff7aa8);--pks:light-dark(#ffe8f0,#3a1f2c)}
+body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e1826) 0%,transparent 60%),radial-gradient(800px 600px at 20% 0%,light-dark(#dcefff,#132038) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.hcard{background:linear-gradient(180deg,#bfe3ff 0%,#e2f0ff 48%,#ffe6ef 100%)!important}
+.htx h1 em{background:linear-gradient(90deg,#e53935 10%,#ff4f8b 90%);-webkit-background-clip:text;background-clip:text}
+.hpill .sl{background:linear-gradient(135deg,#ff4f8b,#e53935)}
+.hgo{box-shadow:0 14px 26px -12px #ff4f8b}
+.snav a[aria-current=page]{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 12%,var(--card)),color-mix(in srgb,var(--pk) 7%,var(--card)))}
+.snav a[aria-current=page]::before{background:linear-gradient(180deg,var(--pk),var(--red))}
+.cbar i{background:linear-gradient(90deg,var(--red),var(--pk))}
+.ucard .av,.logo .lm{box-shadow:0 6px 16px -8px #ff4f8b99}
+.ucard .av{background:linear-gradient(140deg,#ff7aa8,#e53935)}
+.kt.c2{--c:#ff4f8b}
+.more .hz{background:var(--pks);color:var(--pk)}
+.more a:hover{border-color:var(--pk)}
+.hskr .sl{background:linear-gradient(140deg,#ff7aa8,#e53935)}
+.hskr button.on{border-color:var(--pk);box-shadow:0 0 0 3px color-mix(in srgb,var(--pk) 20%,transparent)}
+.promo{background:linear-gradient(160deg,light-dark(#fff0f6,#2c1a26),light-dark(#ffe0ec,#3a1f2c));border-color:light-dark(#ffcfe0,#4a2636)}
+.promo::after{color:var(--pk);opacity:.12}
+.promo b svg{color:var(--pk)}
+.sub a[aria-current=page]{background:linear-gradient(135deg,var(--red),var(--pk));border-color:transparent}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--red),var(--pk))}
+.bookd .more2{background:var(--pks);color:var(--pk)}
+/* ===== Cúp chặng ===== */
+.t-g{--c1:#ffc928;--c2:#ffe27a;--c3:#eda100;--w1:#ffd54a;--w2:#ffb300;--g:#ff8a3d}
+.t-s{--c1:#d5dee8;--c2:#f1f5f9;--c3:#9fadbd;--w1:#e3e9f0;--w2:#b9c5d2;--g:#5b9dff}
+.t-b{--c1:#e9a066;--c2:#f8c99a;--c3:#b4672f;--w1:#f1b47f;--w2:#cf8246;--g:#e5533b}
+.t-l{--c1:light-dark(#e6ebf2,#2a3346);--c2:light-dark(#f1f4f8,#323c52);--c3:light-dark(#d2d9e3,#232b3c);--w1:light-dark(#edf1f6,#2d3649);--w2:light-dark(#dde3ec,#262f41);--g:light-dark(#d2d9e3,#232b3c)}
+.cupn{display:grid;justify-items:center;gap:2px;margin:4px 0 26px;text-align:center;max-width:240px}
+.cupn svg{width:116px;height:116px}
+.cupn.got svg{filter:drop-shadow(0 12px 16px rgba(237,161,0,.35));animation:cupf 3.2s ease-in-out infinite}
+.cupn.t-s.got svg{filter:drop-shadow(0 12px 16px rgba(120,140,170,.35))}
+.cupn.t-b.got svg{filter:drop-shadow(0 12px 16px rgba(180,103,47,.35))}
+.cupn b{font-size:15px}.cupn small{color:var(--mut);font-size:13px}
+.cupn:not(.got) b{color:var(--mut)}
+@keyframes cupf{50%{transform:translateY(-6px)}}
+.cupwin{position:relative;width:240px;height:210px;display:grid;place-items:center;margin-top:6px}
+.cupwin svg{width:190px;height:190px;position:relative;filter:drop-shadow(0 16px 20px rgba(237,161,0,.4));animation:cpop .7s cubic-bezier(.2,1.5,.4,1) both}
+.cupwin .rays{position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--w1) 45%,transparent) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 16s linear infinite}
+.cupwin .sp{position:absolute;left:var(--l);top:var(--t);font-style:normal;font-size:22px;color:var(--w2);animation:tw 1.8s ease-in-out var(--d,0s) infinite}
+@keyframes cpop{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{50%{transform:scale(.5);opacity:.3}}
+.tier{display:inline-block;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--c1) 30%,var(--card));color:var(--c3);border:1px solid color-mix(in srgb,var(--c3) 30%,transparent)}
+.cabrow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}
+.cabrow:first-child{border-top:0}
+.cabcups{display:flex;flex-wrap:wrap;gap:6px}
+.cupc{display:grid;justify-items:center;width:58px}
+.cupc svg{width:54px;height:54px}
+.cupc small{font-size:11.5px;color:var(--mut);font-weight:700;margin-top:-4px}
+.cupc:not(.t-l) svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
