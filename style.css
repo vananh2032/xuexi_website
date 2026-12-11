@@ -720,3 +720,9 @@ select.search{appearance:auto}
 .md .wlist{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .cert .seal3{right:24px}
 .wh .lnk.hz{font-size:18px;font-weight:600}
+/* Nút bài đang khóa: mỏng nhẹ, viền nét đứt, không khối 3D xám */
+#path .node.lock .n{background:var(--card);border:2.5px dashed color-mix(in srgb,var(--mut) 38%,transparent);color:color-mix(in srgb,var(--mut) 75%,transparent);box-shadow:0 10px 22px -16px #14213d59}
+#path .node.lock .n::before{display:none}
+#path .node.lock .n svg{width:28px;height:28px}
+#path .node.lock .n:hover{filter:none;border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
+#path .node.lock .n:active{transform:none}
