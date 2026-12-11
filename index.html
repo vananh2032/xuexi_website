@@ -289,48 +289,53 @@ body{padding-left:var(--sw)}
 .bookd>summary:hover{border-color:var(--red)}
 .bookd>summary h2{font-size:20px;font-weight:800}.bookd>summary small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .bookd[open]>summary{margin-bottom:14px}.bookd .bkhead{justify-content:flex-end}
+
+.hcard{display:flex;flex-direction:column;container-type:inline-size;min-height:340px;background:radial-gradient(70% 90% at 85% 40%,#e2482f 0%,transparent 70%),linear-gradient(100deg,#4a090c 0%,#741210 38%,#a8180f 70%,#c42a1c 100%)!important;box-shadow:0 30px 60px -30px #8f1610!important}
+.hcard::after{display:none}
+.hcard::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 1.4px) 0 0/22px 22px;-webkit-mask:linear-gradient(90deg,#000,transparent 55%);mask:linear-gradient(90deg,#000,transparent 55%)}
+.hcard .hscene{left:auto;right:0;top:auto;bottom:0;width:64%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 30%);mask:linear-gradient(90deg,transparent 0,#000 30%)}
+.htx{position:relative;max-width:min(480px,58%)}.htx h1{font-size:clamp(30px,3.1vw,42px)}
+.hmeta{gap:8px}
+.hmeta span{padding:8px 14px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff22;backdrop-filter:blur(6px)}
+.hmeta b{font-size:19px}
+.hscene .lan{transform-origin:450px 0}
+@container (max-width:700px){
+ .hcard .hscene{position:relative;order:2;display:block;width:100%;height:min(290px,62cqw);margin-top:-24px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 22%);mask:linear-gradient(180deg,transparent 0,#000 22%)}
+ .htx{max-width:none;padding-bottom:0}
+ .hmeta{display:flex;flex-wrap:wrap}
+}
 @media(max-width:1280px){.dash{grid-template-columns:minmax(0,1fr) 288px}.ktiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1080px){.dash{grid-template-columns:minmax(0,1fr)}.drail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.hskr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.hcard{min-height:440px;border-radius:24px}.hcard::after{background:linear-gradient(180deg,#6e0f0bdd 0%,#6e0f0b80 45%,transparent 70%)}.hcard .hscene{top:auto;height:58%}.hmeta{display:none}.htx{padding-bottom:0}.cont{grid-template-columns:96px minmax(0,1fr)}.cthumb{height:84px}.cgo{grid-column:1/-1;justify-content:center;margin:0}.hmeta{gap:14px}}
+@media(max-width:640px){.hcard{border-radius:24px}.cont{grid-template-columns:96px minmax(0,1fr)}.cthumb{height:84px}.cgo{grid-column:1/-1;justify-content:center;margin:0}.hmeta{gap:14px}}
 @media(max-width:420px){.ktiles{gap:10px}.kt{padding:14px}.hskr{gap:8px}.hskr button{padding:10px}}
 </style>
 <div class="wrap dash">
  <div class="dmain">
   <section class="hcard">
-   <svg class="hscene" viewBox="0 0 700 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+   <svg class="hscene" overflow="visible" viewBox="0 0 480 340" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
  <defs>
-  <radialGradient id="hsun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4d6"/><stop offset=".45" stop-color="#ffc98a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a6b" stop-opacity="0"/></radialGradient>
-  <linearGradient id="hm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a6a"/><stop offset="1" stop-color="#ffc09a"/></linearGradient>
-  <linearGradient id="hm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2403a"/><stop offset="1" stop-color="#e06b52"/></linearGradient>
-  <linearGradient id="hm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1410"/><stop offset="1" stop-color="#8a1a13"/></linearGradient>
-  <linearGradient id="hwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8a8" stop-opacity=".55"/><stop offset="1" stop-color="#a8291d" stop-opacity=".2"/></linearGradient>
-  <linearGradient id="hrock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c100c"/><stop offset="1" stop-color="#3a0806"/></linearGradient>
-  <radialGradient id="hlan" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ffd59a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a5b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hmoon" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff6e2"/><stop offset=".7" stop-color="#ffe2b0"/><stop offset="1" stop-color="#ffc98a"/></radialGradient>
+  <linearGradient id="hfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a81c17"/><stop offset="1" stop-color="#7a1210"/></linearGradient>
+  <linearGradient id="hnear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c0c0b"/><stop offset="1" stop-color="#3d0708"/></linearGradient>
+  <radialGradient id="hlan" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hlb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a3d"/><stop offset=".5" stop-color="#ff4a2e"/><stop offset="1" stop-color="#d1261a"/></linearGradient>
  </defs>
- <circle cx="470" cy="150" r="120" fill="url(#hsun)"/>
- <circle cx="470" cy="150" r="46" fill="#fff1d1" opacity=".9"/>
- <g fill="#fff" opacity=".5"><path d="M120 70h90a16 16 0 0 0 0-32 26 26 0 0 0-48-8 18 18 0 0 0-42 12 14 14 0 0 0 0 28z"/><path d="M560 56h70a12 12 0 0 0 0-24 20 20 0 0 0-36-6 14 14 0 0 0-34 30z" opacity=".8"/></g>
- <g fill="#fff" opacity=".85"><path d="M590 92q6-4 12 0q6-4 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M628 76q4-3 8 0q4-3 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
- <path d="M0 230 Q40 120 70 200 Q95 90 130 190 Q160 130 190 205 Q230 110 262 200 Q300 150 330 212 Q380 120 420 206 Q470 140 520 210 Q560 100 600 200 Q640 130 700 196 V340 H0Z" fill="url(#hm1)" opacity=".75"/>
- <path d="M300 250 Q330 238 352 246 L360 222 L366 222 L370 200 L376 200 L382 222 L388 222 L396 246 Q420 236 450 248 Q480 236 520 244 V340 H300Z" fill="url(#hm2)" opacity=".9"/>
- <g transform="translate(560 120)">
-  <path d="M-6 150V60h12v90z" fill="#4a0c09"/>
-  <g fill="#7a1510"><rect x="-18" y="118" width="36" height="32"/><rect x="-14" y="88" width="28" height="24"/><rect x="-11" y="60" width="22" height="22"/><rect x="-8" y="36" width="16" height="18"/></g>
-  <g fill="#3d0906"><path d="M-34 118Q0 104 34 118L28 112Q0 100-28 112Z"/><path d="M-28 88Q0 76 28 88L23 82Q0 72-23 82Z"/><path d="M-23 60Q0 50 23 60L19 54Q0 46-19 54Z"/><path d="M-18 36Q0 28 18 36L14 30Q0 24-14 30Z"/></g>
-  <path d="M0 4V24" stroke="#3d0906" stroke-width="3"/><circle cx="0" cy="4" r="3" fill="#ffd27a"/>
-  <g fill="#ffd27a" opacity=".95"><rect x="-6" y="126" width="4" height="8" rx="2"/><rect x="2" y="126" width="4" height="8" rx="2"/><rect x="-3" y="94" width="6" height="8" rx="3"/><rect x="-2" y="66" width="4" height="7" rx="2"/></g>
+ <circle cx="300" cy="178" r="170" fill="url(#hglow)"/>
+ <circle cx="300" cy="178" r="118" fill="url(#hmoon)"/>
+ <g fill="#e9a26a" opacity=".35"><circle cx="262" cy="130" r="14"/><circle cx="340" cy="210" r="9"/><circle cx="320" cy="118" r="6"/></g>
+ <g opacity=".5" transform="translate(96 150) scale(.62)" fill="#6e1010">
+  <path d="M-5 190V40h10v150z"/><rect x="-16" y="150" width="32" height="40"/><rect x="-13" y="112" width="26" height="30"/><rect x="-10" y="78" width="20" height="28"/><rect x="-8" y="48" width="16" height="24"/>
+  <path d="M-36 150Q0 132 36 150L30 142Q0 128-30 142ZM-30 112Q0 96 30 112L25 104Q0 92-25 104ZM-25 78Q0 64 25 78L20 70Q0 60-20 70ZM-20 48Q0 36 20 48L16 40Q0 32-16 40Z"/><path d="M0 8v30" stroke="#6e1010" stroke-width="4"/>
  </g>
- <path d="M440 340 Q470 250 520 262 Q560 236 600 258 Q650 230 700 250 V340Z" fill="url(#hm3)"/>
- <rect x="0" y="282" width="700" height="58" fill="url(#hwater)"/>
- <g stroke="#fff" stroke-linecap="round" opacity=".45"><path d="M40 300h60M150 312h40M70 324h80M230 304h50" stroke-width="2"/></g>
- <path d="M300 340 Q320 268 380 262 Q430 248 470 268 Q520 262 540 340Z" fill="url(#hrock)"/>
- <path d="M330 300 Q380 280 440 286" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none"/>
+ <path d="M-480 250Q-380 214-300 240Q-200 204-120 236Q-60 216 0 262Q50 214 96 240Q140 200 190 236Q240 212 290 240Q350 206 410 236Q450 220 480 230Q560 210 640 240V340H-480Z" fill="url(#hfar)"/>
+ <path d="M-480 296Q-400 270-320 290Q-240 266-160 288Q-80 268 0 300Q80 270 160 290Q230 262 300 286Q380 262 480 284Q560 270 640 290V340H-480Z" fill="url(#hnear)"/>
+ <ellipse cx="300" cy="304" rx="120" ry="16" fill="#000" opacity=".22"/>
+ <use class="drag" href="#mascot" x="168" y="74" width="264" height="264"/>
  <g class="lan">
-  <g transform="translate(650 -10)"><path d="M0 0v54" stroke="#ffe1a8" stroke-opacity=".6" stroke-width="1.5"/><circle cx="0" cy="74" r="34" fill="url(#hlan)"/><rect x="-7" y="52" width="14" height="5" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="74" rx="17" ry="19" fill="#e8493a"/><path d="M-9 74a9 19 0 0 0 18 0a9 19 0 0 0-18 0" fill="none" stroke="#ffb36b" stroke-width="1.5"/><rect x="-7" y="91" width="14" height="5" rx="2" fill="#ffcf6b"/><path d="M0 96v16" stroke="#ffcf6b" stroke-width="2"/></g>
-  <g transform="translate(686 -10) scale(.62)"><path d="M0 0v40" stroke="#ffe1a8" stroke-opacity=".6" stroke-width="1.5"/><circle cx="0" cy="60" r="34" fill="url(#hlan)"/><rect x="-7" y="38" width="14" height="5" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="60" rx="17" ry="19" fill="#e8493a"/><path d="M-9 60a9 19 0 0 0 18 0a9 19 0 0 0-18 0" fill="none" stroke="#ffb36b" stroke-width="1.5"/><rect x="-7" y="77" width="14" height="5" rx="2" fill="#ffcf6b"/><path d="M0 82v14" stroke="#ffcf6b" stroke-width="2"/></g>
+  <g transform="translate(430 -6)"><path d="M0 0v50" stroke="#ffe1a8" stroke-opacity=".7" stroke-width="1.5"/><circle cx="0" cy="72" r="38" fill="url(#hlan)"/><rect x="-8" y="48" width="16" height="6" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="72" rx="20" ry="22" fill="url(#hlb)"/><path d="M-10 72a10 22 0 0 0 20 0a10 22 0 0 0-20 0" fill="none" stroke="#ffd08a" stroke-opacity=".8" stroke-width="1.5"/><rect x="-8" y="91" width="16" height="6" rx="2" fill="#ffcf6b"/><path d="M0 97v18" stroke="#ffcf6b" stroke-width="2.5"/></g>
+  <g transform="translate(468 -6) scale(.6)"><path d="M0 0v40" stroke="#ffe1a8" stroke-opacity=".7" stroke-width="1.5"/><circle cx="0" cy="62" r="38" fill="url(#hlan)"/><rect x="-8" y="38" width="16" height="6" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="62" rx="20" ry="22" fill="url(#hlb)"/><rect x="-8" y="81" width="16" height="6" rx="2" fill="#ffcf6b"/><path d="M0 87v16" stroke="#ffcf6b" stroke-width="2.5"/></g>
  </g>
- <g class="float" font-family="Noto Sans SC,sans-serif" font-weight="700" fill="#fff"><text x="250" y="110" font-size="30" opacity=".35">学</text><text x="640" y="230" font-size="24" opacity=".3">龙</text><text x="200" y="200" font-size="20" opacity=".25">你好</text></g>
- <use class="drag" href="#mascot" x="300" y="120" width="210" height="210"/>
 </svg>
    <div class="htx">
     <a class="hpill" href="#bai-hoc"><span class="sl">中</span>Đang học <b id="sLv">HSK 1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
