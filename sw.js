@@ -1,7 +1,7 @@
 /* Service worker: cho phép mở trang khi mất mạng và cài như ứng dụng.
    Tệp của trang: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu.
    Font, Hanzi Writer, dữ liệu nét chữ: dùng bản đã lưu, cập nhật ngầm. */
-const V = 'xuexi-v2', RT = 'xuexi-rt';
+const V = 'xuexi-v3', RT = 'xuexi-rt';
 const SHELL = ['./', 'index.html', 'style.css', 'data.js', 'config.js', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
