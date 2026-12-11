@@ -38,75 +38,113 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid color
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:18px;margin-right:auto}
-.seal{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--red);color:#fff;font-size:24px;font-weight:700;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px #ffffff55}
-.lv{display:flex;gap:6px}
-.lv button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
-.lv button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips{display:flex;gap:8px;font-size:14px;font-weight:600}
-.chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.chip b{color:var(--red)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
-.tabs a{flex:none;display:flex;align-items:center;gap:7px;padding:10px 14px 12px;text-decoration:none;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs a .hz{font-size:18px;color:var(--ink)}
-.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
-.tabs a:hover{color:var(--ink)}
-.sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px 10px;border-top:1px solid var(--line)}
-.sub a{flex:none;padding:7px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:var(--soft)}
-.sub a[aria-current=page]{background:var(--red);color:#fff}
-.mute{border:0;min-height:32px}
-.mute svg{width:16px;height:16px}
-.mute[aria-pressed=false]{opacity:.6}
-.chip.acc{text-decoration:none;color:var(--ink)}
-.chip .av{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+:root{--sw:256px;--hh:76px}
+.sbar{position:fixed;inset:0 auto 0 0;width:var(--sw);z-index:30;display:flex;flex-direction:column;gap:6px;padding:20px 16px 16px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:0 6px 18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.logo .lm{width:50px;height:50px;flex:none;border-radius:16px;background:linear-gradient(150deg,#fff3e0,#ffd9c2);display:grid;place-items:center;box-shadow:0 6px 16px -8px #e8493a99}
+.logo .lm svg{width:46px;height:46px}
+.logo b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.logo small{display:block;font:700 16px/1.1 "Dancing Script",cursive;color:var(--acc);margin-top:2px}
+.snav{display:flex;flex-direction:column;gap:3px}
+.snav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;position:relative;transition:background .15s,color .15s}
+.snav a svg{width:21px;height:21px;flex:none}
+.snav a:hover{background:var(--soft);color:var(--ink)}
+.snav a[aria-current=page]{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,var(--card)),color-mix(in srgb,var(--red) 4%,var(--card)));color:var(--red)}
+.snav a[aria-current=page]::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+.snav .hzt{margin-left:auto;font:500 15px "Noto Serif SC",serif;opacity:.45}
+.promo{margin-top:auto;position:relative;overflow:hidden;border-radius:20px;padding:16px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#ff9b6b 0%,transparent 55%),linear-gradient(150deg,#3156d6,#1c2f86);box-shadow:0 14px 30px -16px #1c2f86}
+.promo::after{content:"考";position:absolute;right:-6px;bottom:-26px;font:700 96px/1 "Noto Serif SC",serif;opacity:.12}
+.promo b{display:flex;align-items:center;gap:8px;font-size:15px}.promo b svg{width:20px;height:20px;flex:none}
+.promo p{margin:6px 0 12px;font-size:13px;line-height:1.45;opacity:.88}
+.promo a{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:6px;min-height:40px;border-radius:12px;background:#fff;color:#1c2f86;font-weight:800;font-size:14px;text-decoration:none}
+.promo a svg{width:16px;height:16px}
+.ucard{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.ucard .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,#ff8a5b,#e8493a)}
+.ucard b{display:block;font-size:15px;line-height:1.2}.ucard small{color:var(--mut);font-size:12.5px}
+.ucard>svg{width:20px;height:20px;margin-left:auto;color:var(--mut);flex:none}
+.ucard:hover>svg{color:var(--red);transform:rotate(40deg);transition:transform .3s}
+body{padding-left:var(--sw)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tbar{display:flex;align-items:center;gap:12px;min-height:var(--hh);padding-block:12px}
+.tlogo{display:none}
+.tsearch{flex:1;max-width:420px;position:relative}
+.tsearch svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:19px;height:19px;color:var(--mut);pointer-events:none}
+.tsearch input{width:100%;min-height:46px;padding:0 16px 0 44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;box-shadow:var(--sh1)}
+.tsearch input::placeholder{color:var(--mut)}
+.tsearch input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 16%,transparent)}
+.lv{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1);margin-left:auto}
+.lv button{min-height:36px;padding:0 13px;border-radius:99px;border:0;background:transparent;font-weight:700;font-size:13.5px;color:var(--mut);white-space:nowrap}
+.lv button:hover{color:var(--ink)}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1);font-weight:800;font-size:15px;white-space:nowrap}
+.chip svg{width:22px;height:22px}
+.chip small{font-weight:600;color:var(--mut);font-size:12px}
+.mute{width:44px;padding:0;justify-content:center;color:var(--mut)}
+.mute svg{width:19px;height:19px}
+.mute[aria-pressed=true]{color:var(--red)}
+.sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}
+.sub a{flex:none;padding:8px 16px;border-radius:99px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.sub a:hover{color:var(--ink)}
+.sub a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 14px -6px var(--red)}
 .sub a.mob{display:none}
 @media(min-width:761px){#sub[data-x="1"]{display:none}}
 .bnav{display:none}
+@media(max-width:1180px){.lv button{padding:0 10px}.chip small{display:none}}
+@media(max-width:1080px){:root{--sw:84px}.sbar{padding-inline:12px;align-items:center}.logo{padding:0 0 16px}.logo>span,.snav span,.snav .hzt,.promo,.ucard>span,.ucard>svg{display:none}.ucard{border:0;padding:0;background:none}.snav a{padding:12px}.snav a[aria-current=page]::before{left:-12px}}
 @media(max-width:760px){
-#tabs{display:none}
-.sub a.mob{display:block}
-.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
-.bnav a{display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600}
-.bnav a .hz{font-size:21px;line-height:1;width:46px;height:30px;display:grid;place-items:center;border-radius:99px;color:var(--ink)}
-.bnav a[aria-current=page]{color:var(--red)}
-.bnav a[aria-current=page] .hz{background:var(--soft);color:var(--red)}
-body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
-.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
-.ttop{position:static!important}
-.brand>span:last-child,#muteT,.mute{display:none}
-.bar{gap:8px;padding-block:8px}
-.brand{flex-basis:auto!important;margin-right:auto}
-.lv button{min-height:36px;padding:0 9px;font-size:13px}
-.chips{width:100%;justify-content:space-between}
-.view{padding-top:18px}
-.vh h1{font-size:28px}
+ :root{--sw:0px;--hh:60px}
+ .sbar,.tsearch{display:none}
+ .tlogo{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;color:var(--ink);margin-right:auto}
+ .tlogo svg{width:38px;height:38px}
+ .tbar{gap:8px;flex-wrap:wrap;padding-block:8px}
+ .lv{order:5;width:100%;margin:0}.lv button{flex:1}
+ .chip{min-height:38px;padding:0 10px;font-size:14px}.chip svg{width:19px;height:19px}.mute{width:38px}
+ .sub a.mob{display:block}
+ .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 16px 36px -14px #0f1b3366;padding:6px}
+ .bnav a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;border-radius:16px;text-decoration:none;color:var(--mut);font-size:11.5px;font-weight:700}
+ .bnav a svg{width:22px;height:22px}
+ .bnav a[aria-current=page]{color:var(--red);background:var(--soft)}
+ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .ttop{position:static!important}
+ .view{padding-top:12px}
+ .vh h1{font-size:28px}
 }
 </style>
+<aside class="sbar" aria-label="Thanh bên">
+  <a class="logo" href="#home"><span class="lm"><svg><use href="#mascot"/></svg></span><span><b>Chinh phục<br>tiếng Trung</b><small>by Vân Anh</small></span></a>
+  <nav class="snav" id="tabs" aria-label="Mục chính">
+    <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span><i class="hzt">家</i></a>
+    <a href="#bai-hoc" data-v="bai-hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Bài học</span><i class="hzt">课</i></a>
+    <a href="#tu-vung" data-v="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Kỹ năng</span><i class="hzt">练</i></a>
+    <a href="#ngu-phap" data-v="ngu-phap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span>Ngữ pháp</span><i class="hzt">法</i></a>
+    <a href="#bo-thu" data-v="bo-thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M3 12h18" stroke-dasharray="2 2.6"/></svg><span>Bộ thủ &amp; mẹo</span><i class="hzt">部</i></a>
+    <a href="#tro-choi" data-v="tro-choi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg><span>Trò chơi</span><i class="hzt">玩</i></a>
+    <a href="#kiem-tra" data-v="kiem-tra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Thi thử</span><i class="hzt">考</i></a>
+    <a href="#ho-so" data-v="ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Hồ sơ</span><i class="hzt">我</i></a>
+  </nav>
+  <div class="promo"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Thử sức HSK</b><p>Bài thi thử có tính giờ, chấm điểm từng phần và mở khóa cấp tiếp theo.</p><a href="#kiem-tra">Làm bài thi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <a class="ucard" id="accChip" href="#ho-so"><span class="av" id="accAv">?</span><span><b id="accNm">Khách</b><small id="sideLv">HSK 1 · 0 XP</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></a>
+</aside>
 <header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#home"><span class="seal hz">学</span><span>Chinh phục tiếng Trung</span></a>
+  <div class="wrap tbar">
+    <a class="tlogo" href="#home"><svg><use href="#mascot"/></svg>Chinh phục</a>
+    <form class="tsearch" id="topS" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topQ" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa…" aria-label="Tìm từ vựng"></form>
     <div class="lv" id="lv" role="group" aria-label="Chọn cấp độ">
       <button data-l="1">HSK 1</button><button data-l="2">HSK 2</button><button data-l="3">HSK 3</button><button data-l="4">HSK 4</button>
     </div>
-    <div class="chips"><a class="chip acc" id="accChip" href="#ho-so"><span class="av" id="accAv">?</span><span id="accNm">Khách</span></a><span class="chip"><span>Hôm nay <b id="cToday">0</b>/50 XP</span></span><span class="chip"><span>Chuỗi <b id="cStreak">0</b> ngày</span></span><button class="chip mute" id="mute" aria-pressed="true" aria-label="Âm hiệu trò chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="muteT">Âm hiệu</span></button></div>
+    <div class="chips">
+      <span class="chip" title="Chuỗi ngày học liên tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c4.6 0 7.5-3 7.5-7 0-3.7-2.4-5.9-3.8-8.1-.5 1.8-1.5 2.9-2.7 3.4.4-3.6-1-7-4-9.3.2 3.3-1.6 5.6-3.3 7.8C4.400 11.900 4.500 13.500 4.500 16c0 4 2.900 7 7.500 7z" fill="url(#gfl)"/><path d="M12 22c2.200 0 3.600-1.500 3.600-3.400 0-1.900-1.300-3-2.100-4.300-.4 1-1 1.500-1.700 1.800.1-1.700-.5-3.100-1.700-4.200 0 1.700-.9 2.700-1.600 3.700-.5.700-.4 1.500-.4 2.900C8.100 20.500 9.800 22 12 22z" fill="#ffe27a"/></svg><b id="cStreak">0</b><small>ngày</small></span>
+      <span class="chip" title="XP hôm nay / mục tiêu 50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 9 12 21.5 2 9z" fill="#3f8cff"/><path d="M2 9h20L12 21.5z" fill="#2563eb"/><path d="M8 9 12 3l4 6-4 12.5z" fill="#7fb4ff"/><path d="M6.5 3 8 9H2zM17.5 3 16 9h6z" fill="#a9ccff"/></svg><b id="cToday">0</b><small>/50 XP</small></span>
+      <button class="chip mute" id="mute" aria-pressed="true" aria-label="Âm hiệu trò chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="muteT" hidden>Âm hiệu</span></button>
+    </div>
   </div>
-  <nav class="wrap tabs" id="tabs" aria-label="Mục chính">
-    <a href="#home" data-v="home"><span class="hz">家</span>Trang chủ</a>
-    <a href="#bai-hoc" data-v="bai-hoc"><span class="hz">课</span>Bài học</a>
-    <a href="#tu-vung" data-v="skill"><span class="hz">练</span>Kỹ năng</a>
-    <a href="#ngu-phap" data-v="ngu-phap"><span class="hz">法</span>Ngữ pháp</a>
-    <a href="#bo-thu" data-v="bo-thu"><span class="hz">部</span>Bộ thủ &amp; mẹo</a>
-    <a href="#tro-choi" data-v="tro-choi"><span class="hz">玩</span>Trò chơi</a>
-    <a href="#kiem-tra" data-v="kiem-tra"><span class="hz">考</span>Thi thử</a>
-    <a href="#ho-so" data-v="ho-so"><span class="hz">我</span>Hồ sơ</a>
-  </nav>
   <nav class="wrap sub hide" id="sub" aria-label="Kỹ năng">
     <a href="#phat-am">Phát âm</a><a href="#tu-vung">Từ vựng</a><a href="#nghe">Nghe</a><a href="#noi">Nói</a><a href="#doc">Đọc</a><a href="#viet">Viết</a><a href="#hoi-thoai">Hội thoại</a><a class="mob" href="#ngu-phap">Ngữ pháp</a><a class="mob" href="#bo-thu">Bộ thủ</a><a class="mob" href="#kiem-tra">Thi thử</a>
   </nav>
 </header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gstar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#f29a00"/></linearGradient><symbol id="mascot" viewBox="0 0 120 120">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f0453a"/></linearGradient><linearGradient id="gstar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#f29a00"/></linearGradient><symbol id="mascot" viewBox="0 0 120 120">
   <ellipse cx="60" cy="116" rx="40" ry="4" fill="#000" opacity=".14"/>
   <image href="data:image/webp;base64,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" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMax meet"/>
 </symbol></defs></svg>
@@ -148,104 +186,228 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}.lvrow{grid-template-columns:minmax(0,1fr)}.cell{width:26px;height:26px;font-size:14px}}
 </style>
-<main id="v-home" class="viewbox">
-  <style>
-  .hero{position:relative;overflow:hidden}
-  .hero .hwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding-block:clamp(28px,4vw,52px) 0}
-  .htext{padding-bottom:clamp(24px,3vw,44px)}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-  .btn.big{min-height:52px;padding:0 26px;font-size:17px;border-bottom-width:4px;text-decoration:none;border-radius:14px}
-  .btn.w{background:#fff;color:#b51d15;border-color:#fff;border-bottom-color:#00000030}
-  .btn.o{background:transparent;color:#fff;border-color:#ffffff80}
-  .hstat{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
-  .goal{display:flex;gap:10px;align-items:center;background:#ffffff1f;border-radius:14px;padding:10px 12px}
-  .goal svg{width:46px;height:46px;flex:none}
-  .goal b{display:block;font-size:17px;line-height:1.2}.goal span{font-size:13px;opacity:.9}
-  .hstat .stat b{font-size:clamp(22px,2.4vw,30px)}
-  .hart{align-self:end;height:100%;min-height:300px;position:relative}
-  .hart svg{position:absolute;inset:0;width:100%;height:100%}
-  .sig{position:absolute;top:6px;right:6px;z-index:2;display:grid;place-items:center;align-content:center;width:124px;height:124px;border-radius:50%;background:#fff;color:#e0457b;text-decoration:none;transform:rotate(-8deg);box-shadow:0 0 0 4px #ffffff55,inset 0 0 0 3px #e0457b,inset 0 0 0 6px #fff,inset 0 0 0 7.5px #e0457b;text-align:center;line-height:1}
-  .sig span{font:700 25px/1 "Dancing Script",cursive;white-space:nowrap}
-  .sig small{font-size:9.5px;font-weight:700;margin-top:6px;max-width:80px;line-height:1.15;color:#a8295a}
-  @media(max-width:600px){.sig{width:100px;height:100px}.sig span{font-size:20px}.sig small{font-size:8.5px}}
-  .hart .float{animation:bob 4s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-8px)}}
-  @media(max-width:860px){.hero .hwrap{grid-template-columns:minmax(0,1fr)}.hart{min-height:240px;margin-top:-10px}.htext{padding-bottom:0}}
-  @media(max-width:600px){#muteT{display:none}.chips{gap:6px}.chip{padding:6px 9px}}
-  @media(max-width:600px){.hstat{grid-template-columns:repeat(3,minmax(0,1fr))}.goal{grid-column:1/-1}}
-  </style>
-  <section class="hero">
-    <div class="wrap hwrap">
-      <div class="htext">
-        <h1>Học tiếng Trung như chơi game, từ số 0 đến HSK 4</h1>
-        <p>Bài học 5 phút có tim và sao, trò chơi chữ Hán, ngữ pháp, hội thoại và bài thi thử cho từng cấp. Mỗi từ bạn nhớ được sẽ đóng dấu đỏ vào vở.</p>
-        <div class="cta"><a class="btn w big" href="#bai-hoc" id="heroGo">Học bài tiếp theo</a><a class="btn o big" href="#kiem-tra">Thi thử HSK</a></div>
-        <div class="hstat">
-          <div class="goal"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ffffff38" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 114" transform="rotate(-90 22 22)"/></svg><div><b id="hToday">0 / 50 XP</b><span>mục tiêu hôm nay</span></div></div>
-          <div class="stat"><b id="sLearn">0</b><span>từ đã nhớ</span></div>
-          <div class="stat"><b id="sXp">0</b><span>tổng XP</span></div>
-          <div class="stat"><b id="sLv">HSK 1</b><span>đang học</span></div>
-        </div>
-      </div>
-      <div class="hart"><a class="sig" href="#home" aria-label="Logo Vân Anh"><span>Vân Anh</span><small>Chinh phục tiếng Trung</small></a>
-        <svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMax meet">
-          <circle cx="384" cy="196" r="96" fill="#ffd9a8"/>
-          <circle cx="384" cy="196" r="96" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 9"/>
-          <g fill="#fff" opacity=".32"><rect x="50" y="66" width="120" height="22" rx="11"/><rect x="84" y="50" width="62" height="24" rx="12"/><rect x="420" y="222" width="86" height="18" rx="9"/></g>
-          <path d="M0 262C60 205 110 176 170 214S250 150 320 170 430 118 520 182V380H0Z" fill="#fff" opacity=".1"/>
-          <path d="M0 302C80 252 140 262 200 282S300 232 370 242 470 272 520 256V380H0Z" fill="#fff" opacity=".16"/>
-          <path d="M0 344C120 314 220 334 300 324S450 334 520 318V380H0Z" fill="#000" opacity=".16"/>
-          <g class="float"><g transform="rotate(-8 150 190)"><rect x="86" y="128" width="140" height="140" rx="12" fill="#000" opacity=".18"/><rect x="80" y="120" width="140" height="140" rx="12" fill="#fff"/><g stroke="#c8281f" stroke-opacity=".35" stroke-dasharray="4 4"><line x1="150" y1="128" x2="150" y2="252"/><line x1="88" y1="190" x2="212" y2="190"/><line x1="90" y1="130" x2="210" y2="250"/><line x1="210" y1="130" x2="90" y2="250"/></g><text x="150" y="228" text-anchor="middle" font-size="100" fill="#c8281f" font-family="Noto Serif SC,serif" font-weight="700">学</text></g></g>
-          <g fill="#fff" opacity=".4" font-family="Noto Serif SC,serif" font-weight="700"><text x="34" y="214" font-size="36">你</text><text x="250" y="76" font-size="30">好</text><text x="476" y="92" font-size="28">中</text><text x="250" y="300" font-size="24">文</text></g>
-          <use href="#mascot" x="234" y="62" width="300" height="300"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-  <style>
-.bookd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+<main id="v-home" class="viewbox view">
+<style>
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:24px;align-items:start}
+.dmain{display:flex;flex-direction:column;gap:26px}
+.drail{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(var(--hh) + 8px)}
+.hcard{position:relative;overflow:hidden;border-radius:28px;min-height:330px;color:#fff;background:linear-gradient(170deg,#2b3fb8 0%,#5a5fd6 42%,#b689d6 72%,#ffb48f 100%);box-shadow:0 30px 60px -34px #2b3fb8;isolation:isolate}
+.hcard .hscene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hcard::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#1f2c8fcc 0%,#1f2c8f66 38%,transparent 62%)}
+.htx{padding:clamp(26px,3.4vw,40px);max-width:430px}
+.hpill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:#ffffff26;border:1px solid #ffffff40;backdrop-filter:blur(8px);font-size:13.5px;font-weight:600;color:#fff;text-decoration:none}
+.hpill .sl{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e8493a;font:700 14px "Noto Serif SC",serif}
+.hpill svg{width:15px;height:15px}
+.htx h1{margin-top:18px;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.htx h1 em{font-style:normal;background:linear-gradient(90deg,#ffe08a,#ffb48f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.htx p{margin:12px 0 0;font-size:16.5px;opacity:.9;max-width:34ch}
+.hgo{display:inline-flex;align-items:center;gap:10px;margin-top:24px;min-height:54px;padding:0 10px 0 24px;border-radius:99px;background:#fff;color:#1f2c8f;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 26px -12px #0b1240aa;transition:transform .15s}
+.hgo i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ff8a5b,#e8493a);color:#fff}
+.hgo i svg{width:18px;height:18px}
+.hgo:hover{transform:translateY(-2px)}
+.hmeta{display:flex;gap:18px;margin-top:22px;font-size:13px;opacity:.92}
+.hmeta b{display:block;font-size:22px;line-height:1.1}
+.hscene .float{animation:bob 5s ease-in-out infinite}
+.hscene .drag{animation:bob 4s ease-in-out infinite;transform-origin:center}
+.hscene .lan{animation:sway 6s ease-in-out infinite;transform-origin:670px 0}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes sway{50%{transform:rotate(2.4deg)}}
+.shd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.shd h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.shd a,.shd button{color:var(--red);font-weight:700;font-size:14px;text-decoration:none;background:none;border:0;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2)}
+.cont{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px}
+.cthumb{position:relative;height:104px;border-radius:16px;overflow:hidden}
+.cthumb svg{width:100%;height:100%;display:block}
+.cthumb span{position:absolute;left:8px;top:8px;padding:2px 9px;border-radius:99px;background:#0b1240a6;color:#fff;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
+.cont b{font-size:19px;font-weight:800;display:block;letter-spacing:-.01em}
+.cont small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.cprog{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700;font-size:14px;color:var(--mut)}
+.cbar{flex:1;max-width:280px;height:9px;border-radius:99px;background:var(--soft);overflow:hidden}
+.cbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--red),#7c8cff);transition:width .6s}
+.cgo{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:15.5px;box-shadow:0 12px 22px -12px var(--red);margin-right:8px}
+.cgo svg{width:16px;height:16px}
+.cgo:hover{filter:brightness(1.08)}
+.ktiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kt{--c:#6d5cf6;--t:#f1edff;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(160deg,var(--t),color-mix(in srgb,var(--t) 40%,var(--card)));border:1px solid color-mix(in srgb,var(--c) 16%,transparent);text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+.kt:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px var(--c)}
+.kt .ki{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 10px 18px -10px var(--c)}
+.kt .ki svg{width:23px;height:23px}
+.kt b{font-size:16.5px;display:block}
+.kt small{color:var(--mut);font-size:13px}
+.kt .kx{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--c)}
+.kt .kx svg{width:15px;height:15px}
+.kt .kh{position:absolute;right:10px;top:4px;font:700 46px/1 "Noto Serif SC",serif;color:var(--c);opacity:.12}
+.kt.c2{--c:#f0584c;--t:#ffeeec}.kt.c3{--c:#16a37f;--t:#e5f7f0}.kt.c4{--c:#f59e0b;--t:#fff4e0}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.more a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;transition:border-color .15s}
+.more a:hover{border-color:var(--red)}
+.more .hz{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--red);font-size:18px;flex:none}
+.hskr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hskr button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-align:left;box-shadow:var(--sh1);transition:transform .15s,border-color .15s}
+.hskr button:hover{transform:translateY(-2px);border-color:var(--red)}
+.hskr button.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+.hskr .sl{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;font:700 21px "Noto Serif SC",serif;background:linear-gradient(140deg,#ff8a5b,#e8493a)}
+.hskr .lk .sl{background:var(--line);color:var(--mut)}
+.hskr .ps .sl{background:linear-gradient(140deg,#34d399,#0f9b74)}
+.hskr b{display:block;font-size:15.5px}.hskr small{color:var(--mut);font-size:12.5px}
+.dg{padding:20px}
+.dg h3,.lbm h3,.rw h3{font-size:16.5px;font-weight:800;margin:0}
+.dgr{display:flex;align-items:center;gap:16px;margin-top:14px}
+.ringb{position:relative;width:112px;height:112px;flex:none}
+.ringb svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringb .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center}
+.ringb .in svg{width:22px;height:22px;transform:none}
+.ringb .in b{font-size:18px;line-height:1.1}.ringb .in small{font-size:11.5px;color:var(--mut)}
+#ring{transition:stroke-dasharray .8s}
+.dgm b{display:block;font-size:16px}.dgm span{font-size:13.5px;color:var(--mut)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;text-align:center;font-size:11.5px;color:var(--mut);font-weight:600}
+.wk i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);font-style:normal}
+.wk .on i{background:var(--red);border-color:var(--red);color:#fff}
+.wk .on i::before{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;rotate:-45deg;translate:0 -1px}
+.wk .td{color:var(--ink)}.wk .td i{border-color:var(--red)}
+.lbm{padding:18px 16px}
+.lbm .shd{margin-bottom:6px;padding-inline:4px}
+.lr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-size:14.5px}
+.lr.me{background:var(--soft)}
+.lr .rk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut);flex:none}
+.lr .r1{background:#ffd75e;color:#7a5200}.lr .r2{background:#dfe5ee;color:#4b5563}.lr .r3{background:#ffbf91;color:#8a3b0b}
+.lr .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;color:#fff;background:linear-gradient(140deg,#7c8cff,#3156d6)}
+.lr:nth-child(3n) .av{background:linear-gradient(140deg,#34d399,#0f9b74)}.lr:nth-child(3n+1) .av{background:linear-gradient(140deg,#ffb36b,#e8493a)}
+.lr .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .xp{font-weight:800;font-size:13px;color:var(--mut)}
+.lbm p{margin:6px 6px 2px;font-size:13px;color:var(--mut)}
+.rw{position:relative;overflow:hidden;padding:18px;border-radius:22px;color:#fff;background:radial-gradient(90% 80% at 0% 0%,#ffb36b55,transparent 60%),linear-gradient(150deg,#6d5cf6,#3156d6);box-shadow:0 20px 40px -24px #3156d6}
+.rw .gift{position:absolute;right:-4px;top:-2px;width:92px;height:92px}
+.rw h3{max-width:72%;font-size:15px;font-weight:600;line-height:1.35}
+.rw h3 b{display:block;font-size:18px;font-weight:800;margin-top:2px}
+.rwp{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;font-weight:700}
+.rwp .cbar{background:#ffffff33;max-width:none}.rwp .cbar i{background:linear-gradient(90deg,#ffe08a,#fff)}
+.bookd{margin:0}
+.bookd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px}
 .bookd>summary::-webkit-details-marker{display:none}
 .bookd>summary:hover{border-color:var(--red)}
-.bookd>summary small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
-.bookd .more{flex:none;padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
-.bookd .more::after{content:" ▾"}
-.bookd[open] .more::after{content:" ▴"}
-.bookd[open]>summary{margin-bottom:14px}
-.bookd .bkhead{justify-content:flex-end}
+.bookd>summary h2{font-size:20px;font-weight:800}.bookd>summary small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.bookd[open]>summary{margin-bottom:14px}.bookd .bkhead{justify-content:flex-end}
+@media(max-width:1280px){.dash{grid-template-columns:minmax(0,1fr) 288px}.ktiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1080px){.dash{grid-template-columns:minmax(0,1fr)}.drail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.hskr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hcard{min-height:440px;border-radius:24px}.hcard::after{background:linear-gradient(180deg,#1f2c8fdd 0%,#1f2c8f80 45%,transparent 70%)}.hcard .hscene{top:auto;height:58%}.hmeta{display:none}.htx{padding-bottom:0}.cont{grid-template-columns:96px minmax(0,1fr)}.cthumb{height:84px}.cgo{grid-column:1/-1;justify-content:center;margin:0}.hmeta{gap:14px}}
+@media(max-width:420px){.ktiles{gap:10px}.kt{padding:14px}.hskr{gap:8px}.hskr button{padding:10px}}
 </style>
-<section class="wrap book"><details class="bookd" id="bookDet"><summary><span><h2>Vở tiến độ của bạn</h2><small id="bookSum">Bấm để xem chi tiết từng chữ</small></span><span class="more">Xem chi tiết</span></summary>
+<div class="wrap dash">
+ <div class="dmain">
+  <section class="hcard">
+   <svg class="hscene" viewBox="0 0 700 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+ <defs>
+  <radialGradient id="hsun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4d6"/><stop offset=".45" stop-color="#ffc98a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a6b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e9cf0"/><stop offset="1" stop-color="#c7b8f0"/></linearGradient>
+  <linearGradient id="hm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a68d6"/><stop offset="1" stop-color="#8a87dc"/></linearGradient>
+  <linearGradient id="hm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e3a9e"/><stop offset="1" stop-color="#3d45a8"/></linearGradient>
+  <linearGradient id="hwater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8a8" stop-opacity=".55"/><stop offset="1" stop-color="#4a56c4" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="hrock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f8f"/><stop offset="1" stop-color="#1d2266"/></linearGradient>
+  <radialGradient id="hlan" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="470" cy="150" r="120" fill="url(#hsun)"/>
+ <circle cx="470" cy="150" r="46" fill="#fff1d1" opacity=".9"/>
+ <g fill="#fff" opacity=".5"><path d="M120 70h90a16 16 0 0 0 0-32 26 26 0 0 0-48-8 18 18 0 0 0-42 12 14 14 0 0 0 0 28z"/><path d="M560 56h70a12 12 0 0 0 0-24 20 20 0 0 0-36-6 14 14 0 0 0-34 30z" opacity=".8"/></g>
+ <g fill="#fff" opacity=".85"><path d="M590 92q6-4 12 0q6-4 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M628 76q4-3 8 0q4-3 8 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+ <path d="M0 230 Q40 120 70 200 Q95 90 130 190 Q160 130 190 205 Q230 110 262 200 Q300 150 330 212 Q380 120 420 206 Q470 140 520 210 Q560 100 600 200 Q640 130 700 196 V340 H0Z" fill="url(#hm1)" opacity=".75"/>
+ <path d="M300 250 Q330 238 352 246 L360 222 L366 222 L370 200 L376 200 L382 222 L388 222 L396 246 Q420 236 450 248 Q480 236 520 244 V340 H300Z" fill="url(#hm2)" opacity=".9"/>
+ <g transform="translate(560 120)">
+  <path d="M-6 150V60h12v90z" fill="#2b2f86"/>
+  <g fill="#c7353f"><rect x="-18" y="118" width="36" height="32"/><rect x="-14" y="88" width="28" height="24"/><rect x="-11" y="60" width="22" height="22"/><rect x="-8" y="36" width="16" height="18"/></g>
+  <g fill="#232a7a"><path d="M-34 118Q0 104 34 118L28 112Q0 100-28 112Z"/><path d="M-28 88Q0 76 28 88L23 82Q0 72-23 82Z"/><path d="M-23 60Q0 50 23 60L19 54Q0 46-19 54Z"/><path d="M-18 36Q0 28 18 36L14 30Q0 24-14 30Z"/></g>
+  <path d="M0 4V24" stroke="#232a7a" stroke-width="3"/><circle cx="0" cy="4" r="3" fill="#ffd27a"/>
+  <g fill="#ffd27a" opacity=".95"><rect x="-6" y="126" width="4" height="8" rx="2"/><rect x="2" y="126" width="4" height="8" rx="2"/><rect x="-3" y="94" width="6" height="8" rx="3"/><rect x="-2" y="66" width="4" height="7" rx="2"/></g>
+ </g>
+ <path d="M440 340 Q470 250 520 262 Q560 236 600 258 Q650 230 700 250 V340Z" fill="url(#hm3)"/>
+ <rect x="0" y="282" width="700" height="58" fill="url(#hwater)"/>
+ <g stroke="#fff" stroke-linecap="round" opacity=".45"><path d="M40 300h60M150 312h40M70 324h80M230 304h50" stroke-width="2"/></g>
+ <path d="M300 340 Q320 268 380 262 Q430 248 470 268 Q520 262 540 340Z" fill="url(#hrock)"/>
+ <path d="M330 300 Q380 280 440 286" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none"/>
+ <g class="lan">
+  <g transform="translate(650 -10)"><path d="M0 0v54" stroke="#ffe1a8" stroke-opacity=".6" stroke-width="1.5"/><circle cx="0" cy="74" r="34" fill="url(#hlan)"/><rect x="-7" y="52" width="14" height="5" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="74" rx="17" ry="19" fill="#e8493a"/><path d="M-9 74a9 19 0 0 0 18 0a9 19 0 0 0-18 0" fill="none" stroke="#ffb36b" stroke-width="1.5"/><rect x="-7" y="91" width="14" height="5" rx="2" fill="#ffcf6b"/><path d="M0 96v16" stroke="#ffcf6b" stroke-width="2"/></g>
+  <g transform="translate(686 -10) scale(.62)"><path d="M0 0v40" stroke="#ffe1a8" stroke-opacity=".6" stroke-width="1.5"/><circle cx="0" cy="60" r="34" fill="url(#hlan)"/><rect x="-7" y="38" width="14" height="5" rx="2" fill="#ffcf6b"/><ellipse cx="0" cy="60" rx="17" ry="19" fill="#e8493a"/><path d="M-9 60a9 19 0 0 0 18 0a9 19 0 0 0-18 0" fill="none" stroke="#ffb36b" stroke-width="1.5"/><rect x="-7" y="77" width="14" height="5" rx="2" fill="#ffcf6b"/><path d="M0 82v14" stroke="#ffcf6b" stroke-width="2"/></g>
+ </g>
+ <g class="float" font-family="Noto Serif SC,serif" font-weight="700" fill="#fff"><text x="250" y="110" font-size="30" opacity=".35">学</text><text x="640" y="230" font-size="24" opacity=".3">龙</text><text x="200" y="200" font-size="20" opacity=".25">你好</text></g>
+ <use class="drag" href="#mascot" x="300" y="120" width="210" height="210"/>
+</svg>
+   <div class="htx">
+    <a class="hpill" href="#bai-hoc"><span class="sl">中</span>Đang học <b id="sLv">HSK 1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <h1><span id="hGreet">Xin chào</span>,<br><em id="hName">bạn</em>! 👋</h1>
+    <p>Mỗi ngày một bài nhỏ, mỗi bài một bước gần hơn tới HSK&nbsp;4.</p>
+    <a class="hgo" id="heroGoA" href="#bai-hoc"><span id="heroGo">Học bài tiếp theo</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <div class="hmeta"><span><b id="sLearn">0</b>từ đã nhớ</span><span><b id="sXp">0</b>tổng XP</span><span><b id="sGates">0</b>ải đã vượt</span></div>
+   </div>
+  </section>
+
+  <section>
+   <div class="shd"><h2>Tiếp tục học</h2><a href="#bai-hoc">Xem lộ trình</a></div>
+   <div class="card cont">
+    <div class="cthumb"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#ffd2b0"/></linearGradient></defs><rect width="160" height="110" fill="url(#psky)"/><circle cx="122" cy="34" r="14" fill="#fff3d6"/><path d="M0 80Q30 50 55 72Q80 46 110 70Q135 54 160 66V110H0Z" fill="#9aa6f0" opacity=".7"/><rect x="0" y="92" width="160" height="18" fill="#e9c69a"/><rect x="34" y="66" width="92" height="28" fill="#c7353f"/><g fill="#ffd27a"><rect x="42" y="74" width="8" height="16" rx="1"/><rect x="58" y="74" width="8" height="16" rx="1"/><rect x="76" y="72" width="8" height="20" rx="1"/><rect x="94" y="74" width="8" height="16" rx="1"/><rect x="110" y="74" width="8" height="16" rx="1"/></g><path d="M22 68Q80 52 138 68L130 58Q80 46 30 58Z" fill="#f2a93b"/><rect x="48" y="44" width="64" height="14" fill="#c7353f"/><path d="M38 46Q80 32 122 46L114 38Q80 28 46 38Z" fill="#f2a93b"/><path d="M60 30h40" stroke="#f2a93b" stroke-width="3" stroke-linecap="round"/><rect x="20" y="96" width="120" height="3" fill="#fff" opacity=".6"/></svg><span id="cTag">Chặng 1</span></div>
+    <div><b id="cTitle">…</b><small id="cSub"></small><div class="cprog"><div class="cbar"><i id="cBar"></i></div><span id="cPct">0%</span></div></div>
+    <button class="cgo" id="cGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg><span id="cGoT">Bắt đầu</span></button>
+   </div>
+  </section>
+
+  <section>
+   <div class="shd"><h2>Rèn kỹ năng</h2><a href="#phat-am">Phát âm &amp; thanh điệu</a></div>
+   <div class="ktiles">
+    <a class="kt" href="#nghe"><span class="kh">听</span><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><span><b>Nghe</b><small>Từ &amp; câu, chọn đáp án</small></span><span class="kx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="kt c2" href="#noi"><span class="kh">说</span><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span><span><b>Nói</b><small>Nói theo, máy chấm điểm</small></span><span class="kx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="kt c3" href="#tu-vung"><span class="kh">词</span><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></span><span><b>Từ vựng</b><small id="kVoc">Thẻ lật, ôn lặp lại</small></span><span class="kx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="kt c4" href="#viet"><span class="kh">写</span><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Viết</b><small>Tô chữ, gõ pinyin, xếp câu</small></span><span class="kx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   </div>
+  </section>
+
+  <section>
+   <div class="shd"><h2>Khám phá thêm</h2></div>
+   <div class="more">
+    <a href="#doc"><span class="hz">读</span>Đọc hiểu</a>
+    <a href="#hoi-thoai"><span class="hz">聊</span>Hội thoại</a>
+    <a href="#ngu-phap"><span class="hz">法</span>Ngữ pháp</a>
+    <a href="#bo-thu"><span class="hz">部</span>Bộ thủ &amp; mẹo</a>
+    <a href="#tro-choi"><span class="hz">玩</span>Trò chơi chữ</a>
+    <a href="#kiem-tra"><span class="hz">考</span>Thi thử HSK</a>
+   </div>
+  </section>
+
+  <section>
+   <div class="shd"><h2>Lộ trình bốn cấp</h2><a href="#bai-hoc">Bản đồ chặng</a></div>
+   <div class="hskr" id="hskR"></div>
+   <p class="note">Số từ tích lũy theo chuẩn HSK 2.0, khoảng 1 giờ học mỗi ngày: HSK 1 mất 1–2 tháng, mỗi cấp sau thêm 2–4 tháng.</p>
+  </section>
+
+  <section class="book" style="padding:0"><details class="bookd" id="bookDet"><summary><span><h2>Vở tiến độ của bạn</h2><small id="bookSum">Bấm để xem chi tiết từng chữ</small></span><span class="more2">Xem chi tiết</span></summary>
     <div class="bkhead">
-      <div class="lgd"><span><i></i>chưa học</span><span><i style="background:color-mix(in srgb,var(--red) 16%,var(--card))"></i>đang học</span><span><i style="background:var(--red)"></i>đã nhớ</span></div></div>
+      <div class="lgd"><span><i></i>chưa học</span><span><i style="background:color-mix(in srgb,var(--red) 16%,var(--card))"></i>đang học</span><span><i style="background:var(--red)"></i>đã nhớ</span></div>
+    </div>
     <div id="bookRows"></div>
-    <p class="note">Bấm vào một ô để mở thẻ từ đó. Bộ từ ở đây là bản chọn lọc 673 từ cốt lõi theo chủ đề, chưa phải toàn bộ danh sách HSK.</p></details>
-  </section>
-  <section class="wrap sec">
-    <h2>Hôm nay luyện gì?</h2>
-    <div class="skills">
-      <a class="sk" href="#bai-hoc"><span class="hz">课</span><b>Bài học kiểu game</b><small>5 phút mỗi bài, 3 tim, sao và chuỗi đúng</small></a>
-      <a class="sk" href="#tro-choi"><span class="hz">玩</span><b>Trò chơi chữ Hán</b><small>Mưa chữ, ghép cặp tốc độ, lắp ghép bộ thủ</small></a>
-      <a class="sk" href="#kiem-tra"><span class="hz">考</span><b>Thi thử theo cấp</b><small>Nghe, đọc, viết có tính giờ và chấm điểm</small></a>
-      <a class="sk" href="#ngu-phap"><span class="hz">法</span><b>Ngữ pháp trọng tâm</b><small>Công thức, ví dụ có âm thanh, đố nhanh</small></a>
-      <a class="sk" href="#bo-thu"><span class="hz">部</span><b>Bộ thủ &amp; mẹo nhớ</b><small>Chiết tự, chữ hình thanh, âm Hán Việt</small></a>
-      <a class="sk" href="#hoi-thoai"><span class="hz">聊</span><b>Hội thoại tình huống</b><small>Chọn câu đáp để nói chuyện với người bản xứ</small></a>
-      <a class="sk" href="#phat-am"><span class="hz">音</span><b>Phát âm &amp; thanh điệu</b><small>Pinyin, 4 thanh, phụ âm khó cho người Việt</small></a>
-      <a class="sk" href="#tu-vung"><span class="hz">词</span><b>Thẻ từ vựng</b><small>Lật thẻ, chấm nhớ/chưa nhớ, ôn lặp lại</small></a>
-      <a class="sk" href="#nghe"><span class="hz">听</span><b>Nghe</b><small>Nghe từ và câu, chọn đáp án đúng</small></a>
-      <a class="sk" href="#noi"><span class="hz">说</span><b>Nói</b><small>Nghe mẫu, nói theo, máy chấm độ khớp</small></a>
-      <a class="sk" href="#doc"><span class="hz">读</span><b>Đọc hiểu</b><small>Đoạn văn có pinyin, bản dịch, câu hỏi</small></a>
-      <a class="sk" href="#viet"><span class="hz">写</span><b>Viết</b><small>Tô chữ trên ô mễ tự, gõ pinyin, xếp câu</small></a>
-    </div>
-  </section>
-  <section class="wrap sec">
-    <h2>Lộ trình bốn cấp</h2>
-    <div class="road">
-      <div class="rd"><b>HSK 1</b><div class="n">150 từ</div><p>Chào hỏi, giới thiệu bản thân, số đếm, gia đình. Khoảng 1–2 tháng.</p></div>
-      <div class="rd"><b>HSK 2</b><div class="n">300 từ</div><p>Mua sắm, hỏi đường, thời gian, sở thích. Thêm 2 tháng.</p></div>
-      <div class="rd"><b>HSK 3</b><div class="n">600 từ</div><p>Giao tiếp hằng ngày, câu chữ 把, so sánh, kể chuyện ngắn. Thêm 3–4 tháng.</p></div>
-      <div class="rd"><b>HSK 4</b><div class="n">1.200 từ</div><p>Bàn luận chủ đề quen thuộc, đọc báo đơn giản, nói khá lưu loát. Thêm 4–6 tháng.</p></div>
-    </div>
-    <p class="note">Số từ tích lũy theo chuẩn HSK 2.0; thời gian là ước lượng khi học khoảng 1 giờ mỗi ngày.</p>
-  </section>
+    <p class="note">Bấm vào một ô để mở thẻ từ đó. Bộ từ ở đây là bản chọn lọc 673 từ cốt lõi theo chủ đề, chưa phải toàn bộ danh sách HSK.</p>
+  </details></section>
+ </div>
+
+ <aside class="drail">
+  <div class="card dg">
+   <h3>Mục tiêu hôm nay</h3>
+   <div class="dgr">
+    <div class="ringb"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="var(--soft)" stroke-width="10"/><circle id="ring" cx="56" cy="56" r="48" fill="none" stroke="url(#gring)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 302"/><defs><linearGradient id="gring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#3156d6"/></linearGradient></defs></svg>
+     <div class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c4.6 0 7.5-3 7.5-7 0-3.7-2.4-5.9-3.8-8.1-.5 1.8-1.5 2.9-2.7 3.4.4-3.6-1-7-4-9.3.2 3.3-1.6 5.6-3.3 7.8C4.400 11.900 4.500 13.500 4.500 16c0 4 2.900 7 7.500 7z" fill="url(#gfl)"/><path d="M12 22c2.200 0 3.600-1.500 3.600-3.400 0-1.900-1.300-3-2.100-4.300-.4 1-1 1.500-1.700 1.800.1-1.700-.5-3.100-1.700-4.200 0 1.700-.9 2.700-1.600 3.700-.5.700-.4 1.500-.4 2.900C8.100 20.500 9.800 22 12 22z" fill="#ffe27a"/></svg><b id="hToday">0 / 50</b><small>XP hôm nay</small></div></div>
+    <div class="dgm"><b id="gMsg">Bắt đầu nào!</b><span id="gSub">Học một bài để giữ chuỗi</span></div>
+   </div>
+   <div class="wk" id="wk"></div>
+  </div>
+  <div class="card lbm">
+   <div class="shd"><h3>Bảng xếp hạng</h3><a href="#ho-so">Xem hết</a></div>
+   <div id="miniBoard"></div>
+  </div>
+  <div class="rw">
+   <svg class="gift" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(10 50 50)"><rect x="20" y="42" width="60" height="44" rx="6" fill="#ff8a5b"/><rect x="16" y="32" width="68" height="16" rx="5" fill="#ffb36b"/><rect x="44" y="32" width="12" height="54" fill="#ffe08a"/><path d="M50 32c-6-12-22-16-24-6s16 8 24 6zM50 32c6-12 22-16 24-6s-16 8-24 6z" fill="#ffe08a"/></g><g fill="#fff"><path d="M12 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 60l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g></svg>
+   <h3 id="rwT">Vượt ải để nhận<b>dấu son chặng 1</b></h3>
+   <div class="rwp"><div class="cbar"><i id="rwBar"></i></div><span id="rwN">0 / 0</span></div>
+  </div>
+ </aside>
+</div>
 </main>
 
 <style>
@@ -362,7 +524,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 </main>
 
 <main id="v-nghe" class="viewbox wrap view hide">
-  <div class="vh"><div><h1>Luyện nghe</h1><p>Bấm nút đỏ để nghe, có thể nghe lại bao nhiêu lần tùy thích. Chọn đáp án đúng để nhận XP.</p></div>
+  <div class="vh"><div><h1>Luyện nghe</h1><p>Bấm nút loa để nghe, có thể nghe lại bao nhiêu lần tùy thích. Chọn đáp án đúng để nhận XP.</p></div>
     <div class="seg" id="lsMode"><button data-m="w" aria-pressed="true">Nghe từ → nghĩa</button><button data-m="s">Nghe câu → chữ Hán</button></div></div>
   <div class="two">
     <div class="panel" style="display:grid;place-items:center;gap:14px;min-height:300px;text-align:center;background:var(--soft);border-color:transparent">
@@ -902,11 +1064,11 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   </div>
 </main>
 <nav class="bnav" id="bnav" aria-label="Điều hướng chính">
-  <a href="#home" data-b="home"><span class="hz">家</span>Trang chủ</a>
-  <a href="#bai-hoc" data-b="bai-hoc"><span class="hz">关</span>Vượt ải</a>
-  <a href="#tu-vung" data-b="luyen"><span class="hz">练</span>Luyện tập</a>
-  <a href="#tro-choi" data-b="tro-choi"><span class="hz">玩</span>Trò chơi</a>
-  <a href="#ho-so" data-b="ho-so"><span class="hz">我</span>Hồ sơ</a>
+  <a href="#home" data-b="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+  <a href="#bai-hoc" data-b="bai-hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Vượt ải</a>
+  <a href="#tu-vung" data-b="luyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Luyện tập</a>
+  <a href="#tro-choi" data-b="tro-choi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Trò chơi</a>
+  <a href="#ho-so" data-b="ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hồ sơ</a>
 </nav>
 
 <style>
@@ -919,6 +1081,42 @@ footer button{border:0;background:none;color:var(--red);font-weight:600;padding:
 <footer><div class="wrap"><span><b class="sigf">Vân Anh</b> · Chinh phục tiếng Trung. Âm thanh dùng giọng đọc tiếng Trung của máy bạn.</span><button id="reset">Đặt lại tiến độ</button></div></footer>
 <div class="toast hide" id="toast" role="status"></div>
 
+<style>
+/* ===== Redesign 2026: "trời hoàng hôn & rồng đỏ" ===== */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f6fc,#0d1222);--card:light-dark(#ffffff,#151b30);--ink:light-dark(#101935,#e9eefc);--mut:light-dark(#5d6885,#95a0bf);
+ --red:light-dark(#3156d6,#6f8cff);--redbg:light-dark(#3156d6,#24378f);--soft:light-dark(#edf2ff,#1c2440);--line:light-dark(#e2e8f4,#252e4d);
+ --jade:light-dark(#0f9b74,#34d3a4);--jadebg:light-dark(#e4f7f0,#12302a);--err:light-dark(#e5484d,#ff6b70);--acc:#e8493a;--redd:light-dark(#1f3aa8,#2a43b8);--pinkbg:light-dark(#fff1ea,#2a1c2e);
+ --sh1:0 1px 2px #1019350a,0 4px 12px -6px #10193514;--sh2:0 1px 2px #1019350a,0 14px 34px -20px #1019353d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe9dc,#2a1f3a) 0%,transparent 60%),radial-gradient(800px 600px at 20% 0%,light-dark(#e3ebff,#16224a) 0%,transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;padding-inline:clamp(16px,2.6vw,36px)}
+.view{padding-block:clamp(8px,1.6vw,20px) 56px}
+.btn{border-radius:99px;border:1px solid var(--line);box-shadow:var(--sh1);font-weight:700}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 20px -12px var(--red)}
+.btn.p:hover,.btn.j:hover{color:#fff;filter:brightness(1.08)}
+.btn.j{box-shadow:0 10px 20px -12px var(--jade)}
+.panel{border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2)}
+.vh{margin-bottom:22px}
+.vh h1{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.03em}
+.seg{background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:var(--sh1)}
+.seg button{border-radius:99px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 6px 14px -8px var(--red)}
+.opt,.sk,.tone,.ini button,.wi{border-width:1px}
+.opt.no,.fb.no,.no{--red:var(--err)}
+.hearts{color:var(--err)}
+.ttop{top:calc(var(--hh) + 6px);background:linear-gradient(120deg,#1f2c8f,#3156d6);color:#fff}
+.bookd>summary{border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--sh2)}
+.bookd .more2{flex:none;padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.bookd .more2::after{content:" ▾"}.bookd[open] .more2::after{content:" ▴"}
+.toast{border-radius:99px;box-shadow:0 16px 30px -12px #10193566}
+#path .node .n,#path .node.done .n,#path .node.boss.done .n{background:radial-gradient(circle at 34% 28%,#8ea6ff 0,var(--red) 55%,#1f3aa8 100%);box-shadow:0 7px 0 var(--redd),0 12px 18px -6px #1f3aa873,inset 0 0 0 5px rgba(255,255,255,.16),inset 0 -6px 10px rgba(0,0,0,.12)}
+#path .node.lock .n{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--line) 70%,#fff) 0,var(--line) 70%);box-shadow:0 7px 0 color-mix(in srgb,var(--line) 70%,#000),inset 0 0 0 5px rgba(255,255,255,.25)}
+#path .node.final .n{background:linear-gradient(135deg,#ff8a5b,#e8493a);box-shadow:0 7px 0 #a8291d}
+.bub{border-radius:99px;box-shadow:var(--sh1)}
+footer{border-top:1px solid var(--line);margin-top:20px}
+</style>
 <script>
 /* Dữ liệu học HSK 1–4: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại. Bộ từ chọn lọc theo chuẩn HSK 2.0. */
 window.HSK={
@@ -1051,8 +1249,39 @@ function segs(id,fn){const g=$(id);g.onclick=e=>{const b=e.target.closest('butto
 
 /* home */
 function home(){let learned=0;$('bookRows').innerHTML=[1,2,3,4].map(l=>{const ws=W[l];let n=0;const cs=ws.map((w,i)=>{const b=S.box[w.h]||0;if(b>=2)n++;return `<button class="cell hz ${b>=2?'s2':b?'s1':''}" data-l="${l}" data-i="${i}" title="${esc(w.h+' · '+w.p+' · '+w.m)}">${esc(w.h[0])}</button>`}).join('');learned+=n;return `<div class="lvrow"><div class="lvlab"><b>HSK ${l}</b><small>${n} / ${ws.length} từ</small></div><div class="cells">${cs}</div></div>`}).join('');
-  $('sLearn').textContent=learned;{const bs=document.getElementById('bookSum');if(bs)bs.textContent=learned+' / '+[1,2,3,4].reduce((a,l)=>a+W[l].length,0)+' từ đã nhớ · bấm để xem chi tiết từng chữ'}$('sXp').textContent=S.xp;$('sLv').textContent='HSK '+S.lv;const t=dstr(new Date()),td=S.day===t?S.today:0;$('hToday').textContent=Math.min(td,50)+' / 50 XP';$('ring').setAttribute('stroke-dasharray',(Math.min(td,50)/50*113).toFixed(1)+' 114');const st=stages(S.lv),c=lvOpen(S.lv)?st.findIndex(n=>!nodeDone(n)):-2,nn=c>=0?st[c]:null;$('heroGo').textContent=c===-2?'Mở khóa HSK '+S.lv:c<0?'Thi ải cuối HSK '+S.lv:nn.type==='boss'?'Vượt ải chặng '+(nn.ti+1):'Học chặng '+(nn.ti+1)+' · bài '+(nn.i+1);$('heroGo').href=c===-1?'#kiem-tra':'#bai-hoc'}
+  $('sLearn').textContent=learned;{const bs=document.getElementById('bookSum');if(bs)bs.textContent=learned+' / '+[1,2,3,4].reduce((a,l)=>a+W[l].length,0)+' từ đã nhớ · bấm để xem chi tiết từng chữ'}$('sXp').textContent=S.xp;$('sLv').textContent='HSK '+S.lv;const t=dstr(new Date()),td=S.day===t?S.today:0;$('hToday').textContent=Math.min(td,50)+' / 50';$('ring').setAttribute('stroke-dasharray',(Math.min(td,50)/50*301.6).toFixed(1)+' 302');const st=stages(S.lv),c=lvOpen(S.lv)?st.findIndex(n=>!nodeDone(n)):-2,nn=c>=0?st[c]:null;$('heroGo').textContent=c===-2?'Mở khóa HSK '+S.lv:c<0?'Thi ải cuối HSK '+S.lv:nn.type==='boss'?'Vượt ải chặng '+(nn.ti+1):'Học chặng '+(nn.ti+1)+' · bài '+(nn.i+1);$('heroGoA').href=c===-1?'#kiem-tra':'#bai-hoc';dash()}
 $('bookRows').onclick=e=>{const c=e.target.closest('.cell');if(!c)return;if(+c.dataset.l!==S.lv)setLv(+c.dataset.l);fcMode='all';document.querySelectorAll('#fcMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==='all'));fcI=+c.dataset.i;fcShow();location.hash='tu-vung'};
+
+
+function dash(){const lv=S.lv,st=stages(lv),c=lvOpen(lv)?st.findIndex(n=>!nodeDone(n)):-2,nn=c>=0?st[c]:null;
+ const hr=new Date().getHours();$('hGreet').textContent=hr<11?'Chào buổi sáng':hr<14?'Chào buổi trưa':hr<18?'Chào buổi chiều':'Chào buổi tối';
+ let nm='';try{nm=myName||''}catch(e){}$('hName').textContent=nm?nm.split(' ').slice(-1)[0]:'bạn';
+ let g=0;try{g=gatesN()}catch(e){}$('sGates').textContent=g;$('sideLv').textContent='HSK '+lv+' · '+S.xp+' XP';$('kVoc').textContent=W[lv].length+' từ HSK '+lv;
+ const ti=nn?nn.ti:Math.max(0,TOP[lv].length-1),tn=st.filter(n=>n.ti===ti),dn=tn.filter(nodeDone).length,pct=c===-2?0:c===-1?100:Math.round(dn/tn.length*100);
+ $('cTag').textContent=c===-2?'Đang khóa':c===-1?'Ải cuối':'Chặng '+(ti+1);
+ $('cTitle').textContent=c===-2?'HSK '+lv+' đang khóa':c===-1?'Ải cuối HSK '+lv:TOP[lv][ti].t;
+ $('cSub').textContent=c===-2?'Thi thử HSK '+(lv-1)+' đạt từ 60% để mở':c===-1?'Bài thi thử tổng hợp cả cấp':'HSK '+lv+' · Chặng '+(ti+1)+' · '+(nn.type==='boss'?'Ải cuối chặng':'Bài '+(nn.i+1));
+ $('cBar').style.width=pct+'%';$('cPct').textContent=pct+'%';$('cGoT').textContent=c<0?'Thi thử':dn?'Tiếp tục':'Bắt đầu';
+ $('cGo').onclick=()=>{if(c>=0)return startLesson(lv,c);if(c===-2&&lv>1)setLv(lv-1);location.hash='kiem-tra'};
+ const ls=tn.filter(n=>n.type==='les'),ld=ls.filter(nodeDone).length;
+ $('rwT').innerHTML=c===-1?'Đã vượt mọi chặng, thi để nhận<b>dấu son HSK '+lv+'</b>':c===-2?'Mở khóa cấp này để nhận<b>dấu son HSK '+lv+'</b>':'Hoàn thành '+ls.length+' bài để mở<b>Ải chặng '+(ti+1)+'</b>';
+ $('rwBar').style.width=(c===-1?100:ls.length?ld/ls.length*100:0)+'%';$('rwN').textContent=c===-1?'Xong':ld+' / '+ls.length;
+ const now=new Date(),t=dstr(now),td=S.day===t?S.today:0,y=dstr(new Date(Date.now()-864e5)),sk=(S.day===t||S.day===y)?S.streak:0;
+ $('gMsg').textContent=td>=50?'Tuyệt vời! 🎉':td>0?'Cố lên nào!':'Bắt đầu nào!';$('gSub').textContent=(td>=50?'Đã đạt mục tiêu hôm nay':'Còn '+(50-td)+' XP nữa')+(sk?' · chuỗi '+sk+' ngày':'');
+ const act=new Set();if(sk&&S.day){const[a,b,d]=String(S.day).split('-').map(Number);for(let k=0;k<Math.min(sk,7);k++)act.add(dstr(new Date(a,b-1,d-k)))}
+ const dow=(now.getDay()+6)%7;$('wk').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map((n,i)=>{const d=dstr(new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i));return `<span class="${act.has(d)?'on':''} ${i===dow?'td':''}"><i></i>${n}</span>`}).join('');
+ const NW=[0,150,300,600,1200];$('hskR').innerHTML=[1,2,3,4].map(l=>`<button data-hl="${l}" class="${l===lv?'on':''} ${lvPassed(l)?'ps':lvOpen(l)?'':'lk'}"><span class="sl">${['','一','二','三','四'][l]}</span><span><b>HSK ${l}</b><small>${NW[l]} từ · ${lvPassed(l)?'Đã vượt':lvOpen(l)?'Đang mở':'Đang khóa'}</small></span></button>`).join('');
+ miniBoard()}
+$('hskR').onclick=e=>{const b=e.target.closest('[data-hl]');if(b){setLv(+b.dataset.hl);location.hash='bai-hoc'}};
+async function miniBoard(){const el=$('miniBoard');let rows=[],ok=false,uid=null,nm='';try{rows=boardRows;ok=READY;uid=UID;nm=myName||''}catch(e){}
+ const row=(r,i,n)=>`<div class="lr ${r.id===uid?'me':''}"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span><span class="av">${esc((n||'H')[0].toUpperCase())}</span><span class="nm">${r.id===uid?'Bạn':esc(n||'Học viên')}</span><span class="xp">${r.xp} XP</span></div>`;
+ if(!ok||!rows.length){el.innerHTML=row({id:uid,xp:S.xp},0,nm||'B')+`<p>${ok?'Học một bài để ghi tên lên bảng!':'Đăng nhập để so tài cùng bạn học.'}</p>`;return}
+ const mi=rows.findIndex(r=>r.id===uid),pick=rows.slice(0,5).map((r,i)=>[r,i]);if(mi>=5)pick.push([rows[mi],mi]);
+ let ps={};try{ps=await US.profiles(pick.map(p=>p[0].id))}catch(e){}
+ el.innerHTML=pick.map(([r,i])=>row(r,i,ps[r.id]&&ps[r.id].name)).join('')}
+$('topS').onsubmit=e=>{e.preventDefault();const q=$('topQ').value.trim();if(!q)return;const ql=q.toLowerCase(),sq=strip(q);
+ const hit=l=>W[l].some(w=>w.h.includes(q)||(sq&&strip(w.p).includes(sq))||w.m.toLowerCase().includes(ql));
+ if(!hit(S.lv)){const l=[1,2,3,4].find(hit);if(l)setLv(l)}$('wlQ').value=q;location.hash='tu-vung';wl()};
 
 /* pronunciation */
 $('tones').innerHTML=TONES.map(t=>`<button class="tone" data-h="${t[0]}"><svg viewBox="0 0 100 70" aria-hidden="true"><g stroke="var(--line)" stroke-width="1">${[12,24,36,48,60].map(y=>`<line x1="0" x2="100" y1="${y}" y2="${y}"/>`).join('')}</g><path d="${t[4]}" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/></svg><span class="hz">${t[0]}</span><b>${t[1]}</b><small>${t[2]}<br>${t[3]}</small></button>`).join('');
@@ -1081,7 +1310,7 @@ function grade(ok){const w=fcCur();if(!w)return;let b=S.box[w.h]||0;b=ok?Math.mi
 $('fcYes').onclick=()=>grade(true);$('fcNo').onclick=()=>grade(false);
 segs('fcMode',d=>{fcMode=d.m;fcInit()});
 function wl(){const q=$('wlQ').value.trim().toLowerCase();const nq=strip(q);const cur=fcCur();$('wlTitle').textContent=`Danh sách từ HSK ${S.lv}`;
-  $('wl').innerHTML=words().map((w,i)=>({w,i})).filter(({w})=>!q||w.h.includes(q)||strip(w.p).includes(nq)||w.m.toLowerCase().includes(q)).map(({w,i})=>`<button class="wi ${(S.box[w.h]||0)>=2?'s2':''} ${cur===w?'cur':''}" data-i="${i}"><span class="hz">${esc(w.h)}</span><b style="font-size:14px">${esc(w.p)}</b><small>${esc(w.m)}</small></button>`).join('')||'<p class="muted">Không tìm thấy từ nào.</p>'}
+  $('wl').innerHTML=words().map((w,i)=>({w,i})).filter(({w})=>!q||w.h.includes(q)||(nq&&strip(w.p).includes(nq))||w.m.toLowerCase().includes(q)).map(({w,i})=>`<button class="wi ${(S.box[w.h]||0)>=2?'s2':''} ${cur===w?'cur':''}" data-i="${i}"><span class="hz">${esc(w.h)}</span><b style="font-size:14px">${esc(w.p)}</b><small>${esc(w.m)}</small></button>`).join('')||'<p class="muted">Không tìm thấy từ nào.</p>'}
 $('wlQ').oninput=wl;
 $('wl').onclick=e=>{const b=e.target.closest('.wi');if(!b)return;fcMode='all';document.querySelectorAll('#fcMode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='all'));fcI=+b.dataset.i;fcShow();say(words()[fcI].h);$('fc').scrollIntoView({block:'nearest'})};
 
@@ -1473,7 +1702,7 @@ function accUI(){const a=$('accAv'),n=$('accNm');if(READY){a.textContent=(myName
   if(!$('acc'))return;const t=syncAt?new Date(syncAt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'';
   $('acc').innerHTML=READY?`<div class="accrow"><span class="avbig">${esc((myName||'H')[0].toUpperCase())}</span><div><b>${esc(myName||'Học viên')}</b><small class="ok">Đã đăng nhập · tiến độ tự đồng bộ</small></div></div><p>Tài khoản này gắn với đăng nhập Claude của bạn. Mở trang trên điện thoại hay máy tính khác, đăng nhập cùng tài khoản là học tiếp đúng chỗ.${t?' Đồng bộ lần cuối lúc '+t+'.':''}</p>${accMsg?`<p style="color:var(--red)">${esc(accMsg)}</p>`:''}`
    :`<div class="accrow"><span class="avbig">?</span><div><b>Chế độ khách</b><small>Tiến độ chỉ lưu trên trình duyệt này</small></div></div><p>Để có tài khoản riêng, đồng bộ nhiều thiết bị và lên bảng xếp hạng: hãy mở trang này khi đã đăng nhập Claude, qua đường link mà người quản lý chia sẻ cho bạn. Khi đăng nhập, tiến độ đang có ở đây sẽ được gộp vào tài khoản.${accMsg?' '+esc(accMsg):''}</p>`}
-function boardSub(){const on=s2=>{boardRows=s2.docs.map(d=>{const x=d.data();return{id:x.u||d.id,xp:+x.xp||0,words:+x.words||0,gates:+x.gates||0,lv:+x.lv||1}}).sort((a,b)=>b.xp-a.xp).slice(0,30);boardRender()};
+function boardSub(){const on=s2=>{boardRows=s2.docs.map(d=>{const x=d.data();return{id:x.u||d.id,xp:+x.xp||0,words:+x.words||0,gates:+x.gates||0,lv:+x.lv||1}}).sort((a,b)=>b.xp-a.xp).slice(0,30);boardRender();miniBoard()};
   try{DB.collection('board').orderBy('xp','desc').limit(30).onSnapshot(on,()=>{try{DB.collection('board').onSnapshot(on,()=>{})}catch(e){}})}catch(e){try{DB.collection('board').onSnapshot(on,()=>{})}catch(e2){}}}
 async function boardRender(){const el=$('board');if(!boardRows.length){el.innerHTML='<p class="muted">Chưa có ai trên bảng. Học một bài để ghi tên đầu tiên!</p>';return}let ps={};try{ps=await US.profiles(boardRows.map(r=>r.id))}catch(e){}
   el.innerHTML=boardRows.map((r,i)=>{const nm=(ps[r.id]&&ps[r.id].name)||'Học viên';return `<div class="brow ${r.id===UID?'me':''}"><b class="rk">${i+1}</b><span class="av">${esc(nm[0].toUpperCase())}</span><span class="nm">${esc(nm)}${r.id===UID?' (bạn)':''}<small>HSK ${r.lv} · ${r.words} từ · ${r.gates} ải</small></span><b class="xp">${r.xp} XP</b></div>`}).join('')}
