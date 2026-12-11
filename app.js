@@ -71,8 +71,8 @@ function dash(){const lv=S.lv,st=stages(lv),c=lvOpen(lv)?st.findIndex(n=>!nodeDo
  $('cBar').style.width=pct+'%';$('cPct').textContent=pct+'%';$('cGoT').textContent=c<0?'Thi thử':dn?'Tiếp tục':'Bắt đầu';
  $('cGo').onclick=()=>{if(c>=0)return startLesson(lv,c);if(c===-2&&lv>1)setLv(lv-1);location.hash='kiem-tra'};
  const ls=tn.filter(n=>n.type==='les'),ld=ls.filter(nodeDone).length;
- $('rwT').innerHTML=c===-1?'Đã vượt mọi chặng, thi để nhận<b>dấu son HSK '+lv+'</b>':c===-2?'Mở khóa cấp này để nhận<b>dấu son HSK '+lv+'</b>':'Hoàn thành '+ls.length+' bài để mở<b>Ải chặng '+(ti+1)+'</b>';
- $('rwBar').style.width=(c===-1?100:ls.length?ld/ls.length*100:0)+'%';$('rwN').textContent=c===-1?'Xong':ld+' / '+ls.length;
+ if($('rwT')){$('rwT').innerHTML=c===-1?'Đã vượt mọi chặng, thi để nhận<b>dấu son HSK '+lv+'</b>':c===-2?'Mở khóa cấp này để nhận<b>dấu son HSK '+lv+'</b>':'Hoàn thành '+ls.length+' bài để mở<b>Ải chặng '+(ti+1)+'</b>';
+ $('rwBar').style.width=(c===-1?100:ls.length?ld/ls.length*100:0)+'%';$('rwN').textContent=c===-1?'Xong':ld+' / '+ls.length}
  const now=new Date(),t=dstr(now),td=S.day===t?S.today:0,sk=streakNow();
  if($('gMsg')){$('gMsg').textContent=td>=50?'Tuyệt vời! 🎉':td>0?'Cố lên nào!':'Bắt đầu nào!';$('gSub').textContent=(td>=50?'Đã đạt mục tiêu hôm nay':'Còn '+(50-td)+' XP nữa')+(sk?' · chuỗi '+sk+' ngày':'');
  const act=new Set();if(sk&&S.day){const[a,b,d]=String(S.day).split('-').map(Number);for(let k=0;k<Math.min(sk,7);k++)act.add(dstr(new Date(a,b-1,d-k)))}
