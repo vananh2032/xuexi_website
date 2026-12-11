@@ -1,0 +1,16 @@
+{
+  "name": "Chinh phục tiếng Trung",
+  "short_name": "Tiếng Trung",
+  "description": "Học tiếng Trung kiểu trò chơi cho người Việt, từ số 0 đến HSK 4.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c8281f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
