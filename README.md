@@ -3,7 +3,8 @@
 Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4. Thiết kế: Vân Anh.
 
 - Lộ trình chia thành chặng theo chủ đề, mỗi chặng có ải phải vượt; ải cuối mỗi cấp là bài thi thử.
-- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, 32 bài đọc, 20 hội thoại tình huống và 39 điểm ngữ pháp.
+- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, câu ví dụ cho mọi từ, 32 bài đọc, 20 hội thoại tình huống và 85 điểm ngữ pháp (gắn vào lộ trình theo từng chặng). Nội dung theo chuẩn HSK 2.0; trang có ghi chú về chuẩn HSK 3.0 áp dụng từ 13/12/2026.
+- Phát âm cho người mới: thanh mẫu, bảng vận mẫu, quy tắc viết pinyin, cặp âm người Việt hay nhầm kèm bài đố nghe.
 - Âm Hán Việt cho mọi từ (bật/tắt trong Hồ sơ → Cài đặt), bài luyện biến điệu (3+3, 不, 一).
 - Xuất danh sách từ hoặc sổ từ sai sang Anki; thông báo nhắc học hằng ngày.
 - Luyện phát âm, nghe, nói (chấm bằng nhận giọng nói), đọc, viết chữ **theo đúng thứ tự nét** (Hanzi Writer), gõ pinyin, xếp câu.
@@ -20,9 +21,11 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `index.html` | Khung trang |
 | `style.css` | Toàn bộ giao diện |
 | `data.js` | Dữ liệu học: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại, ngữ pháp bổ sung |
+| `vidu.js` | Câu ví dụ (chữ Hán, pinyin, nghĩa) cho các từ chưa có câu trong `data.js`; hiện ở trang chi tiết từ |
+| `nguphap.js` | Điểm ngữ pháp bổ sung, cùng định dạng `GRX` trong `data.js` |
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
 | `hsk1.html` … `hsk4.html`, `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
-| `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
+| `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, pinyin (`03d-pinyin.js`), bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
 | `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Cài như ứng dụng, chạy offline, biểu tượng và ảnh xem trước khi chia sẻ link |

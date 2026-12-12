@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{if(localStorage.getItem('xuexi-cute')==='1')document.documentElement.classList.add('cute')}catch(e){}</script>
 <title>Chinh phục tiếng Trung</title>
-<meta name="description" content="Học tiếng Trung miễn phí kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4: 1.200 từ vựng HSK, thứ tự nét chữ, luyện nghe nói đọc viết, ngữ pháp, hội thoại và đề thi thử chuẩn HSK.">
+<meta name="description" content="Học tiếng Trung miễn phí kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4 (chuẩn HSK 2.0): 1.200 từ vựng HSK có câu ví dụ, bảng pinyin, thứ tự nét chữ, luyện nghe nói đọc viết, ngữ pháp, hội thoại và đề thi thử chuẩn HSK.">
 <meta name="theme-color" content="#c8281f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chinh phục tiếng Trung · Học từ số 0 đến HSK 4">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212m">
+<link rel="stylesheet" href="style.css?v=20261212v">
 </head>
 <body>
 
@@ -206,6 +206,25 @@
     <div class="ini" id="ini"></div>
     <p class="note">Cách đọc tiếng Việt chỉ là gần đúng: hãy bấm nghe để bắt chước âm thật. "Bật hơi" nghĩa là đẩy mạnh luồng hơi ra (đặt tờ giấy trước miệng sẽ thấy rung).</p>
   </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Vận mẫu (phần vần) và cách đọc gần đúng</h3>
+    <p class="muted" style="margin:0 0 6px;font-size:14px">Một âm tiết tiếng Trung = thanh mẫu + vận mẫu + thanh điệu. Bấm từng ô để nghe chữ ví dụ.</p>
+    <div id="fin"></div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Quy tắc viết pinyin cần nhớ</h3>
+    <div id="pyr"></div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <div class="rowsb"><h3 style="margin:0">Cặp âm người Việt hay nhầm</h3><button class="btn p" id="pqStart">Đố nghe cặp âm</button></div>
+    <div id="pqBox" class="hide sdq" style="margin-top:12px">
+      <div class="sdcard"><button class="big-play" id="pqPlay" aria-label="Nghe lại"></button><div class="muted" style="font-size:15px">Nghe rồi chọn pinyin đúng</div><b id="pqScore" class="sdsc">0 / 0</b></div>
+      <div class="opts" id="pqOpts" style="margin-top:10px"></div>
+      <div class="fb" id="pqFb"></div>
+      <button class="btn" id="pqNext" style="margin-top:8px">Câu khác</button>
+    </div>
+    <div id="prs" class="prs" style="margin-top:12px"></div>
+  </div>
 </main>
 
 <main id="v-tu-vung" class="viewbox wrap view hide">
@@ -353,6 +372,7 @@
 
 <main id="v-bai-hoc" class="viewbox wrap view hide">
   <div class="vh"><div><h1 id="phT">Lộ trình HSK 1</h1><p>Mỗi cấp gồm các chặng theo chủ đề. Học từng bài nhỏ, rồi vượt ải cuối chặng (sai tối đa 2 câu) để sang chặng mới. Vượt ải cuối là bài thi thử đạt 60% sẽ mở cấp HSK tiếp theo.</p></div></div>
+  <div class="hsknote" role="note"><b>Theo chuẩn HSK 2.0.</b> Kỳ thi HSK 1–6 chuyển sang HSK 3.0 từ 13/12/2026 (nhiều từ hơn, dạng đề khác). Từ vựng ở đây vẫn là nền tảng chung cho cả hai chuẩn.</div>
   <div class="pathwrap"><div class="path" id="path"></div><aside class="side" id="pside"></aside></div>
 </main>
 
@@ -461,8 +481,8 @@
 </main>
 <nav class="bnav" id="bnav" aria-label="Điều hướng chính">
   <a href="#home" data-b="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
-  <a href="#bai-hoc" data-b="bai-hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Vượt ải</a>
-  <a href="#tu-vung" data-b="luyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Luyện tập</a>
+  <a href="#bai-hoc" data-b="bai-hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Bài học</a>
+  <a href="#tu-vung" data-b="luyen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Kỹ năng</a>
   <a href="#tro-choi" data-b="tro-choi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>Trò chơi</a>
   <a href="#ho-so" data-b="ho-so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hồ sơ</a>
 </nav>
@@ -471,24 +491,27 @@
 <div class="md hide" id="md" role="dialog" aria-modal="true" aria-label="Chi tiết"><div class="mdIn"><button class="xbtn" id="mdX" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mdBody"></div></div></div>
 <div class="toast hide" id="toast" role="status"></div>
 
-<script src="data.js?v=20261212m"></script>
-<script src="hanviet.js?v=20261212m"></script>
-<script src="audio/list.js?v=20261212m"></script>
-<script src="config.js?v=20261212m"></script>
-<script src="js/01-core.js?v=20261212m"></script>
-<script src="js/02-skills.js?v=20261212m"></script>
-<script src="js/03-extras.js?v=20261212m"></script>
-<script src="js/03b-cute.js?v=20261212m"></script>
-<script src="js/03c-sandhi.js?v=20261212m"></script>
-<script src="js/04-lessons.js?v=20261212m"></script>
-<script src="js/05-grammar.js?v=20261212m"></script>
-<script src="js/06-games.js?v=20261212m"></script>
-<script src="js/07-tests.js?v=20261212m"></script>
-<script src="js/08-dialogues.js?v=20261212m"></script>
-<script src="js/09-account.js?v=20261212m"></script>
-<script src="js/10-tools.js?v=20261212m"></script>
-<script src="js/11-tonegame.js?v=20261212m"></script>
-<script src="js/12-main.js?v=20261212m"></script>
-<script src="js/13-them.js?v=20261212m"></script>
+<script src="data.js?v=20261212v"></script>
+<script src="vidu.js?v=20261212v"></script>
+<script src="nguphap.js?v=20261212v"></script>
+<script src="hanviet.js?v=20261212v"></script>
+<script src="audio/list.js?v=20261212v"></script>
+<script src="config.js?v=20261212v"></script>
+<script src="js/01-core.js?v=20261212v"></script>
+<script src="js/02-skills.js?v=20261212v"></script>
+<script src="js/03-extras.js?v=20261212v"></script>
+<script src="js/03b-cute.js?v=20261212v"></script>
+<script src="js/03c-sandhi.js?v=20261212v"></script>
+<script src="js/03d-pinyin.js?v=20261212v"></script>
+<script src="js/04-lessons.js?v=20261212v"></script>
+<script src="js/05-grammar.js?v=20261212v"></script>
+<script src="js/06-games.js?v=20261212v"></script>
+<script src="js/07-tests.js?v=20261212v"></script>
+<script src="js/08-dialogues.js?v=20261212v"></script>
+<script src="js/09-account.js?v=20261212v"></script>
+<script src="js/10-tools.js?v=20261212v"></script>
+<script src="js/11-tonegame.js?v=20261212v"></script>
+<script src="js/12-main.js?v=20261212v"></script>
+<script src="js/13-them.js?v=20261212v"></script>
 </body>
 </html>

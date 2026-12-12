@@ -967,3 +967,31 @@ html.cute .plres{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
 }
 .plres{flex-direction:column;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}.plres small{font-size:13px;font-weight:700;opacity:.85;margin-bottom:2px}
 @media(max-width:640px){.revb .btn{white-space:nowrap;padding-inline:12px;font-size:14px}}
+
+/* pinyin: vận mẫu, quy tắc, cặp âm dễ nhầm */
+.fing{font-size:14px;font-weight:700;color:var(--mut);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+#fin .ini .hz small{font-size:12px;color:var(--mut);font-family:inherit}
+.pyr{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;margin-bottom:8px}
+.pyr summary{cursor:pointer;font-weight:700}
+.pyr p{margin:8px 0 0;line-height:1.55}
+.rowsb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pr{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px}
+.pr p{margin:8px 2px 0;font-size:13.5px;color:var(--mut);line-height:1.45}
+.prb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.prb button{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--bg,transparent);padding:8px 10px}
+.prb button:hover{border-color:var(--red)}
+.prb b{font-size:18px;color:var(--red);grid-row:span 2;min-width:26px}
+.prb .hz{font-size:20px}
+.prb small{font-size:12.5px;color:var(--mut)}
+.prvs{font-size:12px;color:var(--mut);font-weight:700}
+.gramn{display:grid;justify-items:center;gap:6px;margin:-10px auto 30px;text-align:center;max-width:420px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:16px;background:var(--card)}
+.gramn b{font-size:15px}
+.gramn small{font-size:12.5px;color:var(--mut)}
+.gramn div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.gramn button{border:1.5px solid var(--line);border-radius:999px;background:transparent;padding:5px 12px;font-size:13.5px;font-weight:600}
+.gramn button:hover{border-color:var(--red)}
+.gramn button.ok{border-color:var(--jade);color:var(--jade);background:var(--jadebg)}
+.node:not(.lock):not(.final)>b,.node:not(.lock):not(.final)>small{cursor:pointer}
+.hsknote{border:1.5px solid light-dark(#f2c94c,#7a6420);background:light-dark(#fff8e1,#3a3110);color:light-dark(#5c4400,#f3e3a8);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;margin:0 0 16px}
+.hsknote b{color:light-dark(#3d2e00,#fff3c4)}
