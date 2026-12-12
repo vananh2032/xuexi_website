@@ -779,3 +779,24 @@ body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e18
 .cupc .cupi{width:62px}
 .cupc.t-g .cupi{filter:drop-shadow(0 4px 5px rgba(200,130,0,.3))}.cupc small{font-size:11.5px;color:var(--mut);font-weight:700}
 @media (prefers-reduced-motion:reduce){.cupn.got .cupi,.cupwin .cupi,.cupwin .rays,.cupwin .sp{animation:none}}
+
+/* nhắc giữ tiến độ trên iPhone */
+.keepbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--card,#fff);color:inherit;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
+.keepbar p{margin:0;font-size:14px;line-height:1.5}
+.keepbar p b{display:block;margin-bottom:2px}
+.keepbar p svg{width:16px;height:16px;vertical-align:-3px}
+.keepbar div{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:900px){.keepbar{bottom:20px}}
+
+/* sửa giao diện nhỏ */
+@media (hover:none) and (pointer:coarse){.kbd{display:none}}
+.wlist button{flex-wrap:wrap;column-gap:8px;row-gap:0}
+.wlist .hz{white-space:nowrap}
+.chap>.hz{font-family:inherit;font-weight:800}
+@media(max-width:600px){.fcin{min-height:230px}}
+@container (max-width:700px){
+ .hcard .hscene{height:min(190px,48cqw);margin-top:-36px}
+}
+#glist button>.hz{font-family:inherit;font-weight:800}
+@media(max-width:600px){.fcbar .grow{order:-1;flex:1 1 100%}.fcbar #fcNo,.fcbar #fcYes{flex:1 1 40%;justify-content:center}}
+@media(max-width:640px){.hcard .hscene{height:150px;margin-top:-30px}}

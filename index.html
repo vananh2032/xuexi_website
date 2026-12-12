@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212a">
+<link rel="stylesheet" href="style.css?v=20261212b">
 </head>
 <body>
 
@@ -195,7 +195,7 @@
   <div class="two">
     <div>
       <div class="fc" id="fc"><div class="fcin" id="fcin" tabindex="0" role="button" aria-label="Lật thẻ">
-        <div class="face front"><div class="hz" id="fcH"></div><div class="hint">Bấm hoặc nhấn Space để lật</div></div>
+        <div class="face front"><div class="hz" id="fcH"></div><div class="hint">Bấm<span class="kbd"> hoặc nhấn phím Space</span> để lật</div></div>
         <div class="face back"><div class="hz" id="fcH2"></div><div class="py" id="fcP"></div><div class="mn" id="fcM"></div><div id="fcBox" style="font-size:14px;opacity:.85"></div></div>
       </div></div>
       <div class="fcbar">
@@ -232,7 +232,7 @@
 </main>
 
 <main id="v-noi" class="viewbox wrap view hide">
-  <div class="vh"><div><h1>Luyện nói</h1><p>Nghe mẫu, rồi bấm micro và đọc to. Máy so chữ nhận được với câu mẫu; nếu micro không dùng được, hãy nói theo và tự chấm.</p></div>
+  <div class="vh"><div><h1>Luyện nói</h1><p>Nghe mẫu, rồi bấm micro và đọc to. Máy so chữ nhận được với câu mẫu (chưa chấm thanh điệu); nếu micro không dùng được, hãy nói theo và tự chấm.</p></div>
     <div class="seg" id="spMode"><button data-m="w" aria-pressed="true">Từ</button><button data-m="s">Câu</button></div></div>
   <div class="two">
     <div class="panel spk" style="text-align:center;padding-block:32px">
@@ -247,6 +247,7 @@
       <div id="micSt" class="muted" style="font-size:14px">Bấm micro rồi đọc to</div>
       <div class="heard hz" id="heard"></div>
       <div style="width:100%"><div class="meter"><i id="spBar"></i></div><b id="spPct"></b></div>
+      <p class="note" style="margin:4px 0 0;font-size:13px;text-align:left">Lưu ý: máy chỉ nhận ra <b>chữ</b> bạn nói, chưa chấm được <b>thanh điệu</b>. Nói sai thanh mà máy vẫn đoán đúng chữ thì vẫn được tính là khớp. Hãy nghe mẫu, nhất là bản <b>Nghe chậm</b>, rồi tự so thanh của mình và dùng phần Tự đánh giá.</p>
       <div class="muted" style="font-size:14px;margin-top:6px">Tự đánh giá</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
         <button class="btn" data-sr="0">Chưa chuẩn</button><button class="btn" data-sr="1">Khá</button><button class="btn j" data-sr="2">Chuẩn</button>
@@ -416,7 +417,7 @@
     <div class="panel"><h3>Sổ từ sai</h3><div id="wrongBox"></div></div>
   </div>
   <div class="pgrid" style="margin-top:20px">
-    <div class="panel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
+    <div class="panel" id="boardPanel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
     <div class="panel"><h3>Cài đặt</h3>
       <div class="setrow"><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
       <h3 class="sub3">Giọng đọc tiếng Trung</h3>
@@ -446,8 +447,20 @@
 <div class="md hide" id="md" role="dialog" aria-modal="true" aria-label="Chi tiết"><div class="mdIn"><button class="xbtn" id="mdX" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mdBody"></div></div></div>
 <div class="toast hide" id="toast" role="status"></div>
 
-<script src="data.js?v=20261212a"></script>
-<script src="config.js?v=20261212a"></script>
-<script src="app.js?v=20261212a"></script>
+<script src="data.js?v=20261212b"></script>
+<script src="audio/list.js?v=20261212b"></script>
+<script src="config.js?v=20261212b"></script>
+<script src="js/01-core.js?v=20261212b"></script>
+<script src="js/02-skills.js?v=20261212b"></script>
+<script src="js/03-extras.js?v=20261212b"></script>
+<script src="js/04-lessons.js?v=20261212b"></script>
+<script src="js/05-grammar.js?v=20261212b"></script>
+<script src="js/06-games.js?v=20261212b"></script>
+<script src="js/07-tests.js?v=20261212b"></script>
+<script src="js/08-dialogues.js?v=20261212b"></script>
+<script src="js/09-account.js?v=20261212b"></script>
+<script src="js/10-tools.js?v=20261212b"></script>
+<script src="js/11-tonegame.js?v=20261212b"></script>
+<script src="js/12-main.js?v=20261212b"></script>
 </body>
 </html>

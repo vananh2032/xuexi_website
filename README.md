@@ -3,7 +3,7 @@
 Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4. Thiết kế: Vân Anh.
 
 - Lộ trình chia thành chặng theo chủ đề, mỗi chặng có ải phải vượt; ải cuối mỗi cấp là bài thi thử.
-- Đủ khoảng 1.200 từ của danh sách HSK 2.0 cấp 1–4, kèm mẫu câu, 32 bài đọc, 20 hội thoại tình huống và 39 điểm ngữ pháp.
+- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, 32 bài đọc, 20 hội thoại tình huống và 39 điểm ngữ pháp.
 - Luyện phát âm, nghe, nói (chấm bằng nhận giọng nói), đọc, viết chữ **theo đúng thứ tự nét** (Hanzi Writer), gõ pinyin, xếp câu.
 - Trang chi tiết từng từ: thứ tự nét, bộ thủ, câu ví dụ, từ có chung chữ.
 - Sổ từ sai tự động, ôn ngắt quãng, chuỗi ngày học có băng giữ chuỗi, thống kê XP 14 ngày.
@@ -18,9 +18,12 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `index.html` | Khung trang |
 | `style.css` | Toàn bộ giao diện |
 | `data.js` | Dữ liệu học: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại, ngữ pháp bổ sung |
-| `app.js` | Toàn bộ chức năng |
+| `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
+| `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Cài như ứng dụng, chạy offline, biểu tượng và ảnh xem trước khi chia sẻ link |
+
+Các tệp trong `js/` dùng chung biến với nhau, nên phải giữ đúng thứ tự nạp như trong `index.html` (`12-main.js` luôn ở cuối). Khi thêm tệp mới vào `js/`, nhớ thêm cả vào danh sách `SHELL` trong `sw.js` và tăng số phiên bản `V` để máy người học tải bản mới.
 
 Muốn thêm từ: mở `data.js`, thêm vào chuỗi `w` của một chủ đề theo dạng `chữ|pinyin|nghĩa;`.
 
@@ -50,14 +53,35 @@ Trang tự chọn một trong ba chế độ:
    service cloud.firestore {
      match /databases/{database}/documents {
        match /progress/{uid} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
+         allow read: if request.auth != null && request.auth.uid == uid;
+         allow write: if request.auth != null && request.auth.uid == uid
+           && request.resource.data.s is string && request.resource.data.s.size() < 900000;
        }
        match /board/{uid} {
+         function okRow() {
+           let d = request.resource.data;
+           return d.keys().hasOnly(['u', 'name', 'xp', 'words', 'gates', 'lv', 'at', 'h'])
+             && d.u == request.auth.uid
+             && d.name is string && d.name.size() <= 40
+             && d.xp is int && d.xp >= 0
+             && d.words is int && d.words >= 0 && d.words <= 1300
+             && d.gates is int && d.gates >= 0 && d.gates <= 60
+             && d.lv is int && d.lv >= 1 && d.lv <= 4
+             && d.h is bool
+             && d.at == request.time;
+         }
+         // mỗi lần ghi chỉ được tăng tối đa 3.000 XP, và không nhanh hơn khoảng 2 XP mỗi giây
+         function gainCap() {
+           return resource.data.at is timestamp
+             ? math.min(3000, 300 + (request.time.toMillis() - resource.data.at.toMillis()) / 500)
+             : 3000;
+         }
          allow read: if request.auth != null;
-         allow create, update: if request.auth != null && request.auth.uid == uid
-           && request.resource.data.keys().hasOnly(['u', 'name', 'xp', 'words', 'gates', 'lv', 'at'])
-           && request.resource.data.xp is int;
-         allow delete: if request.auth != null && request.auth.uid == uid;
+         allow create: if request.auth != null && request.auth.uid == uid
+           && okRow() && request.resource.data.xp <= 30000;
+         allow update: if request.auth != null && request.auth.uid == uid
+           && okRow() && request.resource.data.xp <= resource.data.xp + gainCap();
+         allow delete: if false;
        }
      }
    }
@@ -79,13 +103,16 @@ Trang tự chọn một trong ba chế độ:
 
 Các khóa trong `config.js` được phép để công khai trên GitHub: dữ liệu được bảo vệ bằng Rules ở bước 5 (mỗi người chỉ đọc và ghi tiến độ của chính mình).
 
+Rules ở bước 5 cũng chống gian lận bảng xếp hạng: không ai tự sửa được XP thành con số khổng lồ, vì lần đầu lên bảng tối đa 30.000 XP và mỗi lần ghi sau chỉ tăng thêm có giới hạn. Người học thật có nhiều XP hơn mức đó vẫn được ghi đủ dần qua các lần học tiếp. "Ẩn tôi khỏi bảng xếp hạng" giờ đánh dấu ẩn thay vì xóa, nên không ai xóa rồi tạo lại để lách giới hạn. **Nếu đã dán Rules cũ, hãy dán lại đoạn mới này.**
+
 ## Âm thanh
 
-Trang dùng giọng đọc tiếng Trung có sẵn trong máy người học (Web Speech API). Nếu máy chưa có, trang hiện hướng dẫn cài giọng cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
+Khoảng 1.150 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
 
-Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari.
+Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari. Máy chỉ nhận ra chữ, **chưa chấm được thanh điệu**; trang có ghi rõ điều này cho người học.
 
 ## Nguồn dữ liệu
 
 - Danh sách từ HSK 2.0 đối chiếu với [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary); nghĩa tiếng Việt do trang tự biên soạn.
 - Thứ tự nét: [Hanzi Writer](https://hanziwriter.org) và dữ liệu [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (tải qua jsDelivr khi dùng).
+- Bản ghi âm từ vựng: bộ [audio-cmn](https://github.com/hugolpz/audio-cmn) (giọng Yue Tan, từ dự án Shtooka), giấy phép [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/). Các tệp trong `audio/` giữ nguyên giấy phép này.
