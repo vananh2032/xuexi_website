@@ -64,6 +64,14 @@ setTimeout(() => {
   new ResizeObserver(setH).observe(top);
 }
 
+/* Hồ sơ trên điện thoại: thu gọn các mục dài (sticker, tủ cúp, thống kê, hướng dẫn), bấm tiêu đề để mở */
+if (matchMedia("(max-width: 820px)").matches) document.querySelectorAll("#v-ho-so details.fold").forEach((d) => d.removeAttribute("open"));
+document.querySelectorAll("#v-ho-so details.fold").forEach((d) =>
+  d.addEventListener("toggle", () => {
+    if (d.open && d.querySelector("#stats")) statsRender();
+  }),
+);
+
 lv(); // nạp lại danh sách giọng đọc khi mọi tệp đã sẵn sàng
 muteUI();
 gameBest();
@@ -72,6 +80,11 @@ setWrS(wrS, 1);
 $("hwOut").textContent = S.hwOut === false ? "Hiện khung mờ" : "Ẩn khung mờ";
 hdr();
 tqNew();
+/* đường link có ?lv=2 (từ các trang danh sách hsk2.html…) mở thẳng cấp đó */
+{
+  const ql = +new URLSearchParams(location.search).get("lv");
+  if (ql >= 1 && ql <= 4) S.lv = ql;
+}
 setLv(S.lv);
 route();
 accInit();

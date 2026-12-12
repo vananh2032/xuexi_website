@@ -4,6 +4,8 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 
 - Lộ trình chia thành chặng theo chủ đề, mỗi chặng có ải phải vượt; ải cuối mỗi cấp là bài thi thử.
 - Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, 32 bài đọc, 20 hội thoại tình huống và 39 điểm ngữ pháp.
+- Âm Hán Việt cho mọi từ (bật/tắt trong Hồ sơ → Cài đặt), bài luyện biến điệu (3+3, 不, 一).
+- Xuất danh sách từ hoặc sổ từ sai sang Anki; thông báo nhắc học hằng ngày.
 - Luyện phát âm, nghe, nói (chấm bằng nhận giọng nói), đọc, viết chữ **theo đúng thứ tự nét** (Hanzi Writer), gõ pinyin, xếp câu.
 - Trang chi tiết từng từ: thứ tự nét, bộ thủ, câu ví dụ, từ có chung chữ.
 - Sổ từ sai tự động, ôn ngắt quãng, chuỗi ngày học có băng giữ chuỗi, thống kê XP 14 ngày.
@@ -18,6 +20,8 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `index.html` | Khung trang |
 | `style.css` | Toàn bộ giao diện |
 | `data.js` | Dữ liệu học: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại, ngữ pháp bổ sung |
+| `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
+| `hsk1.html` … `hsk4.html`, `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
 | `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
 | `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
@@ -25,7 +29,7 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 
 Các tệp trong `js/` dùng chung biến với nhau, nên phải giữ đúng thứ tự nạp như trong `index.html` (`12-main.js` luôn ở cuối). Khi thêm tệp mới vào `js/`, nhớ thêm cả vào danh sách `SHELL` trong `sw.js` và tăng số phiên bản `V` để máy người học tải bản mới.
 
-Muốn thêm từ: mở `data.js`, thêm vào chuỗi `w` của một chủ đề theo dạng `chữ|pinyin|nghĩa;`.
+Muốn thêm từ: mở `data.js`, thêm vào chuỗi `w` của một chủ đề theo dạng `chữ|pinyin|nghĩa;`. Âm Hán Việt của từ mới sẽ được ghép từ từng chữ trong `hanviet.js` (nếu chữ đã có); muốn chính xác thì thêm dòng `"từ":"âm hán việt"` vào `HV_W`. Sau đó chạy `node tools/tao-trang-hsk.js` để cập nhật các trang danh sách từ.
 
 ## Đưa lên GitHub Pages
 
@@ -116,3 +120,12 @@ Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Ch
 - Danh sách từ HSK 2.0 đối chiếu với [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary); nghĩa tiếng Việt do trang tự biên soạn.
 - Thứ tự nét: [Hanzi Writer](https://hanziwriter.org) và dữ liệu [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (tải qua jsDelivr khi dùng).
 - Bản ghi âm từ vựng: bộ [audio-cmn](https://github.com/hugolpz/audio-cmn) (giọng Yue Tan, từ dự án Shtooka), giấy phép [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/). Các tệp trong `audio/` giữ nguyên giấy phép này.
+- Âm Hán Việt: sinh tự động từ dữ liệu [hanviet-pinyin-words](https://github.com/ph0ngp/hanviet-pinyin-words) (MIT, © Phong Phan), chọn âm theo pinyin của từng từ; một số âm nhiều cách đọc được chọn tay.
+
+## Google tìm thấy trang
+
+Các trang `hsk1.html` … `hsk4.html` là danh sách từ tĩnh để Google đọc được. Sau khi đưa lên, vào [Google Search Console](https://search.google.com/search-console) → thêm trang `https://vananh2032.github.io/xuexi_website/` (kiểu "Tiền tố URL", xác minh bằng thẻ HTML dán vào `<head>` của `index.html`) → mục **Sơ đồ trang web** → gửi `sitemap.xml`.
+
+## Thông báo nhắc học
+
+Hồ sơ → Cài đặt → **Bật thông báo nhắc học**. Trên Chrome Android, khi trang đã được cài như ứng dụng, điện thoại tự nhắc sau giờ đã chọn nếu hôm nay chưa học (giờ nhắc có thể lệch vài tiếng vì Android tự chọn lúc chạy nền). Trình duyệt khác (kể cả iPhone) chỉ nhắc khi mở trang; với các máy đó, cách chắc chắn nhất là **Thêm lời nhắc vào lịch**.

@@ -345,7 +345,7 @@ function lesIntro() {
     return;
   }
   $("lesIn").innerHTML =
-    `<div class="lq">Chặng ${L.node.ti + 1}, bài ${L.node.i + 1}: làm quen ${L.ws.length} từ mới</div><p class="muted" style="margin:-6px 0 0">Bấm từng thẻ để nghe phát âm. Nhìn kỹ mặt chữ, rồi bắt đầu thử thách.</p><div class="intro">${L.ws.map((w) => `<button class="ic" data-say="${esc(w.h)}"><span class="hz">${esc(w.h)}</span><b>${esc(w.p)}</b><small>${esc(w.m)}</small></button>`).join("")}</div>`;
+    `<div class="lq">Chặng ${L.node.ti + 1}, bài ${L.node.i + 1}: làm quen ${L.ws.length} từ mới</div><p class="muted" style="margin:-6px 0 0">Bấm từng thẻ để nghe phát âm. Nhìn kỹ mặt chữ, rồi bắt đầu thử thách.</p><div class="intro">${L.ws.map((w) => `<button class="ic" data-say="${esc(w.h)}"><span class="hz">${esc(w.h)}</span><b>${esc(w.p)}</b><small>${esc(w.m)}</small>${hvOf(w.h) ? `<small class="hvt">${esc(hvOf(w.h))}</small>` : ""}</button>`).join("")}</div>`;
   foot(
     "",
     '<span class="muted" style="font-weight:600">Bạn có 3 trái tim. Sai 3 lần sẽ phải làm lại.</span>',
