@@ -5,9 +5,9 @@
 const HEART =
   '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 const STAR = (on) =>
-  `<svg viewBox="0 0 24 24" class="st ${on ? "on" : ""}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`;
+  `<svg viewBox="0 0 24 24" class="st ${on ? "on" : ""}" aria-hidden="true"><path class="ps" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/><path class="ph" d="M12 20.6C6.4 16.5 2.8 13.3 2.8 9.1 2.8 6.4 4.9 4.4 7.5 4.4c1.8 0 3.5 1 4.5 2.6 1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2 4.7 4.7 0 4.2-3.6 7.4-9.2 11.5z"/></svg>`;
 const BIGSTAR =
-  '<svg class="bst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+  '<svg class="bst" viewBox="0 0 24 24" aria-hidden="true"><path class="ps" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/><path class="ph" d="M12 20.6C6.4 16.5 2.8 13.3 2.8 9.1 2.8 6.4 4.9 4.4 7.5 4.4c1.8 0 3.5 1 4.5 2.6 1-1.6 2.7-2.6 4.5-2.6 2.6 0 4.7 2 4.7 4.7 0 4.2-3.6 7.4-9.2 11.5z"/></svg>';
 const LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 let AC = null;
