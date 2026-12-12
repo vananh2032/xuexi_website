@@ -895,3 +895,25 @@ html.cute #path .node.lock .n svg{filter:none}
 html.cute #path .node.cur .n{box-shadow:0 0 0 8px var(--bg),0 0 0 14px #ffe0eb,0 12px 22px -10px rgba(252,118,165,.6)}
 html.cute #path .node .n:hover{transform:translateY(-2px)}
 html.cute #path .node .n:active{transform:scale(.95)}
+/* Đầu chặng: vòng tiến độ quanh chữ Hán chủ đề, tên chặng gọn, chấm ải */
+.chap{grid-template-columns:62px minmax(0,1fr);gap:14px;padding:12px 18px 12px 12px;border-radius:22px;background:linear-gradient(120deg,var(--ink),color-mix(in srgb,var(--ink) 82%,var(--red)));box-shadow:0 14px 26px -18px color-mix(in srgb,var(--ink) 80%,transparent)}
+.chring{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
+.chring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 88%,#fff)}
+.chring .hz{position:relative;font-style:normal;font-size:27px;font-weight:700;color:#fff;font-family:"Noto Sans SC",sans-serif}
+.chring em{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--jade);border:2px solid var(--ink)}
+.chap.ok .chring{background:conic-gradient(var(--jade) 100%,transparent 0)}
+.chtx{display:grid;gap:3px}
+.chap .chno{font-size:12.5px;font-weight:700;opacity:.7;letter-spacing:.01em}
+.chap .chtx b{font-size:17px;line-height:1.25}
+.chdots{display:flex;align-items:center;gap:5px;margin-top:3px}
+.chdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.chdots i.bs{border-radius:3px;width:11px;height:11px}
+.chdots i.on{background:var(--red)}
+.chap.ok .chdots i.on{background:var(--jade)}
+.chdots small{margin-left:6px;font-size:12px;opacity:.7}
+html.cute .chap{background:linear-gradient(120deg,#fff,#fff0f6);color:var(--ink);border:2px solid var(--line);box-shadow:0 10px 22px -16px rgba(252,118,165,.6)}
+html.cute .chring{background:conic-gradient(#fc76a5 calc(var(--p)*1%),#ffe3ed 0)}
+html.cute .chring::before{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
+html.cute .chring em{border-color:#fff}
+html.cute .chdots i{background:#ffd9e6}html.cute .chdots i.on{background:#fc76a5}
+.chap .chring .hz{width:auto;height:auto;background:none;border-radius:0;box-shadow:none}

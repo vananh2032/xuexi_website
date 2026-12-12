@@ -151,7 +151,10 @@ function pathRender() {
   TOP[lv].forEach((tp, ti) => {
     const ns = st.map((n, i) => ({ n, i })).filter((o) => o.n.ti === ti),
       dn = ns.filter((o) => nodeDone(o.n)).length;
-    h += `<div class="chap ${dn === ns.length ? "ok" : ""}"><span class="hz">${dn === ns.length ? "✓" : ti + 1}</span><div><b>Chặng ${ti + 1}: ${esc(tp.t)}</b><small>${tp.ws.length} từ · ${dn}/${ns.length} ải nhỏ</small></div></div>`;
+    const ok = dn === ns.length,
+      pct = Math.round((dn / ns.length) * 100),
+      gl = ((tp.ws[0] && tp.ws[0].h) || "学")[0];
+    h += `<div class="chap ${ok ? "ok" : ""}"><span class="chring" style="--p:${pct}"><i class="hz">${esc(gl)}</i>${ok ? "<em>✓</em>" : ""}</span><div class="chtx"><small class="chno">Chặng ${ti + 1} · ${tp.ws.length} từ</small><b>${esc(tp.t)}</b><span class="chdots" aria-label="${dn}/${ns.length} ải">${ns.map((o) => `<i class="${nodeDone(o.n) ? "on" : ""} ${o.n.type === "boss" ? "bs" : ""}"></i>`).join("")}<small>${dn}/${ns.length} ải</small></span></div></div>`;
     ns.forEach(({ n, i }) => {
       const sv = S.les[n.k] || 0,
         lock = !unlocked(lv, i),
