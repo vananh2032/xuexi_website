@@ -720,12 +720,11 @@ select.search{appearance:auto}
 .md .wlist{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .cert .seal3{right:24px}
 .wh .lnk.hz{font-size:18px;font-weight:600}
-/* Nút bài đang khóa: mỏng nhẹ, viền nét đứt, không khối 3D xám */
-#path .node.lock .n{background:var(--card);border:2.5px dashed color-mix(in srgb,var(--mut) 38%,transparent);color:color-mix(in srgb,var(--mut) 75%,transparent);box-shadow:0 10px 22px -16px #14213d59}
-#path .node.lock .n::before{display:none}
-#path .node.lock .n svg{width:28px;height:28px}
-#path .node.lock .n:hover{filter:none;border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
-#path .node.lock .n:active{transform:none}
+/* Nút bài đang khóa: kiểu nút 3D như cũ, tông đỏ hồng nhạt */
+#path .node.lock .n{background:radial-gradient(circle at 34% 28%,#ffe1de 0,#ffb8b1 58%,#f7978e 100%);color:#fff;box-shadow:0 7px 0 #e2776e,0 12px 18px -8px rgba(226,119,110,.45),inset 0 0 0 5px rgba(255,255,255,.28)}
+#path .node.lock .n::before{opacity:.6}
+#path .node.lock .n svg{width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(160,50,40,.35))}
+#path .node.boss.lock .n{background:radial-gradient(circle at 34% 28%,#ffe1de 0,#ffb8b1 58%,#f7978e 100%)}
 /* ===== Điểm nhấn hồng (bổ sung cho đỏ) ===== */
 :root{--pk:light-dark(#ff4f8b,#ff7aa8);--pks:light-dark(#ffe8f0,#3a1f2c)}
 body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e1826) 0%,transparent 60%),radial-gradient(800px 600px at 20% 0%,light-dark(#dcefff,#132038) 0%,transparent 60%),var(--bg);background-attachment:fixed}
@@ -750,20 +749,23 @@ body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e18
 .seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--red),var(--pk))}
 .bookd .more2{background:var(--pks);color:var(--pk)}
 /* ===== Cúp chặng ===== */
-.t-g{--c1:#ffc928;--c2:#ffe27a;--c3:#eda100;--w1:#ffd54a;--w2:#ffb300;--g:#ff8a3d}
-.t-s{--c1:#d5dee8;--c2:#f1f5f9;--c3:#9fadbd;--w1:#e3e9f0;--w2:#b9c5d2;--g:#5b9dff}
-.t-b{--c1:#e9a066;--c2:#f8c99a;--c3:#b4672f;--w1:#f1b47f;--w2:#cf8246;--g:#e5533b}
-.t-l{--c1:light-dark(#e6ebf2,#2a3346);--c2:light-dark(#f1f4f8,#323c52);--c3:light-dark(#d2d9e3,#232b3c);--w1:light-dark(#edf1f6,#2d3649);--w2:light-dark(#dde3ec,#262f41);--g:light-dark(#d2d9e3,#232b3c)}
-.cupn{display:grid;justify-items:center;gap:2px;margin:4px 0 26px;text-align:center;max-width:240px}
-.cupn svg{width:116px;height:116px}
-.cupn.got svg{filter:drop-shadow(0 12px 16px rgba(237,161,0,.35));animation:cupf 3.2s ease-in-out infinite}
-.cupn.t-s.got svg{filter:drop-shadow(0 12px 16px rgba(120,140,170,.35))}
-.cupn.t-b.got svg{filter:drop-shadow(0 12px 16px rgba(180,103,47,.35))}
+.cupi{display:block;height:auto;user-select:none;-webkit-user-drag:none}
+.t-s .cupi{filter:grayscale(1) brightness(1.08) contrast(1.15) drop-shadow(0 4px 5px rgba(90,110,140,.3))}
+.t-b .cupi{filter:sepia(.5) hue-rotate(-22deg) saturate(1.25) brightness(.82)}
+.t-l .cupi{filter:grayscale(1) brightness(1.18) opacity(.38)}
+.t-g{--c1:#ffc928;--c3:#e08a00;--w1:#ffd54a;--w2:#ffb300}.t-s{--c1:#d5dee8;--c3:#7f8ea0;--w1:#e3e9f0;--w2:#b9c5d2}.t-b{--c1:#e9a066;--c3:#a95d27;--w1:#f1b47f;--w2:#cf8246}.t-l{--c1:#e6ebf2;--c3:#8a95a8;--w1:#edf1f6;--w2:#dde3ec}
+.cupn{display:grid;justify-items:center;gap:4px;margin:4px 0 26px;text-align:center;max-width:240px}
+.cupn .cupi{width:150px}
+.cupn.got .cupi{animation:cupf 3.2s ease-in-out infinite}
+.cupn.t-g.got .cupi{filter:drop-shadow(0 12px 14px rgba(237,161,0,.35))}
+.cupn.t-s.got .cupi{filter:grayscale(1) brightness(1.12) contrast(.95) drop-shadow(0 12px 14px rgba(120,140,170,.35))}
+.cupn.t-b.got .cupi{filter:sepia(.5) hue-rotate(-22deg) saturate(1.25) brightness(.82) drop-shadow(0 12px 14px rgba(180,103,47,.35))}
 .cupn b{font-size:15px}.cupn small{color:var(--mut);font-size:13px}
 .cupn:not(.got) b{color:var(--mut)}
 @keyframes cupf{50%{transform:translateY(-6px)}}
-.cupwin{position:relative;width:240px;height:210px;display:grid;place-items:center;margin-top:6px}
-.cupwin svg{width:190px;height:190px;position:relative;filter:drop-shadow(0 16px 20px rgba(237,161,0,.4));animation:cpop .7s cubic-bezier(.2,1.5,.4,1) both}
+.cupwin{position:relative;width:280px;height:230px;display:grid;place-items:center;margin-top:6px}
+.cupwin .cupi{width:250px;position:relative;animation:cpop .7s cubic-bezier(.2,1.5,.4,1) both}
+.cupwin.t-g .cupi{filter:drop-shadow(0 16px 20px rgba(237,161,0,.4))}
 .cupwin .rays{position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--w1) 45%,transparent) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 16s linear infinite}
 .cupwin .sp{position:absolute;left:var(--l);top:var(--t);font-style:normal;font-size:22px;color:var(--w2);animation:tw 1.8s ease-in-out var(--d,0s) infinite}
 @keyframes cpop{from{transform:scale(.2) rotate(-14deg);opacity:0}}
@@ -772,8 +774,8 @@ body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e18
 .tier{display:inline-block;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--c1) 30%,var(--card));color:var(--c3);border:1px solid color-mix(in srgb,var(--c3) 30%,transparent)}
 .cabrow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;padding-block:10px;border-top:1px solid var(--line)}
 .cabrow:first-child{border-top:0}
-.cabcups{display:flex;flex-wrap:wrap;gap:6px}
-.cupc{display:grid;justify-items:center;width:58px}
-.cupc svg{width:54px;height:54px}
-.cupc small{font-size:11.5px;color:var(--mut);font-weight:700;margin-top:-4px}
-.cupc:not(.t-l) svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.cabcups{display:flex;flex-wrap:wrap;gap:8px}
+.cupc{display:grid;justify-items:center;width:66px;gap:2px}
+.cupc .cupi{width:62px}
+.cupc.t-g .cupi{filter:drop-shadow(0 4px 5px rgba(200,130,0,.3))}.cupc small{font-size:11.5px;color:var(--mut);font-weight:700}
+@media (prefers-reduced-motion:reduce){.cupn.got .cupi,.cupwin .cupi,.cupwin .rays,.cupwin .sp{animation:none}}

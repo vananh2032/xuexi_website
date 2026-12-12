@@ -326,7 +326,7 @@ const stages=lv=>{const out=[];(TOP[lv]||[]).forEach((tp,ti)=>{const n=Math.ceil
 const nodeDone=n=>(S.les[n.k]||0)>0;
 const CUPN={g:'Cúp vàng',s:'Cúp bạc',b:'Cúp đồng'};
 const cupOf=(lv,ti)=>{const ns=stages(lv).filter(n=>n.ti===ti),b=ns.find(n=>n.type==='boss');if(!b||!nodeDone(b))return null;const s=ns.reduce((a,n)=>a+(S.les[n.k]||0),0),m=ns.length*3,r=s/m;return{t:r>=.9?'g':r>=.67?'s':'b',s,m}};
-const cupSvg=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cup"/></svg>`;
+const cupSvg=c=>`<img class="cupi" src="cup.webp" alt="" draggable="false" loading="lazy">`;
 const cupNode=(lv,ti)=>{const c=cupOf(lv,ti);return `<div class="cupn t-${c?c.t:'l'} ${c?'got':''}">${cupSvg()}<b>${c?CUPN[c.t]+' · chặng '+(ti+1):'Cúp chặng '+(ti+1)}</b><small>${c?c.s+' / '+c.m+' sao'+(c.t!=='g'?' · làm lại để nâng cúp':''):'Vượt ải chặng để nhận cúp'}</small></div>`};
 const lvOpen=lv=>lv===1||(S.test[lv-1]||0)>=60||!!(S.open&&S.open[lv]);
 const unlocked=(lv,i)=>lvOpen(lv)&&(i===0||nodeDone(stages(lv)[i-1]));
