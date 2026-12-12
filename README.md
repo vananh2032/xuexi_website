@@ -111,7 +111,7 @@ Rules ở bước 5 cũng chống gian lận bảng xếp hạng: không ai tự
 
 ## Âm thanh
 
-Khoảng 1.150 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
+Khoảng 1.150 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. 60 từ khác có bản ghép từ bản ghi từng âm tiết (đã áp dụng biến điệu), chỉ dùng khi máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
 
 Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari. Máy chỉ nhận ra chữ, **chưa chấm được thanh điệu**; trang có ghi rõ điều này cho người học.
 
