@@ -917,3 +917,53 @@ html.cute .chring::before{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
 html.cute .chring em{border-color:#fff}
 html.cute .chdots i{background:#ffd9e6}html.cute .chdots i.on{background:#fc76a5}
 .chap .chring .hz{width:auto;height:auto;background:none;border-radius:0;box-shadow:none}
+/* ===== Thêm: ôn tập, xếp lớp, pháo giấy, lịch học, tủ cúp gọn ===== */
+.revwrap{display:grid;gap:12px}
+.rev{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px}
+.revi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:700;color:#fff;background:linear-gradient(140deg,#ff8a5b,var(--red))}
+.rev.place .revi{background:linear-gradient(140deg,#7c8cff,#3156d6)}
+.rev b{display:block;font-size:17px}.rev small{color:var(--mut);font-size:14px}
+.revb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.rev{grid-template-columns:44px minmax(0,1fr)}.revi{width:44px;height:44px;font-size:22px}.revb{grid-column:1/-1;justify-content:stretch}.revb .btn{flex:1}}
+.cfbox{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+.cfbox i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cff var(--t) cubic-bezier(.25,.6,.4,1) var(--d) forwards}
+@keyframes cff{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.shareb{margin-top:14px}
+.plm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(15,20,35,.45);backdrop-filter:blur(4px)}
+.plbox{position:relative;width:min(100%,460px);padding:28px 24px 24px;border-radius:26px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.plx{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--mut);font-size:16px}
+.plbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 34px 10px 0}.plbar i{display:block;height:100%;background:var(--red);border-radius:inherit;transition:width .3s}
+.plh{font-size:64px;font-weight:700;margin:10px 0 4px}
+.plo{display:grid;gap:8px;text-align:left}
+.plo .plskip{color:var(--mut);justify-content:center;text-align:center}
+.plres{width:84px;height:84px;margin:6px auto 12px;border-radius:24px;display:grid;place-items:center;font-size:42px;color:#fff;background:linear-gradient(140deg,#ff8a5b,var(--red))}
+.plbox h2{font-size:24px;margin:0 0 8px}
+.calg{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:calc(var(--w)*22px)}
+.calg i,.callg i{aspect-ratio:1;border-radius:4px;background:var(--soft)}
+.calg i.fut{background:transparent}
+.calg i.c1,.callg i.c1{background:color-mix(in srgb,var(--red) 25%,var(--card))}
+.calg i.c2,.callg i.c2{background:color-mix(in srgb,var(--red) 50%,var(--card))}
+.calg i.c3,.callg i.c3{background:color-mix(in srgb,var(--red) 75%,var(--card))}
+.calg i.c4,.callg i.c4{background:var(--red)}
+.calf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
+.callg{display:flex;align-items:center;gap:3px}.callg i{width:12px;display:inline-block}
+.cabrow.fold1 .cabcups{display:none}
+.cabmore{justify-self:start;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:13.5px;padding:6px 14px;border-radius:99px}
+.cabmore:hover{color:var(--red);border-color:var(--red)}
+/* chế độ dễ thương: đồng bộ màu còn sót */
+html.cute .mic{background:linear-gradient(170deg,#ff9cc0,#fc76a5);color:#fff;box-shadow:0 12px 24px -12px rgba(252,118,165,.7)}
+html.cute .lv button[aria-pressed=true]{background:#fc76a5;color:#fff}
+html.cute .tparts div{background:#ffffff33}
+html.cute .revi{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
+html.cute .rev.place .revi{background:linear-gradient(170deg,#c9b6ff,#9b86f0)}
+html.cute .plres{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
+/* điện thoại: rồng to hơn, tranh gọn hơn */
+@container (max-width:460px){
+ .htx{padding:22px 20px 0}
+ .htx h1{font-size:28px;margin-top:12px}
+ .htx p{display:none}
+ .hgo{margin-top:16px;min-height:48px}
+ .hcard .hscene{height:min(260px,70cqw);margin-top:-18px}
+}
+.plres{flex-direction:column;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}.plres small{font-size:13px;font-weight:700;opacity:.85;margin-bottom:2px}
+@media(max-width:640px){.revb .btn{white-space:nowrap;padding-inline:12px;font-size:14px}}

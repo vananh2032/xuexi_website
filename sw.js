@@ -26,6 +26,7 @@ const SHELL = [
   "js/10-tools.js",
   "js/11-tonegame.js",
   "js/12-main.js",
+  "js/13-them.js",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
