@@ -879,11 +879,11 @@ details.fold[open]>summary{margin-bottom:14px}
 /* Dễ thương: nút bài hồng trong trẻo, trái tim thay ngôi sao */
 .st .ph,.bst .ph{display:none}
 html.cute .st .ps,html.cute .bst .ps{display:none}html.cute .st .ph,html.cute .bst .ph{display:inline}
-html.cute #path .node .n,html.cute #path .node.done .n,html.cute #path .node.boss.done .n{background:radial-gradient(circle at 34% 28%,#ffb3cf 0,#ff79a8 42%,#f2558e 100%);box-shadow:0 7px 0 #dc3f78,0 12px 18px -8px rgba(242,85,142,.45),inset 0 0 0 5px rgba(255,255,255,.25)}
-html.cute #path .node .n::before{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
-html.cute #path .node.cur .n{box-shadow:0 7px 0 #dc3f78,0 0 0 8px var(--bg),0 0 0 14px #ffd3e3,inset 0 0 0 5px rgba(255,255,255,.25)}
-html.cute #path .node .n .bst{fill:#fff;stroke:none;opacity:1;filter:drop-shadow(0 2px 0 rgba(200,40,100,.35))}
+html.cute #path .node .n,html.cute #path .node.done .n,html.cute #path .node.boss.done .n{background:radial-gradient(circle at 50% 28%,#ffb5d0 0,#ff90b7 34%,#fc71a1 72%,#f96b9e 100%);box-shadow:0 6px 0 #f0679a,0 10px 16px -8px rgba(249,107,158,.45),inset 0 0 0 4px rgba(255,255,255,.22)}
+html.cute #path .node .n::before{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0))}
+html.cute #path .node.cur .n{box-shadow:0 6px 0 #f0679a,0 0 0 8px var(--bg),0 0 0 14px #ffe0eb,inset 0 0 0 4px rgba(255,255,255,.22)}
+html.cute #path .node .n .bst{fill:#fff;stroke:none;opacity:1;filter:drop-shadow(0 1px 1px rgba(240,103,154,.35))}
 html.cute #path .node.cur .n .bst{fill:#fff}
-html.cute #path .node.done .n .bst{fill:#fff;stroke:#ffe1ec;stroke-width:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 2px 0 rgba(200,40,100,.35))}
-html.cute .st{fill:#ffe0eb;stroke:#f6bfd3}
-html.cute .st.on{fill:#ff5c93;stroke:#e23f78;filter:drop-shadow(0 1px 2px rgba(226,63,120,.4))}
+html.cute #path .node.done .n .bst{fill:#fff;stroke:none;filter:drop-shadow(0 1px 1px rgba(240,103,154,.35));animation:none}
+html.cute .st{fill:#ffe0eb;stroke:none}
+html.cute .st.on{fill:#fc71a1;stroke:none;filter:none}
