@@ -720,11 +720,11 @@ select.search{appearance:auto}
 .md .wlist{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .cert .seal3{right:24px}
 .wh .lnk.hz{font-size:18px;font-weight:600}
-/* Nút bài đang khóa: kiểu nút 3D như cũ, tông đỏ hồng nhạt */
-#path .node.lock .n{background:radial-gradient(circle at 34% 28%,#ffe1de 0,#ffb8b1 58%,#f7978e 100%);color:#fff;box-shadow:0 7px 0 #e2776e,0 12px 18px -8px rgba(226,119,110,.45),inset 0 0 0 5px rgba(255,255,255,.28)}
-#path .node.lock .n::before{opacity:.6}
-#path .node.lock .n svg{width:30px;height:30px;filter:drop-shadow(0 1px 1px rgba(160,50,40,.35))}
-#path .node.boss.lock .n{background:radial-gradient(circle at 34% 28%,#ffe1de 0,#ffb8b1 58%,#f7978e 100%)}
+/* Nút bài chưa học: tròn mịn như giọt nước (giống bản hồng), tông đỏ san hô nhạt */
+#path .node.lock .n{background:linear-gradient(170deg,#fff6f5 0%,#ffe2de 100%);color:#ef8b82;box-shadow:0 8px 18px -10px rgba(239,139,130,.55)}
+#path .node.lock .n::before{opacity:.9}
+#path .node.lock .n svg{width:30px;height:30px;filter:none}
+#path .node.lock .n:hover{transform:translateY(-2px)}
 /* ===== Điểm nhấn hồng (bổ sung cho đỏ) ===== */
 :root{--pk:light-dark(#ff4f8b,#ff7aa8);--pks:light-dark(#ffe8f0,#3a1f2c)}
 body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e1826) 0%,transparent 60%),radial-gradient(800px 600px at 20% 0%,light-dark(#dcefff,#132038) 0%,transparent 60%),var(--bg);background-attachment:fixed}
