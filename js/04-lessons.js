@@ -12,6 +12,7 @@ const LOCK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 let AC = null;
 function beep(k) {
+  if (k === "ok") heartPop();
   if (S.mute) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
@@ -610,6 +611,7 @@ function lesEnd(win) {
     const cp = L.boss ? cupOf(L.lv, L.node.ti) : null;
     $("lesIn").innerHTML =
       `<div class="res">${cp ? `<div class="cupwin t-${cp.t}"><div class="rays"></div>${cupSvg()}<i class="sp" style="--l:8%;--t:22%">★</i><i class="sp" style="--l:86%;--t:16%;--d:.5s">★</i><i class="sp" style="--l:14%;--t:72%;--d:1s">✦</i><i class="sp" style="--l:82%;--t:68%;--d:1.4s">✦</i></div><span class="tier t-${cp.t}">${CUPN[cp.t]}</span><h2>Bạn nhận cúp chặng ${L.node.ti + 1}!</h2><p class="muted" style="margin:0">${esc(TOP[L.lv][L.node.ti].t)} · ${cp.s} / ${cp.m} sao cả chặng${cp.t !== "g" ? " · làm lại các bài để nâng lên " + (cp.t === "b" ? "cúp bạc" : "cúp vàng") : ""}</p>` : `<svg class="pd"><use href="#mascot"/></svg><div class="seal2 hz">${st === 3 ? "优" : st === 2 ? "良" : "过"}</div><h2>${st === 3 ? "Hoàn hảo!" : st === 2 ? "Làm tốt lắm!" : "Hoàn thành bài!"}</h2>`}<div class="bigstars">${[1, 2, 3].map((k) => STAR(st >= k)).join("")}</div><div class="rstats"><div><b>+${xp}</b><span>XP</span></div><div><b>${Math.round((L.total / (L.total + L.mist)) * 100)}%</b><span>chính xác</span></div><div><b>${L.best}</b><span>đúng liên tiếp</span></div></div>${st < 3 ? '<p class="muted">Làm lại không sai câu nào để đạt 3 sao.</p>' : ""}</div>`;
+    {const g=stkGive();$('lesIn').querySelector('.res').insertAdjacentHTML('beforeend',`<div class="stkwin"><span class="stki">${stkSvg(g.t)}</span><div><small>${g.nw?'Sticker mới!':'Thêm một sticker'}</small><b>${g.t.n}</b></div></div>`)}
     $("lesBar").style.width = "100%";
     foot("ok", "", "Tiếp tục");
     L.go = closeLes;

@@ -392,7 +392,7 @@ function profRender() {
   $("achv").innerHTML = [
     [S.xp, "tổng XP"],
     [wordsN(), "từ đã nhớ"],
-    [gatesN(), "ải chặng đã vượt"],
+    [gatesN(), "cúp chặng"],
     [stN, "sao"],
     [streakNow(), "ngày liên tiếp"],
     ["HSK " + topLv(), "cấp hiện tại"],
@@ -405,6 +405,7 @@ function profRender() {
         `<div class="${lvPassed(l) ? "ok" : ""}"><small>Thi HSK ${l}</small><b>${S.test[l] != null ? S.test[l] + "%" : "–"}</b>${(S.testF || {})[l] != null ? `<small>đề chuẩn ${S.testF[l]}/${FULL[l].max}</small>` : ""}</div>`,
     )
     .join("");
+  {S.stk=S.stk||{};const n=STK.filter(t=>S.stk[t.id]).length;$('stkT').textContent='Sổ tay sticker · '+n+' / '+STK.length;$('stkG').innerHTML=STK.map(t=>{const c=S.stk[t.id]||0;return `<div class="stkc ${c?'':'no'}" title="${c?t.n+' ×'+c:'Chưa có'}"><span class="stki">${stkSvg(t)}</span><small>${c?t.n:'?'}</small>${c>1?`<em>×${c}</em>`:''}</div>`}).join('')}
   {
     let got = 0,
       all = 0;

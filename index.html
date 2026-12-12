@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('xuexi-cute')==='1')document.documentElement.classList.add('cute')}catch(e){}</script>
 <title>Chinh phục tiếng Trung</title>
 <meta name="description" content="Học tiếng Trung miễn phí kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4: 1.200 từ vựng HSK, thứ tự nét chữ, luyện nghe nói đọc viết, ngữ pháp, hội thoại và đề thi thử chuẩn HSK.">
 <meta name="theme-color" content="#c8281f">
@@ -22,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212b">
+<link rel="stylesheet" href="style.css?v=20261212d">
 </head>
 <body>
 
@@ -51,7 +52,7 @@
     <div class="chips">
       <span class="chip" title="Chuỗi ngày học liên tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c4.6 0 7.5-3 7.5-7 0-3.7-2.4-5.9-3.8-8.1-.5 1.8-1.5 2.9-2.7 3.4.4-3.6-1-7-4-9.3.2 3.3-1.6 5.6-3.3 7.8C4.400 11.900 4.500 13.500 4.500 16c0 4 2.900 7 7.500 7z" fill="url(#gfl)"/><path d="M12 22c2.200 0 3.600-1.500 3.600-3.400 0-1.900-1.300-3-2.100-4.300-.4 1-1 1.500-1.700 1.800.1-1.700-.5-3.100-1.700-4.200 0 1.700-.9 2.700-1.600 3.700-.5.700-.4 1.500-.4 2.900C8.100 20.500 9.800 22 12 22z" fill="#ffe27a"/></svg><b id="cStreak">0</b><small>ngày</small></span>
       <span class="chip" title="XP hôm nay / mục tiêu 50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 9 12 21.5 2 9z" fill="#ff5a4a"/><path d="M2 9h20L12 21.5z" fill="#c8281f"/><path d="M8 9 12 3l4 6-4 12.5z" fill="#ff9a8a"/><path d="M6.5 3 8 9H2zM17.5 3 16 9h6z" fill="#ffc4ba"/></svg><b id="cToday">0</b><small>/50 XP</small></span>
-      <button class="chip mute" id="mute" aria-pressed="true" aria-label="Âm hiệu trò chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="muteT" hidden>Âm hiệu</span></button>
+      <button class="chip mute cutebtn" id="cuteT" aria-pressed="false" aria-label="Chế độ dễ thương" title="Chế độ dễ thương"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C6 16.5 2.5 13.2 2.5 8.8 2.5 6 4.7 4 7.3 4c1.9 0 3.6 1 4.7 2.6C13.1 5 14.8 4 16.7 4c2.6 0 4.8 2 4.8 4.8 0 4.4-3.5 7.7-9.5 12.2z" fill="currentColor"/></svg></button><button class="chip mute" id="mute" aria-pressed="true" aria-label="Âm hiệu trò chơi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="muteT" hidden>Âm hiệu</span></button>
     </div>
   </div>
   <nav class="wrap sub hide" id="sub" aria-label="Kỹ năng">
@@ -411,6 +412,7 @@
     <div class="panel acc" id="acc"></div>
     <div class="panel"><h3>Thành tích</h3><div class="achv" id="achv"></div><div class="tbest" id="tbest"></div><div class="frz" id="frz"></div></div>
   </div>
+  <div class="panel stkb" style="margin-top:20px"><h3 id="stkT">Sổ tay sticker</h3><div id="stkG"></div><p class="note">Mỗi bài học xong được tặng một sticker ngẫu nhiên, ưu tiên sticker bạn chưa có. Sưu tầm đủ 16 sticker nhé!</p></div>
   <div class="panel cab" style="margin-top:20px"><h3 id="cupsT">Tủ cúp</h3><div id="cups"></div><p class="note">Vượt ải cuối mỗi chặng để nhận cúp. Tổng sao của chặng quyết định màu cúp: từ 90% sao là cúp vàng, từ 67% là cúp bạc, còn lại là cúp đồng. Làm lại bài để nâng cúp.</p></div>
   <div class="pgrid" style="margin-top:20px">
     <div class="panel"><h3>Thống kê học tập</h3><div id="stats"></div></div>
@@ -419,7 +421,7 @@
   <div class="pgrid" style="margin-top:20px">
     <div class="panel" id="boardPanel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
     <div class="panel"><h3>Cài đặt</h3>
-      <div class="setrow"><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
+      <div class="setrow"><button class="btn" id="cuteB"></button><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
       <h3 class="sub3">Giọng đọc tiếng Trung</h3>
       <div class="setrow"><select class="search" id="voiceSel" aria-label="Chọn giọng đọc" style="margin:0;flex:1 1 220px"></select><button class="btn" id="voiceTest">Nghe thử</button><button class="btn" id="voiceHelpB">Cách cài giọng</button></div>
       <p class="note" id="voiceSt"></p>
@@ -447,20 +449,21 @@
 <div class="md hide" id="md" role="dialog" aria-modal="true" aria-label="Chi tiết"><div class="mdIn"><button class="xbtn" id="mdX" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mdBody"></div></div></div>
 <div class="toast hide" id="toast" role="status"></div>
 
-<script src="data.js?v=20261212b"></script>
-<script src="audio/list.js?v=20261212b"></script>
-<script src="config.js?v=20261212b"></script>
-<script src="js/01-core.js?v=20261212b"></script>
-<script src="js/02-skills.js?v=20261212b"></script>
-<script src="js/03-extras.js?v=20261212b"></script>
-<script src="js/04-lessons.js?v=20261212b"></script>
-<script src="js/05-grammar.js?v=20261212b"></script>
-<script src="js/06-games.js?v=20261212b"></script>
-<script src="js/07-tests.js?v=20261212b"></script>
-<script src="js/08-dialogues.js?v=20261212b"></script>
-<script src="js/09-account.js?v=20261212b"></script>
-<script src="js/10-tools.js?v=20261212b"></script>
-<script src="js/11-tonegame.js?v=20261212b"></script>
-<script src="js/12-main.js?v=20261212b"></script>
+<script src="data.js?v=20261212d"></script>
+<script src="audio/list.js?v=20261212d"></script>
+<script src="config.js?v=20261212d"></script>
+<script src="js/01-core.js?v=20261212d"></script>
+<script src="js/02-skills.js?v=20261212d"></script>
+<script src="js/03-extras.js?v=20261212d"></script>
+<script src="js/03b-cute.js?v=20261212d"></script>
+<script src="js/04-lessons.js?v=20261212d"></script>
+<script src="js/05-grammar.js?v=20261212d"></script>
+<script src="js/06-games.js?v=20261212d"></script>
+<script src="js/07-tests.js?v=20261212d"></script>
+<script src="js/08-dialogues.js?v=20261212d"></script>
+<script src="js/09-account.js?v=20261212d"></script>
+<script src="js/10-tools.js?v=20261212d"></script>
+<script src="js/11-tonegame.js?v=20261212d"></script>
+<script src="js/12-main.js?v=20261212d"></script>
 </body>
 </html>
