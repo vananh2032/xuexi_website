@@ -887,3 +887,12 @@ html.cute #path .node.cur .n .bst{fill:#fff}
 html.cute #path .node.done .n .bst{fill:#fff;stroke:none;filter:drop-shadow(0 1px 1px rgba(240,103,154,.35));animation:none}
 html.cute .st{fill:#ffe0eb;stroke:none}
 html.cute .st.on{fill:#fc71a1;stroke:none;filter:none}
+/* Dễ thương: nút bài bo tròn, phồng 3D */
+html.cute #path .node .n,html.cute #path .node.done .n,html.cute #path .node.boss.done .n{background:radial-gradient(circle at 50% 30%,#ffc4da 0,#ff98bc 36%,#fc71a1 72%,#f2629a 100%);box-shadow:0 9px 0 #e2568d,0 16px 22px -10px rgba(226,86,141,.5),inset 0 -9px 14px rgba(214,62,122,.28),inset 0 7px 10px rgba(255,255,255,.5);transition:transform .12s,box-shadow .12s}
+html.cute #path .node .n::before{display:block;left:22%;top:9%;width:50%;height:26%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0))}
+html.cute #path .node.boss .n{border-radius:32px}
+html.cute #path .node.lock .n{background:radial-gradient(circle at 50% 30%,#fff 0,#ffe6ef 40%,#ffcfe0 100%);color:#f590b6;box-shadow:0 9px 0 #f6b5cd,0 16px 22px -12px rgba(246,150,190,.5),inset 0 -8px 12px rgba(245,140,180,.22),inset 0 7px 10px rgba(255,255,255,.8)}
+html.cute #path .node.lock .n svg{filter:none}
+html.cute #path .node.cur .n{box-shadow:0 9px 0 #e2568d,0 0 0 8px var(--bg),0 0 0 14px #ffe0eb,inset 0 -9px 14px rgba(214,62,122,.28),inset 0 7px 10px rgba(255,255,255,.5)}
+html.cute #path .node:not(.lock) .n:hover{transform:translateY(-2px)}
+html.cute #path .node:not(.lock) .n:active{transform:translateY(6px);box-shadow:0 3px 0 #e2568d,inset 0 -6px 10px rgba(214,62,122,.28),inset 0 5px 8px rgba(255,255,255,.5)}
