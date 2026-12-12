@@ -995,3 +995,19 @@ html.cute .plres{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
 .node:not(.lock):not(.final)>b,.node:not(.lock):not(.final)>small{cursor:pointer}
 .hsknote{border:1.5px solid light-dark(#f2c94c,#7a6420);background:light-dark(#fff8e1,#3a3110);color:light-dark(#5c4400,#f3e3a8);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;margin:0 0 16px}
 .hsknote b{color:light-dark(#3d2e00,#fff3c4)}
+
+/* học thử / đăng ký */
+.regwall{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.regIn{width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 22px 20px;box-shadow:0 20px 60px #0003;display:grid;gap:12px;text-align:center}
+.regTop{display:grid;place-items:center}.regTop svg{width:86px;height:86px}
+.regIn h2{margin:0;font-size:clamp(22px,5vw,26px);font-weight:800}
+.regWhy{margin:0;color:var(--mut)}
+.regIn ul{margin:0;padding:12px 14px 12px 32px;text-align:left;background:var(--soft);border-radius:14px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
+.regIn .btn{justify-content:center;width:100%}
+.regIn .btn svg{width:18px;height:18px}
+.regIn small{color:var(--mut);font-size:12.5px}
+body.walled{overflow:hidden}
+.trialbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border-radius:16px;border:1.5px solid light-dark(#f2c94c,#7a6420);background:light-dark(#fff8e1,#3a3110)}
+.trialbar div{display:grid;gap:2px;flex:1 1 240px}
+.trialbar span{font-size:14px;color:light-dark(#5c4400,#f3e3a8);line-height:1.45}
+.trialbar .btn svg{width:16px;height:16px}

@@ -44,8 +44,8 @@ Trang sẽ có địa chỉ `https://vananh2032.github.io/xuexi_website/`.
 Trang tự chọn một trong ba chế độ:
 
 1. **Mở bên trong Claude** (artifact): dùng tài khoản Claude như trước.
-2. **Có cấu hình Firebase trong `config.js`**: người học bấm "Đăng nhập bằng Google" ở trang Hồ sơ; tiến độ đồng bộ giữa các máy và có bảng xếp hạng.
-3. **Không có gì** (mặc định): chế độ khách, tiến độ lưu trên trình duyệt; người học dùng "Sao lưu tiến độ" / "Khôi phục từ tệp" để chuyển sang máy khác.
+2. **Có cấu hình Firebase trong `config.js`**: người chưa đăng nhập chỉ được **học thử** chặng 1 của HSK 1, mục Phát âm và bài xếp lớp. Muốn học tiếp (các chặng sau, luyện kỹ năng, ngữ pháp, trò chơi, thi thử…) phải bấm "Đăng ký bằng Google". Tiến độ học thử được gộp vào tài khoản; tiến độ đồng bộ giữa các máy và có bảng xếp hạng. Phần chặn nằm trong `js/14-dangky.js` (sửa `TRIAL_VIEWS` hoặc `trialNode` để đổi phạm vi học thử).
+3. **Không có gì** (mặc định, `firebase: null`): không chặn gì, chế độ khách, tiến độ lưu trên trình duyệt; người học dùng "Sao lưu tiến độ" / "Khôi phục từ tệp" để chuyển sang máy khác.
 
 ### Bật đăng nhập Google bằng Firebase (miễn phí, khoảng 10 phút)
 
