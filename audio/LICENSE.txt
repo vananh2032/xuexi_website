@@ -1,3 +1,5 @@
 Bản ghi âm trong thư mục này lấy từ bộ audio-cmn (https://github.com/hugolpz/audio-cmn),
 giọng Yue Tan (dự án Shtooka), giấy phép CC BY-SA (https://creativecommons.org/licenses/by-sa/3.0/).
 Tên tệp đã đổi thành mã Unicode của chữ; nội dung âm thanh giữ nguyên.
+Các tệp của những từ trong danh sách AUDIO_SYN (audio/list.js) được ghép từ bản ghi âm tiết của bộ audio-cmn
+(giọng Chen Wang, CC BY-SA); đã cắt khoảng lặng và cân âm lượng. Các tệp ghép này cũng theo giấy phép CC BY-SA.
