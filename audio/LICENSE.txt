@@ -1,0 +1,3 @@
+Bản ghi âm trong thư mục này lấy từ bộ audio-cmn (https://github.com/hugolpz/audio-cmn),
+giọng Yue Tan (dự án Shtooka), giấy phép CC BY-SA (https://creativecommons.org/licenses/by-sa/3.0/).
+Tên tệp đã đổi thành mã Unicode của chữ; nội dung âm thanh giữ nguyên.
