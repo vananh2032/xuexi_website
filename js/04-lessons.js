@@ -126,6 +126,25 @@ const cupNode = (lv, ti) => {
   const c = cupOf(lv, ti);
   return `<div class="cupn t-${c ? c.t : "l"} ${c ? "got" : ""}">${cupSvg()}<b>${c ? CUPN[c.t] + " · chặng " + (ti + 1) : "Cúp chặng " + (ti + 1)}</b><small>${c ? c.s + " / " + c.m + " sao" + (c.t !== "g" ? " · làm lại để nâng cúp" : "") : "Vượt ải chặng để nhận cúp"}</small></div>`;
 };
+/* ngữ pháp đi kèm từng chặng: chia đều các điểm ngữ pháp của cấp cho các chặng (không khóa bài) */
+const gramOf = (lv, ti) => {
+  const g = (GR[lv] || []).length,
+    t = (TOP[lv] || []).length || 1;
+  const a = Math.floor((ti * g) / t),
+    b = Math.floor(((ti + 1) * g) / t);
+  const out = [];
+  for (let k = a; k < b; k++) out.push(k);
+  return out;
+};
+const gramNode = (lv, ti) => {
+  const ks = gramOf(lv, ti);
+  if (!ks.length) return "";
+  const gk = S.gok || {},
+    dn = ks.filter((k) => gk[lv + "-" + k]).length;
+  return `<div class="gramn"><b>Ngữ pháp đi kèm chặng ${ti + 1}</b><small>${dn}/${ks.length} điểm đã nắm · nên học trước khi sang chặng sau</small><div>${ks
+    .map((k) => `<button data-gogr="${k}" class="${gk[lv + "-" + k] ? "ok" : ""}">${gk[lv + "-" + k] ? "✓ " : ""}${esc(GR[lv][k].t)}</button>`)
+    .join("")}</div></div>`;
+};
 const lvOpen = (lv) => lv === 1 || (S.test[lv - 1] || 0) >= 60 || !!(S.open && S.open[lv]);
 const unlocked = (lv, i) => lvOpen(lv) && (i === 0 || nodeDone(stages(lv)[i - 1]));
 const lvPassed = (lv) => (S.test[lv] || 0) >= 60;
@@ -168,7 +187,8 @@ function pathRender() {
       else
         h +=
           `<div class="node boss ${sv ? "done" : ""} ${lock ? "lock" : ""} ${i === cur ? "cur" : ""}" style="--x:0">${i === cur ? '<div class="bub">Vượt ải!</div>' : ""}<button class="n hz" data-i="${i}" aria-label="Ải chặng ${ti + 1}${lock ? " (đang khóa)" : ""}">${lock ? LOCK : "关"}</button>${stars}<b>Ải chặng ${ti + 1}</b><small>12 câu · sai tối đa 2</small></div>` +
-          cupNode(lv, ti);
+          cupNode(lv, ti) +
+          gramNode(lv, ti);
     });
   });
   h += `<div class="node final ${cur < 0 ? "cur" : ""}" style="--x:0">${cur < 0 ? '<div class="bub">Ải cuối!</div>' : ""}<button class="n hz" data-gotest="${lv}">考</button><b>Ải cuối: Thi thử HSK ${lv}</b><small>${S.test[lv] != null ? "Điểm cao nhất " + S.test[lv] + "%" + (lvPassed(lv) ? " · Đã vượt" : "") : lv < 4 ? "Đạt 60% để mở HSK " + (lv + 1) : "Đạt 60% để hoàn thành lộ trình"}</small></div>`;
@@ -187,6 +207,16 @@ function pathRender() {
  ${nx ? `<div class="panel"><h3>${nx.type === "boss" ? "Ải chặng " + (nx.ti + 1) + ": " + esc(TOP[lv][nx.ti].t) : "Tiếp theo: chặng " + (nx.ti + 1) + ", bài " + (nx.i + 1)}</h3>${nx.type === "boss" ? `<p class="muted" style="margin:0">12 câu hỏi trộn từ cả ${nx.ws.length} từ của chặng. Sai quá 2 câu là phải làm lại.</p>` : `<div class="wlist">${nx.ws.map((w) => `<button data-say="${esc(w.h)}"><span class="hz">${esc(w.h)}</span><small>${esc(w.m)}</small></button>`).join("")}</div>`}<button class="btn p big" style="width:100%;justify-content:center;margin-top:12px" data-start="${cur}">${nx.type === "boss" ? "Vượt ải" : "Vào học"}</button></div>` : ""}${map}`;
 }
 function pathClick(e) {
+  const gr = e.target.closest("[data-gogr]");
+  if (gr) {
+    location.hash = "ngu-phap";
+    gRender(+gr.dataset.gogr);
+    setTimeout(() => {
+      const d = $("gdet");
+      if (d && matchMedia("(max-width: 820px)").matches) d.scrollIntoView({ block: "start" });
+    }, 60);
+    return;
+  }
   const g = e.target.closest("[data-gotest]");
   if (g) {
     const l = +g.dataset.gotest;
@@ -204,7 +234,8 @@ function pathClick(e) {
     startLesson(S.lv, +s2.dataset.start);
     return;
   }
-  const b = e.target.closest("button.n[data-i]");
+  const nd = e.target.closest(".node:not(.final)"),
+    b = e.target.closest("button.n[data-i]") || (nd && nd.querySelector("button.n[data-i]"));
   if (!b) return;
   const i = +b.dataset.i;
   if (!unlocked(S.lv, i)) {
