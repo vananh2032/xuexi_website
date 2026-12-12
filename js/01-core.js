@@ -64,6 +64,15 @@ const IC = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 };
 const $ = (id) => document.getElementById(id);
+/* âm Hán Việt (hanviet.js): theo từ, nếu không có thì ghép từng chữ; trả về "" khi người học tắt hiển thị */
+const hvRaw = (h) => {
+  const w = (window.HV_W || {})[h];
+  if (w) return w;
+  const c = window.HV_C || {},
+    r = [...String(h)].map((x) => c[x]).filter(Boolean);
+  return r.length === [...String(h)].length ? r.join(" ") : "";
+};
+const hvOf = (h) => (S.hvOff ? "" : hvRaw(h));
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -149,6 +158,7 @@ function gain(n) {
       );
     }
   }
+  if (typeof notifMeta === "function" && S.notif) setTimeout(notifMeta, 0);
   S.xp += n;
   S.today += n;
   S.hist = S.hist || {};
@@ -275,6 +285,7 @@ function sayTTS(text, r) {
 document.querySelectorAll("#fcSay,#spSay,#rdSay").forEach((b) => (b.innerHTML = IC.spk + "Nghe"));
 $("spSlow").innerHTML = IC.slow + "Nghe chậm";
 $("tqPlay").innerHTML = IC.spk;
+$("sdPlay").innerHTML = IC.spk;
 $("lsPlay").innerHTML = IC.spk.replace("<svg", '<svg style="width:52px;height:52px"');
 $("mic").innerHTML = IC.mic;
 

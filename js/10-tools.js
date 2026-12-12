@@ -112,17 +112,17 @@ function wordDetail(h) {
   const sens = SALL.filter(
     (o) => o.s[0].split(" ").includes(w.h) || o.s[0].replace(/ /g, "").includes(w.h),
   ).slice(0, 3);
-  const hv = HV.find((x) => x[0] === w.h),
+  const hv = hvRaw(w.h),
     wc = (S.wrong || {})[w.h] || 0,
     box = S.box[w.h] || 0;
   mdOpen(
     `<div class="wdh"><div><div class="hz wdbig">${esc(w.h)}</div><div class="wdpy">${esc(w.p)}</div><div class="wdmn">${esc(w.m)}</div>
-  <div class="wdtags"><span>HSK ${lvOf}</span>${tp ? `<span>${esc(tp.t)}</span>` : ""}${hv ? `<span>Hán Việt: ${esc(hv[1])}</span>` : ""}<span>${box >= 2 ? "Đã nhớ" : box ? "Đang học" : "Chưa học"}</span>${wc ? `<span class="bad">Sai ${wc} lần</span>` : ""}</div>
+  <div class="wdtags"><span>HSK ${lvOf}</span>${tp ? `<span>${esc(tp.t)}</span>` : ""}${hv ? `<span class="hvtag">Hán Việt: ${esc(hv)}</span>` : ""}<span>${box >= 2 ? "Đã nhớ" : box ? "Đang học" : "Chưa học"}</span>${wc ? `<span class="bad">Sai ${wc} lần</span>` : ""}</div>
   <div class="setrow"><button class="btn p" data-say="${esc(w.h)}">${IC.spk}Nghe</button><button class="btn" data-say="${esc(w.h)}" data-r=".55">${IC.slow}Nghe chậm</button></div></div></div>
  <h3 class="wdsec">Thứ tự nét</h3><div class="wdchars">${chars
    .map((c, i) => {
      const r = radOf(c);
-     return `<div class="wdc"><div class="wdhw" id="wdhw${i}" data-c="${esc(c)}"></div><button class="btn" data-anim="${i}">Xem viết nét</button>${r ? `<small>Bộ <span class="hz">${esc(r[0])}</span> ${esc(r[1])} · ${esc(r[2])}</small>` : ""}</div>`;
+     return `<div class="wdc"><div class="wdhw" id="wdhw${i}" data-c="${esc(c)}"></div>${hvRaw(c) ? `<b class="hvt">${esc(hvRaw(c))}</b>` : ""}<button class="btn" data-anim="${i}">Xem viết nét</button>${r ? `<small>Bộ <span class="hz">${esc(r[0])}</span> ${esc(r[1])} · ${esc(r[2])}</small>` : ""}</div>`;
    })
    .join("")}</div>
  ${sens.length ? `<h3 class="wdsec">Câu ví dụ</h3><div class="exs">${sens.map((o) => `<div class="ex"><button class="spk" data-say="${esc(o.s[0].replace(/ /g, ""))}" aria-label="Nghe">${IC.spk}</button><div><div class="hz">${esc(o.s[0].replace(/ /g, ""))}</div><div class="p">${esc(o.s[1])}</div><div class="v">${esc(o.s[2])}</div></div></div>`).join("")}</div>` : ""}
@@ -259,6 +259,7 @@ $("remT").value = S.remT || "20:00";
 $("remT").onchange = () => {
   S.remT = $("remT").value;
   save();
+  notifMeta();
 };
 $("remIcs").onclick = () => {
   const [t1, t2] = ($("remT").value || "20:00").split(":"),
@@ -294,7 +295,86 @@ $("remIcs").onclick = () => {
   dl("nhac-hoc-tieng-trung.ics", ics, "text/calendar");
   toast("Mở tệp vừa tải để thêm lời nhắc hằng ngày vào lịch");
 };
+/* ---- thông báo nhắc học (không cần máy chủ) ----
+   Trang ghi "hôm nay đã học chưa" vào bộ nhớ đệm để service worker đọc được.
+   Chrome/Edge trên Android (đã cài trang như ứng dụng) cho chạy nền định kỳ: sw.js tự hiện thông báo
+   sau giờ nhắc nếu hôm nay chưa học. Các trình duyệt khác chỉ nhắc khi người học mở trang. */
+const notifOk = () => "Notification" in window && "serviceWorker" in navigator;
+async function notifMeta() {
+  if (!S.notif || !("caches" in window)) return;
+  try {
+    const c = await caches.open("xuexi-meta"),
+      old = await c.match("meta.json").then((r) => (r ? r.json() : {})).catch(() => ({}));
+    await c.put(
+      "meta.json",
+      new Response(JSON.stringify({ on: true, t: S.remT || "20:00", day: S.day === dstr(new Date()) && S.today > 0 ? S.day : "", streak: streakNow(), sent: old.sent || "" }), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+  } catch (e) {}
+}
+async function notifSync() {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    if (!reg.periodicSync) return false;
+    const st = await navigator.permissions.query({ name: "periodic-background-sync" }).catch(() => null);
+    if (st && st.state !== "granted") return false;
+    if (S.notif) await reg.periodicSync.register("nhac-hoc", { minInterval: 3 * 3600 * 1000 });
+    else await reg.periodicSync.unregister("nhac-hoc");
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+async function notifUI() {
+  const b = $("remNotif"),
+    st = $("remNotifSt");
+  if (!b) return;
+  if (!notifOk()) {
+    b.classList.add("hide");
+    st.textContent = "Trình duyệt này chưa hỗ trợ thông báo. Hãy dùng lời nhắc trong lịch ở trên.";
+    return;
+  }
+  const on = S.notif && Notification.permission === "granted";
+  b.textContent = on ? "Tắt thông báo nhắc học" : "Bật thông báo nhắc học";
+  if (!on) {
+    st.textContent =
+      Notification.permission === "denied"
+        ? "Bạn đã chặn thông báo của trang. Mở cài đặt trang web của trình duyệt để cho phép lại."
+        : "Trang sẽ gửi thông báo sau giờ học đã chọn nếu hôm nay bạn chưa học.";
+    return;
+  }
+  const bg = await notifSync();
+  st.textContent = bg
+    ? "Đã bật. Điện thoại sẽ tự nhắc sau giờ học nếu hôm nay bạn chưa học (thời điểm có thể lệch vài giờ tùy máy)."
+    : "Đã bật, nhưng trình duyệt này chỉ nhắc khi bạn mở trang. Muốn được nhắc cả khi không mở trang: dùng Chrome trên Android và cài trang như ứng dụng, hoặc thêm lời nhắc vào lịch ở trên (cách chắc chắn nhất, kể cả iPhone).";
+}
+$("remNotif").onclick = async () => {
+  if (S.notif && Notification.permission === "granted") {
+    S.notif = false;
+    save();
+    await notifSync();
+    try {
+      await caches.delete("xuexi-meta");
+    } catch (e) {}
+    toast("Đã tắt thông báo nhắc học");
+    return notifUI();
+  }
+  const p = await Notification.requestPermission();
+  if (p !== "granted") {
+    toast("Chưa được phép gửi thông báo");
+    return notifUI();
+  }
+  S.notif = true;
+  S.remT = $("remT").value || "20:00";
+  save();
+  await notifMeta();
+  toast("Đã bật thông báo nhắc học lúc " + S.remT);
+  notifUI();
+};
 function remindCheck() {
+  notifMeta();
+  notifUI();
   if (!S.remT) return;
   const [h, m] = S.remT.split(":").map(Number),
     n = new Date(),
@@ -362,6 +442,25 @@ function statsRender() {
  <div class="achv" style="margin-top:12px"><div><b>${due}</b><span>thẻ cần ôn hôm nay</span></div><div><b>${c[1]}</b><span>từ đang học</span></div><div><b>${c[2] + c[3]}</b><span>từ đã vững (${c[3]} thuộc lòng)</span></div></div>
  <div class="setrow"><button class="btn p" data-go="due">Ôn thẻ đến hạn</button></div>`;
 }
+/* ================= xuất sang Anki =================
+   Tệp văn bản cách nhau bằng tab, có dòng tiêu đề cho Anki 2.1.55 trở lên:
+   mặt trước là chữ Hán, mặt sau là pinyin, nghĩa và âm Hán Việt; cột 3 là nhãn (tag). */
+function ankiExport(list, name, tag) {
+  if (!list.length) return toast("Chưa có từ nào để tải");
+  const clean = (s) => String(s).replace(/[\t\r\n]+/g, " ");
+  const rows = list.map((w) => {
+    const hv = hvRaw(w.h);
+    const back = `<div style="font-size:1.3em;color:#c8281f">${esc(w.p)}</div><div>${esc(w.m)}</div>${hv ? `<div style="color:#0b7a6e">Hán Việt: ${esc(hv)}</div>` : ""}`;
+    return [`<span style="font-size:2em">${esc(w.h)}</span>`, back, `HSK${w.l} ${tag}`].map(clean).join("\t");
+  });
+  dl(name, ["#separator:tab", "#html:true", "#tags column:3", ...rows].join("\n") + "\n", "text/tab-separated-values");
+  toast(`Đã tải ${list.length} thẻ. Mở Anki → Tệp → Nhập để thêm vào bộ thẻ.`);
+}
+$("ankiLv").onclick = () => ankiExport(words(), `anki-hsk${S.lv}.txt`, "chinh-phuc-tieng-trung");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-anki]");
+  if (b) ankiExport(wrongList(), "anki-so-tu-sai.txt", "so-tu-sai");
+});
 function wrongRender() {
   const l = wrongList();
   $("wrongBox").innerHTML = l.length
@@ -373,7 +472,7 @@ function wrongRender() {
         )
         .join(
           "",
-        )}</div><div class="setrow"><button class="btn p" data-go="wrong">Ôn sổ từ sai</button></div>`
+        )}</div><div class="setrow"><button class="btn p" data-go="wrong">Ôn sổ từ sai</button><button class="btn" data-anki="wrong">Tải về Anki</button></div>`
     : '<p class="muted" style="margin:0">Sổ đang trống. Những từ bạn làm sai trong bài học, luyện tập, trò chơi và thi thử sẽ được ghi vào đây.</p>';
 }
 document.addEventListener("click", (e) => {
@@ -427,6 +526,7 @@ function profRender() {
   $("frz").innerHTML =
     `<span class="ice" aria-hidden="true">冰</span><span><b>${S.frz || 0}/2 băng giữ chuỗi</b><small>Học đủ mỗi 7 ngày liên tiếp được tặng 1 băng. Lỡ nghỉ một ngày, băng tự dùng để giữ chuỗi.</small></span>`;
   $("mute2").textContent = S.mute ? "Bật âm hiệu" : "Tắt âm hiệu";
+  $("hvB").textContent = "Âm Hán Việt: " + (S.hvOff ? "Tắt" : "Bật");
   $("hideMe").textContent = S.hideBoard ? "Hiện tôi trên bảng xếp hạng" : "Ẩn tôi khỏi bảng xếp hạng";
   statsRender();
   wrongRender();
@@ -434,6 +534,13 @@ function profRender() {
   boardRender();
   $("installB").classList.toggle("hide", !instEv);
 }
+$("hvB").onclick = () => {
+  S.hvOff = !S.hvOff;
+  save();
+  profRender();
+  fcShow();
+  toast(S.hvOff ? "Đã ẩn âm Hán Việt" : "Đã hiện âm Hán Việt dưới mỗi từ");
+};
 $("mute2").onclick = () => {
   S.mute = !S.mute;
   save();

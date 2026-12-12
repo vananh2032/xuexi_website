@@ -103,6 +103,7 @@ function fcShow() {
   $("fcH2").textContent = w.h;
   $("fcP").textContent = w.p;
   $("fcM").textContent = w.m;
+  $("fcHv").textContent = hvOf(w.h) ? "Hán Việt: " + hvOf(w.h) : "";
   const b = S.box[w.h] || 0;
   $("fcBox").textContent = b ? "Hộp nhớ " + b + " / 5" : "Từ mới";
   $("fcCount").textContent =
@@ -173,7 +174,7 @@ function wl() {
       )
       .map(
         ({ w, i }) =>
-          `<button class="wi ${(S.box[w.h] || 0) >= 2 ? "s2" : ""} ${cur === w ? "cur" : ""}" data-i="${i}"><span class="hz">${esc(w.h)}</span><b style="font-size:14px">${esc(w.p)}</b><small>${esc(w.m)}</small></button>`,
+          `<button class="wi ${(S.box[w.h] || 0) >= 2 ? "s2" : ""} ${cur === w ? "cur" : ""}" data-i="${i}"><span class="hz">${esc(w.h)}</span><b style="font-size:14px">${esc(w.p)}</b><small>${esc(w.m)}</small>${hvOf(w.h) ? `<small class="hvt">${esc(hvOf(w.h))}</small>` : ""}</button>`,
       )
       .join("") || '<p class="muted">Không tìm thấy từ nào.</p>';
 }
@@ -629,6 +630,7 @@ function wrShow() {
   $("wrC").textContent = it.c;
   $("wrP").textContent = it.w.p;
   $("wrM").innerHTML =
+    (hvOf(it.c) ? `<span class="hvt">Hán Việt: ${esc(hvOf(it.c))}</span> · ` : "") +
     `trong <button class="lnk hz" data-wd="${esc(it.w.h)}">${esc(it.w.h)}</button> · ${esc(it.w.m)}`;
   $("ghost").textContent = it.c;
   strokes = [];

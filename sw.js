@@ -1,13 +1,14 @@
 /* Service worker: cho phép mở trang khi mất mạng và cài như ứng dụng.
    Tệp của trang: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu.
    Font, Hanzi Writer, dữ liệu nét chữ: dùng bản đã lưu, cập nhật ngầm. */
-const V = "xuexi-v6",
+const V = "xuexi-v7",
   RT = "xuexi-rt";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "data.js",
+  "hanviet.js",
   "config.js",
   "manifest.webmanifest",
   "audio/list.js",
@@ -15,6 +16,7 @@ const SHELL = [
   "js/02-skills.js",
   "js/03-extras.js",
   "js/03b-cute.js",
+  "js/03c-sandhi.js",
   "js/04-lessons.js",
   "js/05-grammar.js",
   "js/06-games.js",
@@ -40,7 +42,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== V && k !== RT).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== V && k !== RT && k !== "xuexi-meta").map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -81,5 +83,45 @@ self.addEventListener("fetch", (e) => {
         .catch(() => m);
       return m || net;
     }),
+  );
+});
+
+/* Nhắc học: Chrome trên Android (trang đã cài như ứng dụng) gọi sự kiện này định kỳ.
+   Nếu đã qua giờ nhắc mà hôm nay chưa học thì hiện một thông báo (mỗi ngày tối đa một lần). */
+const dstr = (d) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+self.addEventListener("periodicsync", (e) => {
+  if (e.tag !== "nhac-hoc") return;
+  e.waitUntil(
+    (async () => {
+      const c = await caches.open("xuexi-meta");
+      const r = await c.match("meta.json");
+      if (!r) return;
+      const m = await r.json();
+      const now = new Date(),
+        today = dstr(now),
+        [h, mi] = String(m.t || "20:00").split(":").map(Number);
+      if (!m.on || m.day === today || m.sent === today) return;
+      if (now.getHours() * 60 + now.getMinutes() < h * 60 + mi) return;
+      const open = await self.clients.matchAll({ type: "window" });
+      if (open.some((w) => w.visibilityState === "visible")) return;
+      await self.registration.showNotification("Đến giờ học tiếng Trung rồi!", {
+        body: m.streak ? `Học một bài 5 phút để giữ chuỗi ${m.streak} ngày nhé.` : "Một bài 5 phút thôi, bắt đầu nào!",
+        icon: "icons/icon-192.png",
+        badge: "icons/icon-192.png",
+        tag: "nhac-hoc",
+      });
+      m.sent = today;
+      await c.put("meta.json", new Response(JSON.stringify(m), { headers: { "content-type": "application/json" } }));
+    })(),
+  );
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const ws = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (ws.length) return ws[0].focus();
+      return self.clients.openWindow("./#bai-hoc");
+    })(),
   );
 });

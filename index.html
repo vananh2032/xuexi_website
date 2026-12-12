@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212e">
+<link rel="stylesheet" href="style.css?v=20261212f">
 </head>
 <body>
 
@@ -165,6 +165,7 @@
 
 
 </div>
+  <nav class="lvlinks" aria-label="Danh sách từ vựng theo cấp">Danh sách từ vựng có pinyin, nghĩa và Hán Việt: <a href="hsk1.html">HSK 1</a> · <a href="hsk2.html">HSK 2</a> · <a href="hsk3.html">HSK 3</a> · <a href="hsk4.html">HSK 4</a></nav>
 </main>
 
 <main id="v-phat-am" class="viewbox wrap view hide">
@@ -183,6 +184,22 @@
       <button class="btn" id="tqNext" style="margin-top:8px">Câu khác</button>
     </div>
   </div>
+  <div class="panel sdp" style="margin-top:20px">
+    <h3>Biến điệu: khi nói, có lúc phải đổi thanh</h3>
+    <p class="muted" style="margin-top:-4px">Từ điển ghi thanh gốc, nhưng người Trung Quốc đọc khác ở 3 trường hợp dưới đây. Máy nhận giọng chưa chấm được thanh, nên phần này giúp bạn tự nghe và nói đúng.</p>
+    <div class="sdrules">
+      <div><b>3 + 3 → 2 + 3</b><span>Hai thanh 3 liền nhau thì thanh 3 đầu đọc thành thanh 2.</span><em><span class="hz">你好</span> nǐ hǎo → <b>ní</b> hǎo</em></div>
+      <div><b><span class="hz">不</span> (bù) + thanh 4 → bú</b><span>不 vốn là bù, gặp thanh 4 thì đọc bú. Gặp thanh khác giữ bù.</span><em><span class="hz">不是</span> bù shì → <b>bú</b> shì</em></div>
+      <div><b>Chữ <span class="hz">一</span> (yī) đổi theo thanh sau</b><span>Trước thanh 4 đọc yí; trước thanh 1, 2, 3 đọc yì. Đếm số, số thứ tự thì giữ yī.</span><em><span class="hz">一个</span> → <b>yí</b> gè · <span class="hz">一天</span> → <b>yì</b> tiān</em></div>
+    </div>
+    <div class="sdq">
+      <div class="sdcard"><button class="big-play" id="sdPlay" aria-label="Nghe"></button><div><div class="hz sdh" id="sdH"></div><div class="muted" style="font-size:14px">Từ điển ghi: <b id="sdCit"></b></div><div class="hvt" id="sdHv" style="font-size:14px"></div></div><b id="sdScore" class="sdsc">0 / 0</b></div>
+      <div class="muted" style="font-size:14px;margin:10px 0 6px">Khi nói thật, từ này đọc là?</div>
+      <div class="opts" id="sdOpts"></div>
+      <div class="fb" id="sdFb"></div>
+      <button class="btn" id="sdNext" style="margin-top:8px">Câu khác</button>
+    </div>
+  </div>
   <div class="panel" style="margin-top:20px">
     <h3>Thanh mẫu (phụ âm đầu) và cách đọc gần đúng</h3>
     <div class="ini" id="ini"></div>
@@ -197,7 +214,7 @@
     <div>
       <div class="fc" id="fc"><div class="fcin" id="fcin" tabindex="0" role="button" aria-label="Lật thẻ">
         <div class="face front"><div class="hz" id="fcH"></div><div class="hint">Bấm<span class="kbd"> hoặc nhấn phím Space</span> để lật</div></div>
-        <div class="face back"><div class="hz" id="fcH2"></div><div class="py" id="fcP"></div><div class="mn" id="fcM"></div><div id="fcBox" style="font-size:14px;opacity:.85"></div></div>
+        <div class="face back"><div class="hz" id="fcH2"></div><div class="py" id="fcP"></div><div class="mn" id="fcM"></div><div class="hvt" id="fcHv"></div><div id="fcBox" style="font-size:14px;opacity:.85"></div></div>
       </div></div>
       <div class="fcbar">
         <button class="btn" id="fcSay"></button><button class="btn" id="fcDet">Chi tiết</button>
@@ -210,6 +227,8 @@
       <h3 id="wlTitle">Danh sách từ</h3>
       <input class="search" id="wlQ" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa…" aria-label="Tìm từ">
       <div class="wl" id="wl"></div>
+      <div class="setrow" style="margin-top:12px"><button class="btn" id="ankiLv">Tải về Anki</button></div>
+      <p class="note" style="margin-top:6px">Tải cả danh sách từ của cấp này thành tệp để nhập vào Anki (ứng dụng thẻ ghi nhớ). Trong Anki: Tệp → Nhập, chọn tệp vừa tải, kiểu ghi chú "Basic".</p>
     </div>
   </div>
 </main>
@@ -412,30 +431,31 @@
     <div class="panel acc" id="acc"></div>
     <div class="panel"><h3>Thành tích</h3><div class="achv" id="achv"></div><div class="tbest" id="tbest"></div><div class="frz" id="frz"></div></div>
   </div>
-  <div class="panel stkb" style="margin-top:20px"><h3 id="stkT">Sổ tay sticker</h3><div id="stkG"></div><p class="note">Mỗi bài học xong được tặng một sticker ngẫu nhiên, ưu tiên sticker bạn chưa có. Sưu tầm đủ 16 sticker nhé!</p></div>
-  <div class="panel cab" style="margin-top:20px"><h3 id="cupsT">Tủ cúp</h3><div id="cups"></div><p class="note">Vượt ải cuối mỗi chặng để nhận cúp. Tổng sao của chặng quyết định màu cúp: từ 90% sao là cúp vàng, từ 67% là cúp bạc, còn lại là cúp đồng. Làm lại bài để nâng cúp.</p></div>
+  <details class="panel stkb fold" style="margin-top:20px" open><summary><h3 id="stkT">Sổ tay sticker</h3></summary><div id="stkG"></div><p class="note">Mỗi bài học xong được tặng một sticker ngẫu nhiên, ưu tiên sticker bạn chưa có. Sưu tầm đủ 16 sticker nhé!</p></details>
+  <details class="panel cab fold" style="margin-top:20px" open><summary><h3 id="cupsT">Tủ cúp</h3></summary><div id="cups"></div><p class="note">Vượt ải cuối mỗi chặng để nhận cúp. Tổng sao của chặng quyết định màu cúp: từ 90% sao là cúp vàng, từ 67% là cúp bạc, còn lại là cúp đồng. Làm lại bài để nâng cúp.</p></details>
   <div class="pgrid" style="margin-top:20px">
-    <div class="panel"><h3>Thống kê học tập</h3><div id="stats"></div></div>
+    <details class="panel fold" open><summary><h3>Thống kê học tập</h3></summary><div id="stats"></div></details>
     <div class="panel"><h3>Sổ từ sai</h3><div id="wrongBox"></div></div>
   </div>
   <div class="pgrid" style="margin-top:20px">
     <div class="panel" id="boardPanel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
     <div class="panel"><h3>Cài đặt</h3>
-      <div class="setrow"><button class="btn" id="cuteB"></button><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
+      <div class="setrow"><button class="btn" id="cuteB"></button><button class="btn" id="hvB"></button><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
       <h3 class="sub3">Giọng đọc tiếng Trung</h3>
       <div class="setrow"><select class="search" id="voiceSel" aria-label="Chọn giọng đọc" style="margin:0;flex:1 1 220px"></select><button class="btn" id="voiceTest">Nghe thử</button><button class="btn" id="voiceHelpB">Cách cài giọng</button></div>
       <p class="note" id="voiceSt"></p>
       <h3 class="sub3">Nhắc học mỗi ngày</h3>
       <div class="setrow"><label class="tlab">Giờ học <input type="time" id="remT" class="search" value="20:00"></label><button class="btn" id="remIcs">Thêm lời nhắc vào lịch</button></div>
+      <div class="setrow" style="margin-top:10px"><button class="btn" id="remNotif">Bật thông báo nhắc học</button></div><p class="note" id="remNotifSt"></p>
       <p class="note">Tải một sự kiện lặp lại hằng ngày vào lịch của điện thoại hoặc máy tính (Google Calendar, Lịch iPhone, Outlook), lịch sẽ tự báo đúng giờ.</p>
       <h3 class="sub3">Sao lưu tiến độ</h3>
       <div class="setrow"><button class="btn" id="bkOut">Sao lưu tiến độ</button><button class="btn" id="bkIn">Khôi phục từ tệp</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <p class="note">Tải tiến độ về một tệp nhỏ để giữ an toàn hoặc chuyển sang máy khác. Khôi phục sẽ gộp với tiến độ đang có, không xóa gì.</p>
     </div>
   </div>
-  <div class="panel" style="margin-top:20px"><h3>Học trên điện thoại</h3>
+  <details class="panel fold" style="margin-top:20px" open><summary><h3>Học trên điện thoại</h3></summary>
     <ol class="steps"><li>Mở đường link của trang này trên điện thoại.</li><li><b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn "Thêm vào MH chính".</li><li><b>Android (Chrome):</b> bấm menu ⋮, chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".</li><li>Biểu tượng xuất hiện như một ứng dụng và mở được cả khi mất mạng (trừ giọng đọc online và dữ liệu nét chữ chưa tải). Muốn tiến độ khớp với máy tính: đăng nhập (nếu trang có bật tài khoản) hoặc dùng Sao lưu / Khôi phục.</li></ol>
-  </div>
+  </details>
 </main>
 <nav class="bnav" id="bnav" aria-label="Điều hướng chính">
   <a href="#home" data-b="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
@@ -449,21 +469,23 @@
 <div class="md hide" id="md" role="dialog" aria-modal="true" aria-label="Chi tiết"><div class="mdIn"><button class="xbtn" id="mdX" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="mdBody"></div></div></div>
 <div class="toast hide" id="toast" role="status"></div>
 
-<script src="data.js?v=20261212e"></script>
-<script src="audio/list.js?v=20261212e"></script>
-<script src="config.js?v=20261212e"></script>
-<script src="js/01-core.js?v=20261212e"></script>
-<script src="js/02-skills.js?v=20261212e"></script>
-<script src="js/03-extras.js?v=20261212e"></script>
-<script src="js/03b-cute.js?v=20261212e"></script>
-<script src="js/04-lessons.js?v=20261212e"></script>
-<script src="js/05-grammar.js?v=20261212e"></script>
-<script src="js/06-games.js?v=20261212e"></script>
-<script src="js/07-tests.js?v=20261212e"></script>
-<script src="js/08-dialogues.js?v=20261212e"></script>
-<script src="js/09-account.js?v=20261212e"></script>
-<script src="js/10-tools.js?v=20261212e"></script>
-<script src="js/11-tonegame.js?v=20261212e"></script>
-<script src="js/12-main.js?v=20261212e"></script>
+<script src="data.js?v=20261212f"></script>
+<script src="hanviet.js?v=20261212f"></script>
+<script src="audio/list.js?v=20261212f"></script>
+<script src="config.js?v=20261212f"></script>
+<script src="js/01-core.js?v=20261212f"></script>
+<script src="js/02-skills.js?v=20261212f"></script>
+<script src="js/03-extras.js?v=20261212f"></script>
+<script src="js/03b-cute.js?v=20261212f"></script>
+<script src="js/03c-sandhi.js?v=20261212f"></script>
+<script src="js/04-lessons.js?v=20261212f"></script>
+<script src="js/05-grammar.js?v=20261212f"></script>
+<script src="js/06-games.js?v=20261212f"></script>
+<script src="js/07-tests.js?v=20261212f"></script>
+<script src="js/08-dialogues.js?v=20261212f"></script>
+<script src="js/09-account.js?v=20261212f"></script>
+<script src="js/10-tools.js?v=20261212f"></script>
+<script src="js/11-tonegame.js?v=20261212f"></script>
+<script src="js/12-main.js?v=20261212f"></script>
 </body>
 </html>

@@ -845,3 +845,34 @@ html.cute #path .node .n{position:relative}
 /* điện thoại hẹp (≤ 400px): logo và 4 nút trên đầu nằm gọn một hàng */
 @media(max-width:400px){.chips{gap:4px}.top .chip{padding:0 8px;gap:4px}.tlogo{font-size:15px;gap:4px}.tlogo svg{width:32px;height:32px}}
 @media(max-width:340px){.tlogo{font-size:0}}
+
+/* âm Hán Việt */
+.hvt{color:var(--jade);font-style:normal;font-weight:600}
+.fc .hvt{font-size:16px;margin-top:2px}
+.wlist .hvt,.wi .hvt,.ic .hvt{font-size:12.5px}
+.wdc .hvt{font-size:15px}
+.hvtag{background:var(--jadebg)!important;color:var(--jade)!important}
+
+/* các mục bấm để mở/thu gọn trong Hồ sơ */
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{margin:0}
+details.fold>summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:-4px 6px 0;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.fold[open]>summary{margin-bottom:14px}
+
+/* biến điệu */
+.sdrules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.sdrules>div{display:grid;gap:4px;align-content:start;padding:14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.sdrules>div>b{color:var(--red);font-size:17px}
+.sdrules span{font-size:14px;color:var(--mut)}
+.sdrules em{font-style:normal;font-size:14px}
+.sdrules em .hz{font-size:18px;color:var(--ink)}
+.sdcard{display:flex;align-items:center;gap:16px}
+.sdcard .sdh{font-size:44px;line-height:1.1}
+.sdcard .sdsc{margin-left:auto;align-self:start}
+@media(max-width:820px){.sdrules{grid-template-columns:minmax(0,1fr)}}
+
+.lvlinks{margin:28px 0 8px;font-size:14px;color:var(--mut);text-align:center}
+.lvlinks a{color:var(--red);font-weight:600}
+.fc .back .hvt{color:#fff;opacity:.9}
