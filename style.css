@@ -842,3 +842,6 @@ html.cute #path .node .n{position:relative}
 .stkc small{font-size:12.5px;font-weight:700}
 .stkc em{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:99px;padding:1px 6px}
 .stkc.no{background:transparent;border-color:var(--line)}.stkc.no .stki{filter:grayscale(1) brightness(1.6) opacity(.35)}.stkc.no small{color:var(--mut)}
+/* điện thoại hẹp (≤ 400px): logo và 4 nút trên đầu nằm gọn một hàng */
+@media(max-width:400px){.chips{gap:4px}.top .chip{padding:0 8px;gap:4px}.tlogo{font-size:15px;gap:4px}.tlogo svg{width:32px;height:32px}}
+@media(max-width:340px){.tlogo{font-size:0}}
