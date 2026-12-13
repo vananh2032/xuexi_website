@@ -227,6 +227,7 @@ const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)
    chỉ khi máy không có giọng tiếng Trung mới dùng bản ghi cho câu trùng với một từ có bản ghi. */
 const SENT_P = /[。？！，、；：…,.?!;:]/;
 const hasVoice = () => !!(zh || tts);
+const recVol = () => Math.max(0.2, Math.min(1, S.recVol ?? 0.6));
 function playFile(url, text, r) {
   try {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -235,6 +236,9 @@ function playFile(url, text, r) {
     audEl = a;
     a.preservesPitch = true;
     a.playbackRate = Math.max(0.6, Math.min(1.3, r / 0.85));
+    /* Giọng máy không thể đọc to hơn mức tối đa của máy, nên hạ bản ghi xuống cho câu và từ to ngang nhau.
+       Mặc định 60% (khoảng -4 dB); người học chỉnh lại ở Hồ sơ › Cài đặt › Độ to giọng người. */
+    a.volume = recVol();
     let fell = false;
     const fall = () => {
       if (fell || audEl !== a) return;

@@ -529,6 +529,7 @@ function profRender() {
   $("mute2").textContent = S.mute ? "Bật âm hiệu" : "Tắt âm hiệu";
   $("hvB").textContent = "Âm Hán Việt: " + (S.hvOff ? "Tắt" : "Bật");
   $("recB").textContent = "Giọng đọc từ vựng: " + (S.recOff ? "Chỉ giọng máy" : "Giọng người thật");
+  $("recVol").value = Math.round(recVol() * 100);
   $("hideMe").textContent = S.hideBoard ? "Hiện tôi trên bảng xếp hạng" : "Ẩn tôi khỏi bảng xếp hạng";
   statsRender();
   wrongRender();
@@ -555,6 +556,19 @@ $("recB").onclick = () => {
       : "Từ vựng và bài phát âm dùng bản ghi người thật",
   );
   say("你好");
+};
+$("recVol").oninput = () => {
+  S.recVol = +$("recVol").value / 100;
+  if (audEl) audEl.volume = recVol();
+};
+$("recVol").onchange = () => {
+  save();
+  say("学习");
+};
+/* phát một từ (bản ghi giọng người) rồi một câu (giọng máy) để so độ to */
+$("recVolTest").onclick = () => {
+  say("学习");
+  setTimeout(() => say("我们一起学习汉语吧。"), 1400);
 };
 $("mute2").onclick = () => {
   S.mute = !S.mute;
