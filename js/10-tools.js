@@ -528,6 +528,7 @@ function profRender() {
     `<span class="ice" aria-hidden="true">冰</span><span><b>${S.frz || 0}/2 băng giữ chuỗi</b><small>Học đủ mỗi 7 ngày liên tiếp được tặng 1 băng. Lỡ nghỉ một ngày, băng tự dùng để giữ chuỗi.</small></span>`;
   $("mute2").textContent = S.mute ? "Bật âm hiệu" : "Tắt âm hiệu";
   $("hvB").textContent = "Âm Hán Việt: " + (S.hvOff ? "Tắt" : "Bật");
+  $("recB").textContent = "Giọng đọc từ vựng: " + (S.recOff ? "Chỉ giọng máy" : "Giọng người thật");
   $("hideMe").textContent = S.hideBoard ? "Hiện tôi trên bảng xếp hạng" : "Ẩn tôi khỏi bảng xếp hạng";
   statsRender();
   wrongRender();
@@ -541,6 +542,19 @@ $("hvB").onclick = () => {
   profRender();
   fcShow();
   toast(S.hvOff ? "Đã ẩn âm Hán Việt" : "Đã hiện âm Hán Việt dưới mỗi từ");
+};
+$("recB").onclick = () => {
+  S.recOff = !S.recOff;
+  save();
+  profRender();
+  toast(
+    S.recOff
+      ? hasVoice()
+        ? "Mọi thứ sẽ đọc bằng giọng máy"
+        : "Máy chưa có giọng tiếng Trung nên vẫn dùng bản ghi người thật"
+      : "Từ vựng và bài phát âm dùng bản ghi người thật",
+  );
+  say("你好");
 };
 $("mute2").onclick = () => {
   S.mute = !S.mute;

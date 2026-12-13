@@ -8,7 +8,7 @@ $("tones").innerHTML = TONES.map(
 ).join("");
 $("tones").onclick = (e) => {
   const b = e.target.closest(".tone");
-  if (b) say(b.dataset.h, 0.7);
+  if (b) say(b.dataset.h, 0.7, "py");
 };
 $("ini").innerHTML = INI.map(
   (i) =>
@@ -16,7 +16,7 @@ $("ini").innerHTML = INI.map(
 ).join("");
 $("ini").onclick = (e) => {
   const b = e.target.closest("button");
-  if (b) say(b.dataset.h, 0.7);
+  if (b) say(b.dataset.h, 0.7, "py");
 };
 let tq,
   tqOk = 0,
@@ -33,7 +33,7 @@ function tqNew() {
     .map((p, i) => `<button class="opt" data-i="${i}">Thanh ${i + 1} · ${p}</button>`)
     .join("");
 }
-$("tqPlay").onclick = () => say(tq.c, 0.75);
+$("tqPlay").onclick = () => say(tq.c, 0.75, "py");
 $("tqOpts").onclick = (e) => {
   const b = e.target.closest(".opt");
   if (!b || tqDone) return;
@@ -56,7 +56,7 @@ $("tqOpts").onclick = (e) => {
 };
 $("tqNext").onclick = () => {
   tqNew();
-  say(tq.c, 0.75);
+  say(tq.c, 0.75, "py");
 };
 
 /* flashcards (Leitner: box 0-5, due in days) */

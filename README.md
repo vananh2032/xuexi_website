@@ -26,7 +26,7 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
 | `hsk1.html` … `hsk4.html`, `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
 | `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, pinyin (`03d-pinyin.js`), bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
-| `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi |
+| `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi; `audio/py/` là bản ghi từng âm tiết cho trang Phát âm |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Cài như ứng dụng, chạy offline, biểu tượng và ảnh xem trước khi chia sẻ link |
 

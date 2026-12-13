@@ -216,19 +216,22 @@ window.claude
    và chạy được cả trên máy không có giọng tiếng Trung. Câu dài vẫn dùng giọng máy. */
 const AUD = new Set(String(window.AUDIO_WORDS || "").split("|").filter(Boolean));
 const AUD_SYN = new Set(String(window.AUDIO_SYN || "").split("|").filter(Boolean));
+/* Bản ghi từng âm tiết (giọng Chen Wang) cho các bài ở trang Phát âm: cả bảng thanh, thanh mẫu, vận mẫu, cặp âm
+   cùng một người đọc. AUDIO_PY dạng "妈:ma1|麻:ma2|..." → audio/py/ma1.mp3 */
+const AUD_PY = Object.fromEntries(
+  String(window.AUDIO_PY || "").split("|").filter(Boolean).map((x) => x.split(":")),
+);
 let audEl = null;
-const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3" + "?v=2";
+const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3?v=3";
 /* Câu (có dấu câu: hội thoại, câu ví dụ, bài đọc) đọc trọn bằng giọng máy để cả đoạn cùng một giọng;
    chỉ khi máy không có giọng tiếng Trung mới dùng bản ghi cho câu trùng với một từ có bản ghi. */
 const SENT_P = /[。？！，、；：…,.?!;:]/;
-function sayRec(text, r) {
-  const w = text.replace(/[^\u3400-\u9fff]/g, "");
-  if (!w || !(AUD.has(w) || (AUD_SYN.has(w) && !zh && !tts))) return false;
-  if (SENT_P.test(text) && (zh || tts)) return false;
+const hasVoice = () => !!(zh || tts);
+function playFile(url, text, r) {
   try {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (audEl) audEl.pause();
-    const a = new Audio(audUrl(w));
+    const a = new Audio(url);
     audEl = a;
     a.preservesPitch = true;
     a.playbackRate = Math.max(0.6, Math.min(1.3, r / 0.85));
@@ -246,10 +249,23 @@ function sayRec(text, r) {
     return false;
   }
 }
-function say(text, r) {
+/* mode: "py" = bài phát âm (dùng bản ghi âm tiết); "tts" = luôn giọng máy nếu máy có giọng (bài biến điệu).
+   Cài đặt "Chỉ giọng máy" (S.recOff): mọi thứ đọc bằng giọng máy khi máy có giọng, để cả trang một giọng. */
+function sayRec(text, r, mode) {
+  const w = text.replace(/[^\u3400-\u9fff]/g, "");
+  if (!w) return false;
+  if (hasVoice() && (S.recOff || mode === "tts")) return false;
+  if (mode === "py" && AUD_PY[w]) return playFile("audio/py/" + AUD_PY[w] + ".mp3?v=3", text, r);
+  if (!(AUD.has(w) || (AUD_SYN.has(w) && !hasVoice()))) return false;
+  if (SENT_P.test(text) && hasVoice()) return false;
+  return playFile(audUrl(w), text, r);
+}
+function say(text, r, mode) {
   r = r || rate;
   text = text.replace(/\s+/g, "");
-  if (sayRec(text, r)) return;
+  /* Chrome nạp danh sách giọng chậm: lần bấm đầu tiên có thể chưa có zh, thử nạp lại ngay */
+  if (!zh && "speechSynthesis" in window) lv();
+  if (sayRec(text, r, mode)) return;
   sayTTS(text, r);
 }
 function sayTTS(text, r) {

@@ -88,7 +88,7 @@ $("fin").innerHTML = FIN.map(
 ).join("");
 $("fin").onclick = (e) => {
   const b = e.target.closest("button");
-  if (b) say(b.dataset.h, 0.7);
+  if (b) say(b.dataset.h, 0.7, "py");
 };
 $("pyr").innerHTML = PYR.map((r) => `<details class="pyr"><summary>${esc(r[0])}</summary><p>${esc(r[1])}</p></details>`).join("");
 $("prs").innerHTML = PAIRS.map(
@@ -97,7 +97,7 @@ $("prs").innerHTML = PAIRS.map(
 ).join("");
 $("prs").onclick = (e) => {
   const b = e.target.closest("button[data-h]");
-  if (b) say(b.dataset.h, 0.7);
+  if (b) say(b.dataset.h, 0.7, "py");
 };
 
 /* đố cặp âm: nghe một chữ, chọn pinyin đúng trong cặp */
@@ -114,10 +114,10 @@ function pqNew() {
   $("pqFb").textContent = "";
   $("pqFb").className = "fb";
   $("pqOpts").innerHTML = [0, 1].map((j) => `<button class="opt" data-j="${j}">${esc(p[2 + j * 4])}</button>`).join("");
-  say(pq.h, 0.75);
+  say(pq.h, 0.75, "py");
 }
 $("pqPlay").innerHTML = IC.spk;
-$("pqPlay").onclick = () => pq && say(pq.h, 0.75);
+$("pqPlay").onclick = () => pq && say(pq.h, 0.75, "py");
 $("pqNext").onclick = () => pqNew();
 $("pqOpts").onclick = (e) => {
   const b = e.target.closest(".opt");

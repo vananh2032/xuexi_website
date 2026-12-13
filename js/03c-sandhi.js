@@ -76,9 +76,9 @@ $("sdOpts").onclick = (e) => {
   $("sdFb").className = "fb " + (ok ? "ok" : "no");
   $("sdFb").innerHTML = `${ok ? "Chính xác! " : "Chưa đúng. "}Nói là <b>${esc(sd.spo)}</b>. ${esc(SD_RULE[sd.r])}`;
   $("sdScore").textContent = sdOk + " / " + sdN;
-  say(sd.h, 0.75);
+  say(sd.h, 0.75, "tts");
   autoNext(() => $("sdNext").click(), ok);
 };
-$("sdPlay").onclick = () => sd && say(sd.h, 0.75);
+$("sdPlay").onclick = () => sd && say(sd.h, 0.75, "tts");
 $("sdNext").onclick = () => sdNew();
 sdNew();
