@@ -313,7 +313,8 @@ let spM = "w",
   spIdx = 0,
   dict = null,
   heard = "",
-  part = "";
+  part = "",
+  spErr = "";
 const spList = () =>
   spM === "w"
     ? words().map((w) => [w.h, w.p, w.m])
@@ -334,8 +335,18 @@ const spCur = () => {
   const l = spList();
   return l[((spIdx % l.length) + l.length) % l.length];
 };
-$("spSay").onclick = () => say(spCur()[0], 0.85);
-$("spSlow").onclick = () => say(spCur()[0], 0.55);
+/* Đang ghi âm mà bấm nghe mẫu thì micro thu luôn giọng mẫu và chấm sai: dừng ghi âm trước khi phát */
+const micStop = () => {
+  if (dict && $("mic").classList.contains("on")) dict.stop().catch(() => {});
+};
+$("spSay").onclick = () => {
+  micStop();
+  say(spCur()[0], 0.85);
+};
+$("spSlow").onclick = () => {
+  micStop();
+  say(spCur()[0], 0.55);
+};
 $("spPrev").onclick = () => {
   spIdx--;
   spShow();
@@ -361,9 +372,53 @@ function lcs(a, b) {
   }
   return m[b.length];
 }
+/* Máy nhận giọng nói hay trả số Ả Rập (3 thay cho 三) và chữ đồng âm (她 thay cho 他, 在 thay cho 再):
+   đổi về cùng một dạng trước khi chấm, để người nói đúng không bị chấm sai. */
+const ZH_D = "零一二三四五六七八九";
+function numZh(t) {
+  return t.replace(/\d+/g, (m) => {
+    const n = +m;
+    if (m.length > 1 && m[0] === "0") return [...m].map((d) => ZH_D[d]).join("");
+    if (n >= 100000) return [...m].map((d) => ZH_D[d]).join("");
+    const u = ["", "十", "百", "千", "万"];
+    const ds = [...String(n)].reverse();
+    let out = "",
+      zero = false;
+    ds.forEach((d, i) => {
+      if (d === "0") {
+        if (out) zero = true;
+        return;
+      }
+      out = ZH_D[d] + u[i] + (zero ? "零" : "") + out;
+      zero = false;
+    });
+    if (!out) out = "零";
+    return out.replace(/^一十/, "十");
+  });
+}
+const HOMO = {};
+["他她它", "的得地", "在再", "做作坐座", "吗嘛", "已以", "像象向", "和合河", "二两", "元园原圆员", "里理礼李", "进近", "到道", "会汇", "意义议易", "是事市式试室视示", "家加佳", "期七妻", "见件建", "气汽器", "知之"].forEach(
+  (g) => [...g].forEach((c) => (HOMO[c] = g[0])),
+);
+const zhKey = (t) => [...numZh(t).replace(/[^一-鿿]/g, "")].map((c) => HOMO[c] || c);
 function judge() {
-  const tgt = [...spCur()[0].replace(/[^一-鿿]/g, "")];
-  const got = [...(heard + part).replace(/[^一-鿿]/g, "")];
+  const tgt0 = [...spCur()[0].replace(/[^一-鿿]/g, "")];
+  const tgt = tgt0.map((c) => HOMO[c] || c);
+  const got = zhKey(heard + part);
+  if (spErr) {
+    const msg = {
+      "no-speech": "Chưa nghe thấy gì, bấm micro rồi nói to, rõ hơn nhé",
+      "audio-capture": "Không tìm thấy micro trên máy. Kiểm tra micro rồi thử lại",
+      network: "Nhận giọng nói cần có mạng. Kiểm tra kết nối rồi thử lại",
+      not_granted: "Bạn chưa cho phép micro. Hãy cho phép rồi thử lại, hoặc nói theo mẫu và tự đánh giá.",
+      service: "Trình duyệt đang chặn nhận giọng nói. Trên iPhone/iPad: bật Cài đặt › Cài đặt chung › Bàn phím › Bật Đọc chính tả.",
+    }[spErr];
+    spErr = "";
+    if (msg && !(heard + part).trim()) {
+      $("micSt").textContent = msg;
+      return;
+    }
+  }
   if (!(heard + part).trim()) {
     $("micSt").textContent = "Chưa nghe thấy gì, thử lại nhé";
     return;
@@ -375,11 +430,11 @@ function judge() {
   }
   const pct = Math.round((lcs(tgt, got) / Math.max(tgt.length, got.length)) * 100);
   const set = new Set(got);
-  $("heard").innerHTML = tgt
-    .map((c) => `<span class="${set.has(c) ? "g" : "r"}">${esc(c)}</span>`)
+  $("heard").innerHTML = tgt0
+    .map((c, i) => `<span class="${set.has(tgt[i]) ? "g" : "r"}">${esc(c)}</span>`)
     .join("");
   $("spBar").style.width = pct + "%";
-  $("spPct").textContent = `Khớp ${pct}% số chữ (chưa xét thanh điệu) · máy nghe thấy: ${got.join("")}`;
+  $("spPct").textContent = `Khớp ${pct}% số chữ (chưa xét thanh điệu) · máy nghe thấy: ${numZh(heard + part).replace(/[^一-鿿]/g, "")}`;
   $("micSt").textContent =
     pct >= 80 ? "Rất tốt!" : pct >= 50 ? "Khá rồi, chú ý chữ màu đỏ" : "Nghe mẫu và thử lại nhé";
   if (pct >= 80) gain(5);
@@ -445,10 +500,11 @@ function webDict() {
             cb.p({ text: mid });
           };
           r.onerror = (e) => {
-            const code = /not-allowed|service-not-allowed/.test(e.error) ? "not_granted" : e.error;
+            const code =
+              e.error === "not-allowed" ? "not_granted" : e.error === "service-not-allowed" ? "service" : e.error;
+            if (code !== "aborted") spErr = code;
             if (!started) rej({ code });
-            else if (code === "not_granted")
-              $("micSt").textContent = "Bạn chưa cho phép micro. Hãy nói theo mẫu và tự đánh giá.";
+
           };
           r.onend = () => cb.s({ state: "idle" });
           r.start();
@@ -484,12 +540,21 @@ $("mic").onclick = () => {
   }
   heard = "";
   part = "";
+  spErr = "";
   $("heard").textContent = "";
+  /* tắt giọng mẫu đang phát để micro không thu nhầm */
+  if (typeof audEl !== "undefined" && audEl) audEl.pause();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
   dict.start().catch((e) => {
+    spErr = "";
     $("micSt").textContent =
       e && e.code === "not_granted"
-        ? "Bạn chưa cho phép micro. Hãy nói theo mẫu và tự đánh giá."
-        : "Không bật được micro, thử lại nhé";
+        ? "Bạn chưa cho phép micro. Hãy cho phép rồi thử lại, hoặc nói theo mẫu và tự đánh giá."
+        : e && e.code === "service"
+          ? "Trình duyệt đang chặn nhận giọng nói. Trên iPhone/iPad: bật Cài đặt › Cài đặt chung › Bàn phím › Bật Đọc chính tả."
+          : e && e.code === "audio-capture"
+            ? "Không tìm thấy micro trên máy. Kiểm tra micro rồi thử lại"
+            : "Không bật được micro, thử lại nhé";
   });
 };
 document.querySelectorAll("[data-sr]").forEach(
