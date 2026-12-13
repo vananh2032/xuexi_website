@@ -366,7 +366,7 @@ function lcs(a, b) {
     let p = 0;
     for (let j = 1; j <= b.length; j++) {
       const t = m[j];
-      m[j] = x === b[j - 1] ? p + 1 : Math.max(m[j], m[j - 1]);
+      m[j] = tokEq(x, b[j - 1]) ? p + 1 : Math.max(m[j], m[j - 1]);
       p = t;
     }
   }
@@ -400,10 +400,38 @@ const HOMO = {};
 ["他她它", "的得地", "在再", "做作坐座", "吗嘛", "已以", "像象向", "和合河", "二两", "元园原圆员", "里理礼李", "进近", "到道", "会汇", "意义议易", "是事市式试室视示", "家加佳", "期七妻", "见件建", "气汽器", "知之"].forEach(
   (g) => [...g].forEach((c) => (HOMO[c] = g[0])),
 );
-const zhKey = (t) => [...numZh(t).replace(/[^一-鿿]/g, "")].map((c) => HOMO[c] || c);
+/* Chấm theo âm, không xét thanh (đúng như trang ghi): mỗi chữ thành tập {chữ, các âm pinyin bỏ thanh}.
+   Nhờ vậy máy nghe 她 thành 塔 (tǎ) hay trả chữ Latinh "ta" vẫn tính là khớp với 他/她. Bảng âm ở pinyin-zi.js. */
+let PYZ = null;
+function pyOf(c) {
+  if (!PYZ) {
+    PYZ = {};
+    String(window.PY_ZI || "")
+      .split("|")
+      .forEach((g) => {
+        const [py, cs] = g.split(":");
+        if (cs) for (const ch of cs) (PYZ[ch] = PYZ[ch] || []).push(py);
+      });
+  }
+  return PYZ[c] || [];
+}
+const zhTok = (c) => new Set([HOMO[c] || c, ...pyOf(c)]);
+/* tách câu máy nghe thành từng chữ Hán và từng âm Latinh (máy đôi khi trả "ta", "TA") */
+function zhKey(t) {
+  const out = [];
+  for (const m of numZh(t).matchAll(/[一-鿿]|[a-züv]+/gi)) {
+    const x = m[0];
+    out.push(/[一-鿿]/.test(x) ? zhTok(x) : new Set([x.toLowerCase().replace(/ü/g, "v")]));
+  }
+  return out;
+}
+const tokEq = (a, b) => {
+  for (const x of a) if (b.has(x)) return true;
+  return false;
+};
 function judge() {
   const tgt0 = [...spCur()[0].replace(/[^一-鿿]/g, "")];
-  const tgt = tgt0.map((c) => HOMO[c] || c);
+  const tgt = tgt0.map(zhTok);
   const got = zhKey(heard + part);
   if (spErr) {
     const msg = {
@@ -425,16 +453,15 @@ function judge() {
   }
   if (!got.length) {
     $("heard").textContent = heard + part;
-    $("micSt").textContent = "Máy chưa nhận ra chữ Hán, hãy nói chậm và rõ hơn hoặc tự đánh giá";
+    $("micSt").textContent = "Máy chưa nhận ra tiếng Trung, hãy nói chậm và rõ hơn hoặc tự đánh giá";
     return;
   }
   const pct = Math.round((lcs(tgt, got) / Math.max(tgt.length, got.length)) * 100);
-  const set = new Set(got);
   $("heard").innerHTML = tgt0
-    .map((c, i) => `<span class="${set.has(tgt[i]) ? "g" : "r"}">${esc(c)}</span>`)
+    .map((c, i) => `<span class="${got.some((g) => tokEq(tgt[i], g)) ? "g" : "r"}">${esc(c)}</span>`)
     .join("");
   $("spBar").style.width = pct + "%";
-  $("spPct").textContent = `Khớp ${pct}% số chữ (chưa xét thanh điệu) · máy nghe thấy: ${numZh(heard + part).replace(/[^一-鿿]/g, "")}`;
+  $("spPct").textContent = `Khớp ${pct}% số chữ (chưa xét thanh điệu) · máy nghe thấy: ${(heard + part).replace(/[\s。，、？！,.?!]/g, "")}`;
   $("micSt").textContent =
     pct >= 80 ? "Rất tốt!" : pct >= 50 ? "Khá rồi, chú ý chữ màu đỏ" : "Nghe mẫu và thử lại nhé";
   if (pct >= 80) gain(5);

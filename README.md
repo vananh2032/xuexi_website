@@ -24,6 +24,7 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `vidu.js` | Câu ví dụ (chữ Hán, pinyin, nghĩa) cho các từ chưa có câu trong `data.js`; hiện ở trang chi tiết từ |
 | `nguphap.js` | Điểm ngữ pháp bổ sung, cùng định dạng `GRX` trong `data.js` |
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
+| `pinyin-zi.js` | Âm pinyin (bỏ thanh) của 6.763 chữ thông dụng, dùng để chấm phần Luyện nói theo âm |
 | `hsk1.html` … `hsk4.html`, `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
 | `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, pinyin (`03d-pinyin.js`), bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
 | `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi; `audio/py/` là bản ghi từng âm tiết cho trang Phát âm |
