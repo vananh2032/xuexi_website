@@ -1014,3 +1014,9 @@ body.walled{overflow:hidden}
 /* Căn giữa tuyệt đối biểu tượng trong nút bài (Safari trên iPhone không căn giữa grid trong <button>) */
 #path .node .n{padding:0;-webkit-appearance:none;appearance:none}
 #path .node .n>svg{position:absolute;inset:0;margin:auto;display:block}
+/* Chế độ thường: nút bài đỏ tươi hơn, sao vàng sáng hơn */
+html:not(.cute) #path .node:not(.lock):not(.final) .n{background:radial-gradient(circle at 34% 26%,#ff9a8c 0,#ff4436 48%,#ec2a1f 100%);box-shadow:0 7px 0 #c9211a,0 12px 20px -8px rgba(255,68,54,.55),inset 0 0 0 5px rgba(255,255,255,.2),inset 0 -6px 10px rgba(180,20,10,.15)}
+html:not(.cute) #path .node.cur:not(.lock) .n{box-shadow:0 7px 0 #c9211a,0 0 0 8px var(--bg),0 0 0 14px rgba(255,68,54,.2),inset 0 0 0 5px rgba(255,255,255,.2)}
+html:not(.cute) #path .node .n::before{background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,0))}
+html:not(.cute) #path .node.done .n .bst{stroke:#fffbe0;filter:drop-shadow(0 0 7px rgba(255,236,120,.95)) drop-shadow(0 2px 0 rgba(160,90,0,.3))}
+html:not(.cute) .st.on{fill:#ffcf1f;stroke:#f0a800;filter:drop-shadow(0 1px 2px rgba(240,168,0,.45))}
