@@ -322,6 +322,7 @@ function route() {
   if (v === "bai-hoc") pathRender();
   if (v === "ho-so") profRender();
   if (v !== "tro-choi") gamesStop();
+  if (typeof gateView === "function") gateView(v);
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);

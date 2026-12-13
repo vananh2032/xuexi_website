@@ -4,11 +4,10 @@
      rồi dán cấu hình web app vào đây (xem hướng dẫn từng bước trong README.md).
    Các khóa này được phép công khai; dữ liệu được bảo vệ bằng Firestore Security Rules trong README. */
 window.XUEXI_CONFIG = {
-  firebase: null
-  // firebase: {
-  //   apiKey: "AIza...",
-  //   authDomain: "ten-du-an.firebaseapp.com",
-  //   projectId: "ten-du-an",
-  //   appId: "1:123456789:web:abc123"
-  // }
+  firebase: {
+    apiKey: "AIzaSyD_4C96PQT-F2ejBKgp6kxdBEZXRVPF0WE",
+    authDomain: "vanh-xuexi.firebaseapp.com",
+    projectId: "vanh-xuexi",
+    appId: "1:1052280194439:web:e51b28619abd1c7b037f22"
+  }
 };

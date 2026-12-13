@@ -14,6 +14,7 @@ let BK = null,
   myName = "",
   accMsg = "",
   accMode = "guest",
+  authKnown = false /* đã biết người dùng có đăng nhập hay chưa (dùng cho phần học thử) */,
   FB = null;
 const dnum = (d) => {
   if (!d) return 0;
@@ -272,6 +273,7 @@ async function connect(bk) {
   clearTimeout(tm);
   if (r) S = merge(S, r);
   READY = true;
+  if (typeof wallHide === "function") wallHide();
   accMsg = "";
   lastPush = "";
   lastBoard = "";
@@ -315,6 +317,11 @@ async function accInit() {
       await fbLoad();
       FB.auth.getRedirectResult(FB.A).catch(() => {});
       FB.auth.onAuthStateChanged(FB.A, (u) => {
+        authKnown = true;
+        if (!u && typeof gateView === "function") {
+          gateView();
+          if (!$("v-bai-hoc").classList.contains("hide")) pathRender();
+        }
         if (u) {
           if (!READY || UID !== u.uid) connect(fbBK(u));
         } else if (BK && BK.kind === "firebase") {
@@ -326,6 +333,7 @@ async function accInit() {
           accMode = "guest-fb";
           accUI();
           profRender();
+          if (typeof gateView === "function") gateView();
         }
       });
     } catch (e) {
@@ -357,7 +365,7 @@ function accUI() {
       `<div class="accrow"><span class="avbig">${esc((myName || "H")[0].toUpperCase())}</span><div><b>${esc(myName || "Học viên")}</b><small class="ok">Đã đăng nhập · tiến độ tự đồng bộ</small></div></div><p>${BK.kind === "claude" ? "Tài khoản này gắn với đăng nhập Claude của bạn." : "Tài khoản này gắn với tài khoản Google của bạn."} Mở trang trên điện thoại hay máy tính khác, đăng nhập cùng tài khoản là học tiếp đúng chỗ.${t ? " Đồng bộ lần cuối lúc " + t + "." : ""}</p>${msg}${BK.kind === "firebase" ? '<div class="setrow"><button class="btn" data-acc="out">Đăng xuất</button></div>' : ""}`;
   else if (accMode === "guest-fb")
     $("acc").innerHTML =
-      `<div class="accrow"><span class="avbig">?</span><div><b>Chế độ khách</b><small>Tiến độ đang lưu trên trình duyệt này</small></div></div><p>Đăng nhập để đồng bộ tiến độ giữa điện thoại và máy tính, và có tên trên bảng xếp hạng. Tiến độ đang có ở đây sẽ được gộp vào tài khoản.</p>${msg}<div class="setrow"><button class="btn p" data-acc="in">${IC.google}Đăng nhập bằng Google</button></div>`;
+      `<div class="accrow"><span class="avbig">?</span><div><b>Đang học thử</b><small>Tiến độ đang lưu trên trình duyệt này</small></div></div><p>Khi chưa có tài khoản, bạn được học thử chặng 1 của HSK 1 và mục Phát âm. Đăng ký bằng Google (miễn phí) để mở toàn bộ lộ trình, đồng bộ tiến độ giữa điện thoại và máy tính, và có tên trên bảng xếp hạng. Tiến độ học thử sẽ được gộp vào tài khoản.</p>${msg}<div class="setrow"><button class="btn p" data-acc="in">${IC.google}Đăng ký / Đăng nhập bằng Google</button></div>`;
   else
     $("acc").innerHTML =
       `<div class="accrow"><span class="avbig">?</span><div><b>Chế độ khách</b><small>Tiến độ lưu trên trình duyệt này</small></div></div><p>Trang chưa bật tài khoản trực tuyến. Muốn học tiếp trên máy khác, hãy bấm <b>Sao lưu tiến độ</b> trong phần Cài đặt bên dưới, rồi mở trang trên máy kia và bấm <b>Khôi phục từ tệp</b>.</p>${msg}`;
