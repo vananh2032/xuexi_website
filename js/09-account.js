@@ -233,19 +233,66 @@ function fbBK(user) {
     },
   };
 }
-async function fbSignIn() {
-  try {
-    await fbLoad();
-    await FB.auth.signInWithPopup(FB.A, new FB.auth.GoogleAuthProvider());
-  } catch (e) {
-    const c = (e && e.code) || "";
-    if (c === "auth/popup-blocked") {
-      try {
-        await FB.auth.signInWithRedirect(FB.A, new FB.auth.GoogleAuthProvider());
-      } catch (e2) {}
-    } else if (!/popup-closed|cancelled-popup/.test(c))
-      toast("Chưa đăng nhập được" + (c ? " (" + c + ")" : ", kiểm tra mạng"));
-  }
+/* Google chặn đăng nhập trong trình duyệt gắn sẵn của Zalo, Facebook, Messenger, Instagram, TikTok…
+   (lỗi 403 disallowed_useragent), nên ở đó hướng dẫn mở trang bằng Chrome/Safari thay vì thử đăng nhập. */
+function inAppName() {
+  const u = navigator.userAgent || "";
+  if (/Zalo/i.test(u)) return "Zalo";
+  if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(u)) return /Messenger/i.test(u) ? "Messenger" : "Facebook";
+  if (/Instagram/i.test(u)) return "Instagram";
+  if (/musical_ly|BytedanceWebview|TikTok/i.test(u)) return "TikTok";
+  if (/\bLine\//.test(u)) return "LINE";
+  if (/Android.*;\s?wv\)/.test(u)) return "ứng dụng này";
+  return "";
+}
+function inAppShow(name) {
+  const old = $("iab");
+  if (old) old.remove();
+  const android = /Android/i.test(navigator.userAgent),
+    url = location.href,
+    d = document.createElement("div");
+  d.className = "regwall";
+  d.id = "iab";
+  d.setAttribute("role", "dialog");
+  d.setAttribute("aria-modal", "true");
+  d.innerHTML = `<div class="regIn"><h2>Mở bằng ${android ? "Chrome" : "Safari"} để đăng nhập</h2><p class="regWhy">Bạn đang mở trang trong ${esc(name)}. Google không cho đăng nhập ở đây, nên hãy mở trang bằng trình duyệt của máy.</p><ul>${
+    android
+      ? "<li>Bấm nút <b>Mở bằng Chrome</b> bên dưới, hoặc</li><li>bấm <b>⋮</b> ở góc trên rồi chọn <b>Mở bằng trình duyệt</b>.</li>"
+      : "<li>Bấm <b>⋯</b> hoặc biểu tượng chia sẻ ở góc màn hình,</li><li>rồi chọn <b>Mở bằng Safari</b> (hoặc <b>Mở trong trình duyệt</b>).</li>"
+  }<li>Hoặc sao chép đường dẫn rồi dán vào ${android ? "Chrome" : "Safari"}.</li></ul>${
+    android
+      ? `<a class="btn p big" href="intent://${esc(location.host + location.pathname + location.search + location.hash)}#Intent;scheme=https;package=com.android.chrome;end">Mở bằng Chrome</a>`
+      : ""
+  }<button class="btn${android ? "" : " p big"}" data-iab="copy">Sao chép đường dẫn</button><button class="btn" data-iab="x">Để sau</button><small>Tiến độ học thử ở đây không tự chuyển sang trình duyệt kia; bạn có thể học lại nhanh chặng 1.</small></div>`;
+  d.onclick = (e) => {
+    const b = e.target.closest("[data-iab]");
+    if (!b) return;
+    if (b.dataset.iab === "x") return d.remove();
+    const ok = () => toast("Đã sao chép đường dẫn. Mở trình duyệt và dán vào ô địa chỉ.");
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(ok, () => prompt("Sao chép đường dẫn này:", url));
+    else prompt("Sao chép đường dẫn này:", url);
+  };
+  document.body.append(d);
+}
+function fbFail(e) {
+  const c = (e && e.code) || "";
+  if (/popup-closed|cancelled-popup/.test(c)) return;
+  if (c === "auth/popup-blocked")
+    toast("Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên (pop-up) cho trang này rồi bấm lại.");
+  else if (c === "auth/network-request-failed") toast("Chưa đăng nhập được, hãy kiểm tra mạng rồi thử lại.");
+  else if (c === "auth/unauthorized-domain") toast("Tên miền này chưa được cho phép đăng nhập (Firebase → Authentication → Authorized domains).");
+  else toast("Chưa đăng nhập được" + (c ? " (" + c + ")" : ", kiểm tra mạng"));
+}
+/* Dùng cửa sổ bật lên (popup), không dùng chuyển trang (redirect): trang chạy trên GitHub Pages khác tên miền
+   với Firebase, mà nhiều trình duyệt chặn bộ nhớ chéo tên miền nên redirect không đăng nhập được.
+   Khi Firebase đã tải xong thì mở popup ngay trong cú bấm, để trình duyệt (nhất là Safari) không chặn. */
+function fbSignIn() {
+  const app = inAppName();
+  if (app) return inAppShow(app);
+  const go = () => FB.auth.signInWithPopup(FB.A, new FB.auth.GoogleAuthProvider()).catch(fbFail);
+  if (FB) return go();
+  fbLoad().then(go, () => toast("Không tải được dịch vụ đăng nhập, hãy kiểm tra mạng."));
 }
 async function connect(bk) {
   BK = bk;

@@ -1022,3 +1022,4 @@ html:not(.cute) #path .node:not(.lock) .n:hover{transform:translateY(-2px)}
 html:not(.cute) #path .node:not(.lock) .n:active{transform:scale(.95)}
 html:not(.cute) #path .node.done .n .bst{stroke:#fff6c8;stroke-width:1;filter:drop-shadow(0 1px 1px rgba(150,40,20,.35));animation:none}
 html:not(.cute) .st.on{fill:#ffcf1f;stroke:#f0a800;filter:drop-shadow(0 1px 2px rgba(240,168,0,.45))}
+.regIn a.btn{text-decoration:none}
