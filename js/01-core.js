@@ -2,6 +2,36 @@
    Các tệp trong js/ dùng chung tên biến với nhau và phải nạp đúng thứ tự số trong index.html. */
 
 const HD = window.HSK || { T: {}, SEN: {}, RD: {}, DLG: {} };
+/* Chuẩn HSK: "3" = HSK 3.0 (đề cương 2025, thi từ 13/12/2026), "2" = HSK 2.0.
+   Người mới mặc định HSK 3.0; người đã có tiến độ giữ HSK 2.0 cho tới khi tự đổi ở Hồ sơ.
+   Đổi chuẩn thì tải lại trang, vì danh sách từ của mỗi cấp khác nhau. */
+const STD = (() => {
+  if (!window.HSK3) return "2";
+  try {
+    const t = JSON.parse(localStorage.getItem("hanyu-v1") || "null");
+    return !t ? "3" : t.std === "3" ? "3" : "2";
+  } catch (e) {
+    return "2";
+  }
+})();
+if (STD === "3") HD.T = window.HSK3.T;
+/* Phần tiến độ gắn với vị trí bài/cấp nên tách riêng cho từng chuẩn; từ đã thuộc, lịch ôn, XP… dùng chung. */
+const STD_KEYS = ["les", "test", "testF", "open", "lv"];
+function stdView(s, to) {
+  const cur = s.std || "2";
+  if (cur === to) return s;
+  const o = Object.assign({}, s),
+    alt = Object.assign({}, s.alt || {}),
+    keep = {};
+  STD_KEYS.forEach((k) => (keep[k] = s[k]));
+  alt[cur] = keep;
+  const nx = alt[to] || {};
+  STD_KEYS.forEach((k) => (o[k] = nx[k] != null ? nx[k] : k === "lv" ? 1 : {}));
+  delete alt[to];
+  o.alt = alt;
+  o.std = to;
+  return o;
+}
 const TOP = {},
   W = {};
 for (const l of [1, 2, 3, 4]) {
@@ -117,6 +147,7 @@ try {
   const t = JSON.parse(localStorage.getItem("hanyu-v1") || "null");
   if (t) S = Object.assign(S, t);
 } catch (e) {}
+if (!S.std) S.std = STD;
 const save = () => {
   try {
     localStorage.setItem("hanyu-v1", JSON.stringify(S));

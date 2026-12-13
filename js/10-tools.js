@@ -109,8 +109,10 @@ function wordDetail(h) {
   const rel = Object.values(WALL)
     .filter((x) => x !== w && chars.some((c) => x.h.includes(c)))
     .slice(0, 12);
-  const vd = (window.HSK_VD || {})[w.h];
-  const sens = (vd ? [{ s: vd }] : [])
+  const vd = (window.HSK_VD || {})[w.h],
+    vds = !vd ? [] : Array.isArray(vd[0]) ? vd : [vd];
+  const sens = vds
+    .map((s) => ({ s }))
     .concat(SALL.filter((o) => o.s[0].split(" ").includes(w.h) || o.s[0].replace(/ /g, "").includes(w.h)))
     .slice(0, 3);
   const hv = hvRaw(w.h),
