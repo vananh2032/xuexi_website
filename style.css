@@ -1011,3 +1011,6 @@ body.walled{overflow:hidden}
 .trialbar div{display:grid;gap:2px;flex:1 1 240px}
 .trialbar span{font-size:14px;color:light-dark(#5c4400,#f3e3a8);line-height:1.45}
 .trialbar .btn svg{width:16px;height:16px}
+/* Căn giữa tuyệt đối biểu tượng trong nút bài (Safari trên iPhone không căn giữa grid trong <button>) */
+#path .node .n{padding:0;-webkit-appearance:none;appearance:none}
+#path .node .n>svg{position:absolute;inset:0;margin:auto;display:block}
