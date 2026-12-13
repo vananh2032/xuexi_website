@@ -65,7 +65,7 @@ function merge(a, b) {
     const x = aa[sd] || {},
       y = ba[sd] || {},
       r = {};
-    ["les", "test", "testF", "open"].forEach((k) => (r[k] = mx(x[k], y[k])));
+    ["les", "test", "testF", "open", "gok"].forEach((k) => (r[k] = mx(x[k], y[k])));
     r.lv = Math.max(x.lv || 1, y.lv || 1);
     o.alt[sd] = r;
   });

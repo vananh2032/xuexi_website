@@ -6,7 +6,7 @@ let gI = 0;
 function gRender(i) {
   gI = i;
   const g = GR[S.lv];
-  $("gT").textContent = "Ngữ pháp HSK " + S.lv;
+  $("gT").textContent = "Ngữ pháp HSK " + S.lv + (STD === "3" ? " · chuẩn 3.0" : "");
   $("glist").innerHTML = g
     .map(
       (x, k) =>
