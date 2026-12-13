@@ -485,6 +485,8 @@ const GR = {
   ],
 };
 if (HD.GRX) for (const l in HD.GRX) GR[l].push(...HD.GRX[l]);
+/* chuẩn HSK 3.0: dùng 339 điểm ngữ pháp của đề cương 2025 (nguphap3.js) */
+if (STD === "3" && window.HSK3 && HSK3.G) for (const l of [1, 2, 3, 4]) GR[l] = HSK3.G[l];
 const DLG = HD.DLG;
 const RAD = [
   ["亻", "Nhân đứng", "người", "你他们休住"],

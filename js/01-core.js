@@ -16,7 +16,7 @@ const STD = (() => {
 })();
 if (STD === "3") HD.T = window.HSK3.T;
 /* Phần tiến độ gắn với vị trí bài/cấp nên tách riêng cho từng chuẩn; từ đã thuộc, lịch ôn, XP… dùng chung. */
-const STD_KEYS = ["les", "test", "testF", "open", "lv"];
+const STD_KEYS = ["les", "test", "testF", "open", "lv", "gok"];
 function stdView(s, to) {
   const cur = s.std || "2";
   if (cur === to) return s;
@@ -148,6 +148,16 @@ try {
   if (t) S = Object.assign(S, t);
 } catch (e) {}
 if (!S.std) S.std = STD;
+/* một lần: ngữ pháp đã nắm (gok) giờ tách theo chuẩn, vì danh sách điểm ngữ pháp HSK 2.0 và 3.0 khác nhau */
+if (!S.g3) {
+  if (S.std === "3" && S.gok && Object.keys(S.gok).length) {
+    S.alt = Object.assign({}, S.alt);
+    S.alt["2"] = Object.assign({}, S.alt["2"]);
+    if (!S.alt["2"].gok) S.alt["2"].gok = S.gok;
+    S.gok = {};
+  }
+  S.g3 = 1;
+}
 const save = () => {
   try {
     localStorage.setItem("hanyu-v1", JSON.stringify(S));
