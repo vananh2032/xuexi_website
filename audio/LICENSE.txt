@@ -3,3 +3,4 @@ giọng Yue Tan (dự án Shtooka), giấy phép CC BY-SA (https://creativecommo
 Tên tệp đã đổi thành mã Unicode của chữ; nội dung âm thanh giữ nguyên.
 Các tệp của những từ trong danh sách AUDIO_SYN (audio/list.js) được ghép từ bản ghi âm tiết của bộ audio-cmn
 (giọng Chen Wang, CC BY-SA); đã cắt khoảng lặng và cân âm lượng. Các tệp ghép này cũng theo giấy phép CC BY-SA.
+Tất cả bản ghi đã được cân lại cùng độ to (khoảng -16,5 LUFS, đỉnh dưới -1 dB) và mã hoá lại MP3 22.050 Hz mono; nội dung lời đọc giữ nguyên.

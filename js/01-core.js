@@ -212,15 +212,19 @@ window.claude
     tts = t;
   })
   .catch(() => {});
-/* Bản ghi âm người đọc thật cho từ vựng (bộ audio-cmn, CC BY-SA): nghe chuẩn hơn giọng máy
+/* Bản ghi âm người đọc thật cho từ vựng (bộ audio-cmn, CC BY-SA; đã cân cùng độ to -16,5 LUFS): nghe chuẩn hơn giọng máy
    và chạy được cả trên máy không có giọng tiếng Trung. Câu dài vẫn dùng giọng máy. */
 const AUD = new Set(String(window.AUDIO_WORDS || "").split("|").filter(Boolean));
 const AUD_SYN = new Set(String(window.AUDIO_SYN || "").split("|").filter(Boolean));
 let audEl = null;
-const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3";
+const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3" + "?v=2";
+/* Câu (có dấu câu: hội thoại, câu ví dụ, bài đọc) đọc trọn bằng giọng máy để cả đoạn cùng một giọng;
+   chỉ khi máy không có giọng tiếng Trung mới dùng bản ghi cho câu trùng với một từ có bản ghi. */
+const SENT_P = /[。？！，、；：…,.?!;:]/;
 function sayRec(text, r) {
   const w = text.replace(/[^\u3400-\u9fff]/g, "");
   if (!w || !(AUD.has(w) || (AUD_SYN.has(w) && !zh && !tts))) return false;
+  if (SENT_P.test(text) && (zh || tts)) return false;
   try {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (audEl) audEl.pause();
