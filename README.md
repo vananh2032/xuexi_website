@@ -3,7 +3,7 @@
 Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4. Thiết kế: Vân Anh.
 
 - Lộ trình chia thành chặng theo chủ đề, mỗi chặng có ải phải vượt; ải cuối mỗi cấp là bài thi thử.
-- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, câu ví dụ cho mọi từ, 32 bài đọc, 20 hội thoại tình huống và 85 điểm ngữ pháp (gắn vào lộ trình theo từng chặng). Nội dung theo chuẩn HSK 2.0; trang có ghi chú về chuẩn HSK 3.0 áp dụng từ 13/12/2026.
+- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, câu ví dụ cho mọi từ, 32 bài đọc, 20 hội thoại tình huống và 85 điểm ngữ pháp (gắn vào lộ trình theo từng chặng). Có hai chuẩn: **HSK 3.0** (đề cương 2025, kỳ thi HSK 1–6 từ 13/12/2026; 300/500/1.000/2.000 từ tích lũy, mặc định cho người mới) và **HSK 2.0** (150/300/600/1.200 từ). Người học đổi chuẩn ở trang Hồ sơ; mỗi chuẩn có tiến độ bài, cấp đã mở và điểm thi riêng, còn từ đã thuộc, lịch ôn, XP dùng chung.
 - Phát âm cho người mới: thanh mẫu, bảng vận mẫu, quy tắc viết pinyin, cặp âm người Việt hay nhầm kèm bài đố nghe.
 - Âm Hán Việt cho mọi từ (bật/tắt trong Hồ sơ → Cài đặt), bài luyện biến điệu (3+3, 不, 一).
 - Xuất danh sách từ hoặc sổ từ sai sang Anki; thông báo nhắc học hằng ngày.
@@ -21,6 +21,8 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `index.html` | Khung trang |
 | `style.css` | Toàn bộ giao diện |
 | `data.js` | Dữ liệu học: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại, ngữ pháp bổ sung |
+| `hsk3.js` | Từ vựng HSK 3.0 cấp 1–4 theo đề cương 《HSK 考试大纲》 tháng 11/2025 (danh sách và cấp lấy từ chinesetest.cn qua github.com/ofou/hsk, MIT), chia chặng theo chủ đề; câu ví dụ cho 879 từ/nghĩa mới; âm Hán Việt bổ sung |
+| `js/15-chuan.js` | Chọn chuẩn HSK 2.0 / 3.0 ở trang Hồ sơ |
 | `vidu.js` | Câu ví dụ (chữ Hán, pinyin, nghĩa) cho các từ chưa có câu trong `data.js`; hiện ở trang chi tiết từ |
 | `nguphap.js` | Điểm ngữ pháp bổ sung, cùng định dạng `GRX` trong `data.js` |
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
