@@ -1064,3 +1064,11 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 .calp .calg{max-width:none}
 .axrow span,.axrow b,.axnext .btn{white-space:nowrap}
 @media(max-width:640px){.axrow{grid-template-columns:64px minmax(0,1fr) auto}.axnext{padding:10px 12px}.axnext .btn{padding-inline:16px}}
+
+/* danh sách từ: không tràn ngang, chữ tự xuống dòng */
+.wl{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));overflow-x:hidden}
+.wi{min-width:0}
+.wi>*{min-width:0}
+.wi b{overflow-wrap:anywhere;line-height:1.25}
+.wi small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.wi .hz{white-space:nowrap}
