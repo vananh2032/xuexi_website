@@ -359,8 +359,36 @@ function snavMove(now) {
     nav.dataset.rd = 1;
   }
 }
-addEventListener("resize", () => snavMove(true));
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => snavMove(true));
+/* thanh dưới (điện thoại): nền trượt tới mục đang chọn */
+function bnavMove(now) {
+  const nav = $("bnav"),
+    b = $("bnb");
+  if (!nav || !b) return;
+  const a = nav.querySelector("a[aria-current=page]");
+  if (!a || !a.offsetWidth) {
+    b.style.opacity = 0;
+    nav.classList.remove("sl");
+    delete nav.dataset.rd;
+    return;
+  }
+  const first = !nav.dataset.rd;
+  if (first || now === true) b.style.transition = "none";
+  b.style.width = a.offsetWidth + "px";
+  b.style.height = a.offsetHeight + "px";
+  b.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+  b.style.opacity = 1;
+  nav.classList.add("sl");
+  if (first || now === true) {
+    void b.offsetHeight;
+    b.style.transition = "";
+    nav.dataset.rd = 1;
+  }
+}
+addEventListener("resize", () => {
+  snavMove(true);
+  bnavMove(true);
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => (snavMove(true), bnavMove(true)));
 $("skipLk").onclick = (e) => {
   e.preventDefault();
   const m = document.querySelector("main.view:not(.hide)");
@@ -390,6 +418,7 @@ function route() {
     if (a.dataset.b === bk) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  bnavMove();
   if (v === "viet") {
     sizePad();
     if (wrS === "s") hwShow();

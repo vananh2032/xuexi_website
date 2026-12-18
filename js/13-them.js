@@ -29,8 +29,14 @@ function confetti(n = 90) {
   const _gain = gain;
   gain = function (n) {
     const t = dstr(new Date()),
-      before = S.day === t ? S.today : 0;
+      before = S.day === t ? S.today : 0,
+      st0 = streakNow();
     _gain(n);
+    const st1 = streakNow();
+    if (st1 > st0 && [3, 7, 14, 30, 50, 100, 200, 365].includes(st1)) {
+      confetti(110);
+      toast("Chuỗi " + st1 + " ngày liên tiếp! 🔥");
+    }
     if (before < 50 && S.today >= 50 && S.day === t) {
       confetti();
       toast("Đạt mục tiêu 50 XP hôm nay! 🎉");

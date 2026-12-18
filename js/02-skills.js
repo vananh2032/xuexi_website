@@ -159,8 +159,10 @@ function fcShow() {
     $("fcM").textContent = wr ? "Sổ từ sai đang trống!" : "Hôm nay đã ôn xong!";
     $("fcSeal").textContent = "";
     $("fcBox").textContent = "";
-    $("fcEx").innerHTML = "";
+    $("fcHv").textContent = "";
+    $("fcEx").innerHTML = wr ? "" : '<svg class="fcdone" aria-hidden="true"><use href="#mascot"/></svg>';
     $("fc").classList.remove("stack", "stack2");
+    $("fc").classList.add("flip");
     $("fcCount").textContent = wr
       ? "Từ nào bạn làm sai sẽ được ghi vào sổ để ôn lại."
       : 'Chuyển sang "Lần lượt" để xem lại toàn bộ.';
@@ -273,6 +275,10 @@ function grade(g) {
     if (!ok) fcQ.splice(Math.min(fcQ.length, (fcI % Math.max(1, fcQ.length)) + 3), 0, w);
   } else fcI++;
   fcShow();
+  if (fcMode === "due" && !fcCur() && typeof confetti === "function") {
+    confetti(70);
+    toast("Ôn xong thẻ hôm nay! 🎉");
+  }
 }
 $("fcHard").onclick = () => grade(2);
 $("fcEasy").onclick = () => grade(4);
