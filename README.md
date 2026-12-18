@@ -1,9 +1,9 @@
 # Chinh phục tiếng Trung
 
-Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4. Thiết kế: Vân Anh.
+Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 6 theo chuẩn HSK 3.0. Thiết kế: Vân Anh.
 
 - Lộ trình chia thành chặng theo chủ đề, mỗi chặng có ải phải vượt; ải cuối mỗi cấp là bài thi thử.
-- Đủ toàn bộ từ của danh sách HSK 2.0 cấp 1–4 (khoảng 1.200 từ, thêm một ít từ thông dụng ngoài danh sách), kèm mẫu câu, câu ví dụ cho mọi từ, 32 bài đọc, 20 hội thoại tình huống và 85 điểm ngữ pháp (gắn vào lộ trình theo từng chặng). Có hai chuẩn: **HSK 3.0** (đề cương 2025, kỳ thi HSK 1–6 từ 13/12/2026; 300/500/1.000/2.000 từ tích lũy, mặc định cho người mới) và **HSK 2.0** (150/300/600/1.200 từ). Người học đổi chuẩn ở trang Hồ sơ; mỗi chuẩn có tiến độ bài, cấp đã mở, điểm thi và ngữ pháp đã nắm riêng, còn từ đã thuộc, lịch ôn, XP dùng chung.
+- Học theo **HSK 3.0** (đề cương 《HSK 考试大纲》 tháng 11/2025, kỳ thi HSK 1–6 từ 13/12/2026): 6 cấp, 300/500/1.000/2.000/3.600/5.400 từ tích lũy (5.400 từ, chia chặng theo chủ đề), 459 điểm ngữ pháp (70/78/96/95/70/50) gắn vào từng bài học, 700 chữ phải viết tay, mẫu câu, bài đọc và hội thoại tình huống cho cả 6 cấp. Chuẩn HSK 2.0 cũ đã bỏ; người học cũ được tự chuyển sang 3.0 (giữ từ đã thuộc, lịch ôn, XP, chuỗi ngày; tiến độ bài học tính lại từ đầu).
 - Phát âm cho người mới: thanh mẫu, bảng vận mẫu, quy tắc viết pinyin, cặp âm người Việt hay nhầm kèm bài đố nghe.
 - Âm Hán Việt cho mọi từ (bật/tắt trong Hồ sơ → Cài đặt), bài luyện biến điệu (3+3, 不, 一).
 - Xuất danh sách từ hoặc sổ từ sai sang Anki; thông báo nhắc học hằng ngày.
@@ -20,17 +20,16 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 |---|---|
 | `index.html` | Khung trang |
 | `style.css` | Toàn bộ giao diện |
-| `data.js` | Dữ liệu học: từ vựng theo chủ đề, mẫu câu, bài đọc, hội thoại, ngữ pháp bổ sung |
-| `hsk3.js` | Từ vựng HSK 3.0 cấp 1–4 theo đề cương 《HSK 考试大纲》 tháng 11/2025 (danh sách và cấp lấy từ chinesetest.cn qua github.com/ofou/hsk, MIT), chia chặng theo chủ đề; câu ví dụ cho 879 từ/nghĩa mới; âm Hán Việt bổ sung |
-| `nguphap3.js` | Ngữ pháp HSK 3.0 cấp 1–4: 339 điểm theo đề cương 2025 (70/78/96/95), tên và giải thích tiếng Việt, ví dụ chính thức có pinyin và bản dịch, câu đố chọn câu đúng; dùng khi người học chọn chuẩn HSK 3.0 |
-| `js/15-chuan.js` | Chọn chuẩn HSK 2.0 / 3.0 ở trang Hồ sơ |
-| `viet3.js` | HSK 3.0: 400 chữ phải viết tay (cấp 2: 100, cấp 3: +150, cấp 4: +150) kèm từ ví dụ, và đề luyện thi nói cấp 3–4. Sinh bằng `tools/build_viet3.py` (không có trong repo), đừng sửa tay |
-| `js/16-thi3.js` | Luyện viết theo danh sách chữ viết tay HSK 3.0 (trang Viết), và Thi nói HSK 3–4 (trang Luyện nói › Thi nói) |
+| `data.js` | Dữ liệu học HSK 1–6: mẫu câu (`SEN`), bài đọc (`RD`), hội thoại (`DLG`). Sinh bằng `tools/build_content.py` (không có trong repo) |
+| `hsk3.js` | Từ vựng HSK 3.0 cấp 1–6 theo đề cương 《HSK 考试大纲》 tháng 11/2025 (danh sách và cấp lấy từ chinesetest.cn qua github.com/ofou/hsk, MIT), chia chặng theo chủ đề; câu ví dụ cho các từ cấp 1–4; âm Hán Việt bổ sung. Cấp 5–6 chưa có câu ví dụ riêng cho từng từ |
+| `nguphap3.js` | Ngữ pháp HSK 3.0 cấp 1–6: 459 điểm theo đề cương 2025 (70/78/96/95/70/50), tên và giải thích tiếng Việt, ví dụ chính thức có pinyin và bản dịch (cấp 5–6 chọn tối đa 3 ví dụ mỗi điểm), câu đố chọn câu đúng |
+| `viet3.js` | HSK 3.0: 700 chữ phải viết tay (cấp 2: 100, rồi +150 mỗi cấp từ 3 đến 6) kèm từ ví dụ, và đề luyện thi viết, thi nói cấp 3–6. Sinh bằng `tools/build_viet3.py` (không có trong repo), đừng sửa tay |
+| `js/16-thi3.js` | Luyện viết theo danh sách chữ viết tay HSK 3.0 (trang Viết), và Thi nói HSK 3–6 (trang Luyện nói › Thi nói) |
 | `vidu.js` | Câu ví dụ (chữ Hán, pinyin, nghĩa) cho các từ chưa có câu trong `data.js`; hiện ở trang chi tiết từ |
-| `nguphap.js` | Điểm ngữ pháp bổ sung, cùng định dạng `GRX` trong `data.js` |
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
 | `pinyin-zi.js` | Âm pinyin (bỏ thanh) của 6.763 chữ thông dụng, dùng để chấm phần Luyện nói theo âm |
-| `hsk1.html` … `hsk4.html` (chuẩn 3.0, có chữ viết tay), `hsk1-chuan-2.html` … `hsk4-chuan-2.html` (chuẩn 2.0 cũ), `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
+| `hsk1.html` … `hsk6.html`, `sitemap.xml` | Trang danh sách từ từng cấp (chuẩn 3.0, có chữ viết tay) cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
+| `tools/thieu-am-thanh.txt` | Danh sách từ HSK 3.0 chưa có bản ghi âm người đọc (đang dùng giọng máy), để thu thêm |
 | `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, pinyin (`03d-pinyin.js`), bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
 | `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi; `audio/py/` là bản ghi từng âm tiết cho trang Phát âm |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
@@ -38,7 +37,7 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 
 Các tệp trong `js/` dùng chung biến với nhau, nên phải giữ đúng thứ tự nạp như trong `index.html` (`12-main.js` luôn ở cuối). Khi thêm tệp mới vào `js/`, nhớ thêm cả vào danh sách `SHELL` trong `sw.js` và tăng số phiên bản `V` để máy người học tải bản mới.
 
-Muốn thêm từ: mở `data.js`, thêm vào chuỗi `w` của một chủ đề theo dạng `chữ|pinyin|nghĩa;`. Âm Hán Việt của từ mới sẽ được ghép từ từng chữ trong `hanviet.js` (nếu chữ đã có); muốn chính xác thì thêm dòng `"từ":"âm hán việt"` vào `HV_W`. Sau đó chạy `node tools/tao-trang-hsk.js` để cập nhật các trang danh sách từ.
+Muốn thêm từ: mở `hsk3.js`, thêm vào chuỗi `w` của một chặng (`T[cấp]`) theo dạng `chữ|pinyin|nghĩa;`. Âm Hán Việt của từ mới sẽ được ghép từ từng chữ trong `hanviet.js` (nếu chữ đã có); muốn chính xác thì thêm dòng `"từ":"âm hán việt"` vào `HV_W`. Sau đó chạy `node tools/tao-trang-hsk.js` để cập nhật các trang danh sách từ.
 
 ## Đưa lên GitHub Pages
 
@@ -120,20 +119,20 @@ Rules ở bước 5 cũng chống gian lận bảng xếp hạng: không ai tự
 
 ## Âm thanh
 
-Khoảng 1.150 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. 60 từ khác có bản ghép từ bản ghi từng âm tiết (đã áp dụng biến điệu), chỉ dùng khi máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
+Khoảng 1.700 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. 60 từ khác có bản ghép từ bản ghi từng âm tiết (đã áp dụng biến điệu), chỉ dùng khi máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
 
 Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari. Máy chỉ nhận ra chữ, **chưa chấm được thanh điệu**; trang có ghi rõ điều này cho người học.
 
 ## Nguồn dữ liệu
 
-- Danh sách từ HSK 2.0 đối chiếu với [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary); nghĩa tiếng Việt do trang tự biên soạn.
+- Danh sách từ, ngữ pháp và chữ viết tay HSK 3.0 lấy từ [ofou/hsk](https://github.com/ofou/hsk) (MIT, dữ liệu của hệ thống tra cứu chinesetest.cn); nghĩa tiếng Việt, ví dụ cấp 5–6, bài đọc và hội thoại do trang tự biên soạn.
 - Thứ tự nét: [Hanzi Writer](https://hanziwriter.org) và dữ liệu [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (tải qua jsDelivr khi dùng).
 - Bản ghi âm từ vựng: bộ [audio-cmn](https://github.com/hugolpz/audio-cmn) (giọng Yue Tan, từ dự án Shtooka), giấy phép [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/). Các tệp trong `audio/` giữ nguyên giấy phép này.
 - Âm Hán Việt: sinh tự động từ dữ liệu [hanviet-pinyin-words](https://github.com/ph0ngp/hanviet-pinyin-words) (MIT, © Phong Phan), chọn âm theo pinyin của từng từ; một số âm nhiều cách đọc được chọn tay.
 
 ## Google tìm thấy trang
 
-Các trang `hsk1.html` … `hsk4.html` (và bản chuẩn 2.0 `hsk*-chuan-2.html`) là danh sách từ tĩnh để Google đọc được. Sau khi đưa lên, vào [Google Search Console](https://search.google.com/search-console) → thêm trang `https://vananh2032.github.io/xuexi_website/` (kiểu "Tiền tố URL", xác minh bằng thẻ HTML dán vào `<head>` của `index.html`) → mục **Sơ đồ trang web** → gửi `sitemap.xml`.
+Các trang `hsk1.html` … `hsk6.html` là danh sách từ tĩnh để Google đọc được. Sau khi đưa lên, vào [Google Search Console](https://search.google.com/search-console) → thêm trang `https://vananh2032.github.io/xuexi_website/` (kiểu "Tiền tố URL", xác minh bằng thẻ HTML dán vào `<head>` của `index.html`) → mục **Sơ đồ trang web** → gửi `sitemap.xml`.
 
 ## Thông báo nhắc học
 
