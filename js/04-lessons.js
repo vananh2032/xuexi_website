@@ -560,7 +560,8 @@ function lesQ() {
       (b) =>
         (b.onclick = () => {
           if (L.lock) return;
-          if (b.dataset.s === "l") say(b.dataset.h);
+          /* bài nghe-ghép: các ô phải cùng một giọng, nên dùng giọng máy cho tất cả (nếu máy có giọng tiếng Trung) */
+          if (b.dataset.s === "l") say(b.dataset.h, 0, lm ? "tts" : undefined);
           if (!sel || sel.dataset.s === b.dataset.s) {
             if (sel) sel.classList.remove("sel");
             sel = b;
