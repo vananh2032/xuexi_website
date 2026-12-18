@@ -317,6 +317,13 @@ function planQs(ws, lv, pat) {
   });
   return out;
 }
+const gramPh = (x) => /minh họa điểm ngữ pháp/.test(x.q[0]);
+/* kiểu câu hỏi cho một điểm ngữ pháp: gq = chọn câu đúng, gm = nghe/đọc câu rồi chọn nghĩa */
+const gramQ = (lv, k, imm) => {
+  const x = GR[lv][k];
+  if (imm) return gramPh(x) ? { t: "gm", k, e: 0 } : { t: "gq", k };
+  return x.ex.length > 1 ? { t: "gm", k, e: 1 + Math.floor(Math.random() * (x.ex.length - 1)) } : { t: "gq", k };
+};
 function startLesson(lv, idx) {
   const node = stages(lv)[idx];
   let ws, qs;
@@ -340,7 +347,12 @@ function startLesson(lv, idx) {
       s2 = pick(rel.length > 1 ? rel.filter((x) => x !== s1) : sens);
     qs.splice(Math.min(6, qs.length), 0, { t: "trans", s: s2 });
     qs.push({ t: "order", s: s1 });
-    lessonGram(lv, node).forEach((k, j) => qs.splice(Math.min(qs.length, 5 + j * 3), 0, { t: "gq", k }));
+    /* ngữ pháp: học từng điểm một, kiểm tra ngay; sau đó nhắc lại bằng một kiểu câu khác */
+    const gks = lessonGram(lv, node);
+    gks.forEach((k, j) => qs.splice(Math.min(qs.length, 6 + j * 3), 0, gramQ(lv, k, false)));
+    const pre = [];
+    gks.forEach((k) => pre.push({ t: "gx", k }, gramQ(lv, k, true)));
+    qs = pre.concat(qs);
   }
   if (node.type === "boss")
     shuf(gramOf(lv, node.ti).filter((k) => !/minh họa điểm ngữ pháp/.test(GR[lv][k].q[0]))).slice(0, 2).forEach((k, j) => qs.splice(Math.min(qs.length, 4 + j * 5), 0, { t: "gq", k }));
@@ -357,7 +369,9 @@ function startLesson(lv, idx) {
     best: 0,
     i: 0,
     okN: 0,
-    total: qs.length,
+    total: qs.filter((q) => q.t !== "gx").length,
+    mw: new Set(),
+    mg: new Set(),
     quit: 0,
   };
   $("les").classList.remove("hide");
@@ -398,23 +412,6 @@ function lesIntro() {
     lessonGram(L.lv, L.node).length ? "Tiếp: ngữ pháp bài này" : "Bắt đầu thử thách",
   );
   L.go = () => {
-    if (lessonGram(L.lv, L.node).length) return lesGram();
-    L.i = 0;
-    lesQ();
-  };
-}
-function lesGram() {
-  $("lesIn").innerHTML =
-    `<div class="lq">Ngữ pháp bài này</div><p class="muted" style="margin:-6px 0 0">Học cùng từ mới để nhớ lâu hơn. Bài sẽ có câu hỏi về phần này.</p>` +
-    lessonGram(L.lv, L.node)
-      .map((k) => {
-        const x = GR[L.lv][k],
-          e = x.ex[0];
-        return `<div class="lgram"><b>${esc(x.t)}</b><div class="gf">${x.f.map((p) => esc(p)).join(" + ")}</div><p>${esc(x.d)}</p>${e ? `<button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])}</i><em>${esc(e[2])}</em></button>` : ""}</div>`;
-      })
-      .join("");
-  foot("", '<span class="muted" style="font-weight:600">Bấm ví dụ để nghe.</span>', "Bắt đầu thử thách");
-  L.go = () => {
     L.i = 0;
     lesQ();
   };
@@ -430,6 +427,41 @@ function lesQ() {
     `<div class="lopts">${arr.map((o, k) => `<button class="lo" data-k="${k}"><kbd>${k + 1}</kbd><span class="${hz ? "hz big" : ""}">${lab(o)}</span></button>`).join("")}</div>`;
   const TN = ["Thanh 1 · ngang", "Thanh 2 · lên", "Thanh 3 · xuống rồi lên", "Thanh 4 · xuống"],
     TS = ["ā", "á", "ǎ", "à"];
+  if (q.t === "gx") {
+    const x = GR[L.lv][q.k],
+      ks = L.qs.filter((z) => z.t === "gx").map((z) => z.k),
+      j = ks.indexOf(q.k);
+    box.innerHTML =
+      `<div class="lq">Ngữ pháp mới${ks.length > 1 ? " · " + (j + 1) + "/" + ks.length : ""}</div><div class="lgram"><b>${esc(x.t)}</b><div class="gf">${x.f.map((p) => `<span>${esc(p)}</span>`).join("")}</div><p>${esc(x.d)}</p></div>` +
+      `<div class="gexs">${x.ex.map((e) => `<button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])}</i><em>${esc(e[2])}</em></button>`).join("")}</div>`;
+    foot("", '<span class="muted" style="font-weight:600">Bấm từng câu để nghe. Có câu hỏi kiểm tra ngay sau đây.</span>', "Thử ngay");
+    L.go = () => {
+      L.i++;
+      lesQ();
+    };
+    return;
+  }
+  if (q.t === "gm") {
+    const x = GR[L.lv][q.k],
+      e = x.ex[q.e || 0];
+    if (!q.o) {
+      const pool = [];
+      GR[L.lv].forEach((y, i) => {
+        if (i !== q.k) y.ex.forEach((z) => z[2] !== e[2] && pool.push(z[2]));
+      });
+      const ds = shuf(pool)
+        .slice(0, 40)
+        .sort((a, b) => Math.abs(a.length - e[2].length) - Math.abs(b.length - e[2].length))
+        .slice(0, 2);
+      q.o = shuf([{ t: e[2], c: true }, ...ds.map((t) => ({ t, c: false }))]);
+      q.a = q.o.findIndex((z) => z.c);
+    }
+    box.innerHTML =
+      `<div class="lq">Ngữ pháp: ${esc(x.t)}</div><div class="fillc"><button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>bấm để nghe</i></button><div style="font-weight:600;margin-top:6px">Câu này nghĩa là gì?</div></div>` +
+      opt(q.o, (z) => esc(z.t), false);
+    box.querySelectorAll(".lo").forEach((b) => (b.onclick = () => answer(+b.dataset.k === q.a, b, q)));
+    return;
+  }
   if (q.t === "gq") {
     const x = GR[L.lv][q.k];
     if (!q.o) {
@@ -627,13 +659,15 @@ function answer(ok, b, q, err) {
   const bs = $("lesIn").querySelectorAll(".lo");
   if (b) b.classList.add(ok ? "ok" : "no");
   if (!ok && q.a != null && bs[q.a]) bs[q.a].classList.add("ok");
-  if (q.t === "gq" && ok) {
+  if ((q.t === "gq" || q.t === "gm") && ok) {
     S.gok[L.lv + "-" + q.k] = 1;
     save();
   }
   const w = q.w,
-    info = q.t === "gq"
-      ? `<b>${esc(GR[L.lv][q.k].t)}</b> · ${esc(GR[L.lv][q.k].f.join(" + "))}`
+    info = q.t === "gm"
+      ? `<span class="hz">${esc(GR[L.lv][q.k].ex[q.e || 0][0])}</span> · ${esc(GR[L.lv][q.k].ex[q.e || 0][2])}`
+      : q.t === "gq"
+      ? `<span class="${/[一-鿿]/.test(q.o[q.a].t) ? "hz" : ""}">${esc(q.o[q.a].t)}</span>`
       : w
       ? `<span class="hz">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.m)}`
       : q.s
@@ -655,11 +689,14 @@ function answer(ok, b, q, err) {
     L.mist++;
     L.hearts--;
     beep("no");
-    if (q.w) miss(q.w);
+    if (q.w) {
+      miss(q.w);
+      L.mw.add(q.w);
+    } else if (q.k != null) L.mg.add(q.k);
     L.qs.push(q);
     foot(
       "no",
-      `<b>${q.t.endsWith("match") ? "Ghép sai " + err + " lần" : "Chưa đúng"}</b><div>${info ? "Đáp án: " + info : "Câu này sẽ quay lại cuối bài."}</div>`,
+      `<b>${q.t.endsWith("match") ? "Ghép sai " + err + " lần" : "Chưa đúng"}</b><div>${info ? "Đáp án: " + info : "Câu này sẽ quay lại cuối bài."}</div>${q.k != null ? `<div class="gwhy">${esc(GR[L.lv][q.k].d)}</div>` : ""}`,
       L.hearts > 0 ? "Đã hiểu" : "Xem kết quả",
     );
   }
@@ -692,6 +729,17 @@ function lesEnd(win) {
     $("lesIn").innerHTML =
       `<div class="res">${cp ? `<div class="cupwin t-${cp.t}"><div class="rays"></div>${cupSvg()}<i class="sp" style="--l:8%;--t:22%">★</i><i class="sp" style="--l:86%;--t:16%;--d:.5s">★</i><i class="sp" style="--l:14%;--t:72%;--d:1s">✦</i><i class="sp" style="--l:82%;--t:68%;--d:1.4s">✦</i></div><span class="tier t-${cp.t}">${CUPN[cp.t]}</span><h2>Bạn nhận cúp chặng ${L.node.ti + 1}!</h2><p class="muted" style="margin:0">${esc(TOP[L.lv][L.node.ti].t)} · ${cp.s} / ${cp.m} sao cả chặng${cp.t !== "g" ? " · làm lại các bài để nâng lên " + (cp.t === "b" ? "cúp bạc" : "cúp vàng") : ""}</p>` : `<svg class="pd"><use href="#mascot"/></svg><div class="seal2 hz">${st === 3 ? "优" : st === 2 ? "良" : "过"}</div><h2>${st === 3 ? "Hoàn hảo!" : st === 2 ? "Làm tốt lắm!" : "Hoàn thành bài!"}</h2>`}<div class="bigstars">${[1, 2, 3].map((k) => STAR(st >= k)).join("")}</div><div class="rstats"><div><b>+${xp}</b><span>XP</span></div><div><b>${Math.round((L.total / (L.total + L.mist)) * 100)}%</b><span>chính xác</span></div><div><b>${L.best}</b><span>đúng liên tiếp</span></div></div>${st < 3 ? '<p class="muted">Làm lại không sai câu nào để đạt 3 sao.</p>' : ""}</div>`;
     {const g=stkGive();$('lesIn').querySelector('.res').insertAdjacentHTML('beforeend',`<div class="stkwin"><span class="stki">${stkSvg(g.t)}</span><div><small>${g.nw?'Sticker mới!':'Thêm một sticker'}</small><b>${g.t.n}</b></div></div>`)}
+    {
+      const gks = L.boss ? [] : lessonGram(L.lv, L.node),
+        mw = [...L.mw],
+        mg = [...L.mg];
+      let h = "";
+      if (mw.length)
+        h += `<div class="rvb"><b>Từ cần ôn thêm</b><div>${mw.map((w) => `<button class="rvw" data-say="${esc(w.h)}"><span class="hz">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.m)}</button>`).join("")}</div><small>Các từ này đã được ghi vào danh sách từ hay sai để ôn lại.</small></div>`;
+      if (gks.length)
+        h += `<div class="rvb"><b>Ngữ pháp đã học</b><div>${gks.map((k) => `<span class="rvg${mg.includes(k) ? " bad" : ""}">${mg.includes(k) ? "! " : "✓ "}${esc(GR[L.lv][k].t)}</span>`).join("")}</div>${mg.length ? "<small>Điểm có dấu ! bạn làm sai: xem lại ở mục Ngữ pháp.</small>" : ""}</div>`;
+      if (h) $("lesIn").querySelector(".res").insertAdjacentHTML("beforeend", h);
+    }
     $("lesBar").style.width = "100%";
     foot("ok", "", "Tiếp tục");
     L.go = closeLes;

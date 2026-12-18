@@ -1251,3 +1251,19 @@ main.view:focus{outline:none}
 /* bài đang học được làm nổi bật khi đến từ nút trên trang chủ */
 .node.ping .n{animation:nping 1s ease-in-out 3}
 @keyframes nping{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--red) 0%,transparent);transform:scale(1.08)}}
+/* ngữ pháp trong bài: học từng điểm, kiểm tra ngay */
+.lgram .gf{display:flex;flex-wrap:wrap;gap:6px}
+.lgram .gf span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.gexs{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px;margin:10px auto 0}
+.gexs .gex,.fillc .gex{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.gexs .gex .hz,.fillc .gex .hz{font-size:21px}
+.gexs .gex i,.gexs .gex em,.fillc .gex i{font-style:normal;font-size:13px;color:var(--mut)}
+.gexs .gex:active,.fillc .gex:active{transform:scale(.98)}
+.gwhy{margin-top:4px;font-size:13px;font-weight:500;opacity:.85}
+.rvb{margin-top:14px;width:100%;max-width:520px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.rvb>div{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.rvb small{color:var(--mut)}
+.rvw,.rvg{padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.rvw .hz{font-size:16px}
+.rvg.bad{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.rvb:last-child{margin-bottom:96px}
