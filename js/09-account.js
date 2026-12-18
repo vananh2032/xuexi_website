@@ -38,6 +38,17 @@ function merge(a, b) {
   ["box", "due", "les", "test", "gok", "open", "wrong", "hist", "testF", "stk", "hwOk", "tn"].forEach((k) => {
     o[k] = mx(a[k], b[k]);
   });
+  /* thẻ FSRS: lấy bản ôn gần nhất của từng từ, rồi ghi lại box/due cho khớp */
+  o.fs = {};
+  new Set([...Object.keys(a.fs || {}), ...Object.keys(b.fs || {})]).forEach((h) => {
+    const x = (a.fs || {})[h],
+      y = (b.fs || {})[h];
+    const m = !x ? y : !y ? x : y.t > x.t || (y.t === x.t && (y.n || 0) > (x.n || 0)) ? y : x;
+    o.fs[h] = m;
+    o.box[h] = fsBox(m.s);
+    o.due[h] = m.u || 0;
+  });
+  if (o.nlim == null && b.nlim != null) o.nlim = b.nlim;
   o.best = {};
   new Set([...Object.keys(a.best || {}), ...Object.keys(b.best || {})]).forEach((k) => {
     const x = (a.best || {})[k],

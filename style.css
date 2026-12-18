@@ -800,7 +800,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,light-dark(#ffe3ee,#2e18
  .hcard .hscene{height:min(190px,48cqw);margin-top:-36px}
 }
 #glist button>.hz{font-family:inherit;font-weight:800}
-@media(max-width:600px){.fcbar .grow{order:-1;flex:1 1 100%}.fcbar #fcNo,.fcbar #fcYes{flex:1 1 40%;justify-content:center}}
+@media(max-width:600px){.fcbar .grow{order:-1;flex:1 1 100%}}
 @media(max-width:640px){.hcard .hscene{height:150px;margin-top:-30px}}
 
 /* Nút trắng trên nền đỏ (Thi thử) */
@@ -1178,3 +1178,14 @@ html.cute .snb{background:var(--soft)}
 .skip:focus{top:12px}
 main.view:focus{outline:none}
 @media(pointer:coarse){.tlogo{min-height:44px;display:inline-flex;align-items:center}.lvlinks a,.foot a,footer a{display:inline-block;padding:11px 3px}.btn.sm,.chip{min-height:40px}}
+
+/* 4 nút chấm FSRS */
+.fcbar .gb{flex-direction:column;gap:0;justify-content:center;min-height:54px;padding:6px 18px;text-align:center}
+.fcbar .gb b{font-size:15px}.fcbar .gb small{font-size:11.5px;font-weight:600;color:var(--mut);min-height:14px}
+.fcbar .gb.j small{color:inherit;opacity:.85}
+.fcbar .gb:disabled{opacity:.45;cursor:default}
+#fcMore{min-height:46px}
+.fcg{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fcbar .gb,.fcbar #fcYes{padding:6px 4px;min-width:0}
+.fcbar .gb small{white-space:nowrap}
+#fcMore{flex:1 1 100%;justify-content:center}

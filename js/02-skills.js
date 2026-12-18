@@ -59,25 +59,86 @@ $("tqNext").onclick = () => {
   say(tq.c, 0.75, "py");
 };
 
-/* flashcards (Leitner: box 0-5, due in days) */
-const GAP = [0, 1, 2, 4, 8, 16];
-let fcMode = "due",
-  fcI = 0,
-  fcQ = [];
+/* flashcards: ôn ngắt quãng FSRS-6 tính theo ngày.
+   Công thức và tham số mặc định lấy từ ts-fsrs (MIT, Open Spaced Repetition), github.com/open-spaced-repetition/ts-fsrs.
+   S.fs[từ] = {d: độ khó 1-10, s: độ ổn định (ngày), t: ngày ôn gần nhất, n: số lần ôn, l: số lần quên, u: hạn ôn}
+   S.box (1-5) và S.due vẫn được ghi theo S.fs để các màn hình khác dùng được như cũ. */
+const GAP = [1, 1, 2, 4, 8, 16];
+const FW = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
+const FDEC = -FW[20],
+  FFAC = Math.exp(Math.log(0.9) / FDEC) - 1,
+  FMOD = (Math.pow(0.9, 1 / FDEC) - 1) / FFAC;
+const fcl = (x, a, b) => Math.min(Math.max(x, a), b);
+const fsR = (t, s) => Math.pow(1 + (FFAC * t) / s, FDEC);
+const fsIv = (s) => fcl(Math.round(s * FMOD), 1, 36500);
+const fsBox = (s) => (s < 3 ? 1 : s < 7 ? 2 : s < 16 ? 3 : s < 40 ? 4 : 5);
+function fsNext(m, t, g) {
+  if (!m) return { d: fcl(FW[4] - Math.exp((g - 1) * FW[5]) + 1, 1, 10), s: Math.max(FW[g - 1], 0.1) };
+  const { d, s } = m,
+    r = fsR(t, s);
+  let ns;
+  if (t === 0) {
+    let k = Math.pow(s, -FW[19]) * Math.exp(FW[17] * (g - 3 + FW[18]));
+    if (g >= 2) k = Math.max(k, 1);
+    ns = fcl(s * k, 0.001, 36500);
+  } else if (g === 1) {
+    const sf = fcl(FW[11] * Math.pow(d, -FW[12]) * (Math.pow(s + 1, FW[13]) - 1) * Math.exp((1 - r) * FW[14]), 0.001, 36500);
+    ns = Math.min(Math.max(s / Math.exp(FW[17] * FW[18]), 0.001), sf);
+  } else
+    ns = fcl(
+      s * (1 + Math.exp(FW[8]) * (11 - d) * Math.pow(s, -FW[9]) * (Math.exp((1 - r) * FW[10]) - 1) * (g === 2 ? FW[15] : 1) * (g === 4 ? FW[16] : 1)),
+      0.001,
+      36500,
+    );
+  const d1 = d + (-FW[6] * (g - 3) * (10 - d)) / 9,
+    d0 = FW[4] - Math.exp(3 * FW[5]) + 1;
+  return { d: fcl(FW[7] * d0 + (1 - FW[7]) * d1, 1, 10), s: ns };
+}
 const today0 = () => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 };
+/* trạng thái ghi nhớ của một từ; dữ liệu Leitner cũ (chỉ có box/due) được quy đổi khi cần */
+function fsGet(h) {
+  const m = S.fs && S.fs[h];
+  if (m) return m;
+  const b = S.box[h] || 0;
+  if (!b) return null;
+  const s = Math.max(GAP[b] || 1, 1),
+    u = S.due[h] || 0;
+  return { d: 5, s, t: u ? u - s * 864e5 : today0(), n: b, l: 0, u };
+}
+const fsDays = (m) => Math.max(0, Math.round((today0() - m.t) / 864e5));
+const fmtD = (d) => (d < 30 ? d + " ngày" : d < 365 ? Math.round(d / 30) + " tháng" : (d / 365).toFixed(1).replace(".", ",") + " năm");
+const isNewW = (w) => !(S.box[w.h] > 0);
+/* thẻ mới mỗi ngày: mặc định 10, người học chỉnh ở Hồ sơ › Cài đặt; "Học thêm" cộng 10 cho hôm nay */
+const nlim = () => (S.nlim == null ? 10 : S.nlim);
+function ndToday() {
+  const t = dstr(new Date());
+  if (!S.nd || S.nd.d !== t) S.nd = { d: t, n: 0, x: 0 };
+  return S.nd;
+}
+const newLeft = () => (nlim() === 0 ? Infinity : Math.max(0, nlim() + ndToday().x - ndToday().n));
+let fcMode = "due",
+  fcI = 0,
+  fcQ = [];
 function fcInit() {
-  fcQ =
-    fcMode === "wrong"
-      ? wrongList()
-      : fcMode === "due"
-        ? words()
-            .filter((w) => !S.due[w.h] || S.due[w.h] <= Date.now())
-            .sort((a, b) => (S.box[a.h] || 0) - (S.box[b.h] || 0))
-        : words().slice();
+  if ($("nlimSel")) $("nlimSel").value = String(nlim());
+  if (fcMode === "due") {
+    const now = Date.now();
+    const rev = words()
+      .filter((w) => S.box[w.h] > 0 && (!S.due[w.h] || S.due[w.h] <= now))
+      .map((w) => {
+        const m = fsGet(w.h);
+        return [w, m ? fsR(fsDays(m), m.s) : 0];
+      })
+      .sort((a, b) => a[1] - b[1])
+      .map((x) => x[0]);
+    const nw = words().filter(isNewW);
+    fcQ = rev.concat(nw.slice(0, newLeft()));
+    fcQ.nNew = Math.min(nw.length, newLeft());
+  } else fcQ = fcMode === "wrong" ? wrongList() : words().slice();
   fcI = 0;
   fcShow();
 }
@@ -100,6 +161,10 @@ function fcShow() {
     $("fcCount").textContent = wr
       ? "Từ nào bạn làm sai sẽ được ghi vào sổ để ôn lại."
       : 'Chuyển sang "Lần lượt" để xem lại toàn bộ.';
+    const rest = fcMode === "due" ? words().filter(isNewW).length : 0;
+    $("fcMore").classList.toggle("hide", !rest);
+    if (rest) $("fcMore").textContent = "Học thêm " + Math.min(10, rest) + " thẻ mới";
+    fcBtns(null);
     wl();
     return;
   }
@@ -108,6 +173,8 @@ function fcShow() {
   $("fcP").textContent = w.p;
   $("fcM").textContent = w.m;
   $("fcHv").textContent = hvOf(w.h) ? "Hán Việt: " + hvOf(w.h) : "";
+  $("fcMore").classList.add("hide");
+  fcBtns(w);
   const b = S.box[w.h] || 0;
   const sl = b ? "Hộp " + b + "/5" : "Từ mới";
   $("fcBox").textContent = sl;
@@ -148,20 +215,51 @@ $("fcDet").onclick = () => {
   const w = fcCur();
   if (w) wordDetail(w.h);
 };
-function grade(ok) {
+/* nhãn khoảng cách ôn dự kiến dưới 4 nút chấm */
+function fcBtns(w) {
+  const m = w ? fsGet(w.h) : null,
+    t = m ? fsDays(m) : 0;
+  [
+    ["fcNo", 1],
+    ["fcHard", 2],
+    ["fcYes", 3],
+    ["fcEasy", 4],
+  ].forEach(([id, g]) => {
+    const el = $(id).querySelector("small");
+    $(id).disabled = !w;
+    el.textContent = !w ? "" : g === 1 ? "học lại" : fmtD(fsIv(fsNext(m, t, g).s));
+  });
+}
+function grade(g) {
+  if (g === true) g = 3;
+  if (g === false) g = 1;
   const w = fcCur();
   if (!w) return;
+  const ok = g > 1,
+    h = w.h,
+    wasNew = isNewW(w),
+    prev = fsGet(h),
+    T = today0();
   rnd("tu-vung", ok);
-  let b = S.box[w.h] || 0;
-  b = ok ? Math.min(5, b + 1) : Math.max(1, b > 1 ? 1 : b || 1);
-  S.box[w.h] = b;
-  S.due[w.h] = ok ? today0() + GAP[b] * 864e5 : 0;
+  const n = fsNext(prev, prev ? fsDays(prev) : 0, g);
+  S.fs = S.fs || {};
+  S.fs[h] = {
+    d: +n.d.toFixed(3),
+    s: +n.s.toFixed(3),
+    t: T,
+    n: (prev ? prev.n || 0 : 0) + 1,
+    l: (prev ? prev.l || 0 : 0) + (g === 1 ? 1 : 0),
+    u: g === 1 ? 0 : T + fsIv(n.s) * 864e5,
+  };
+  S.box[h] = fsBox(n.s);
+  S.due[h] = S.fs[h].u;
+  if (wasNew) ndToday().n++;
   if (!ok) miss(w);
-  else if (fcMode === "wrong" && S.wrong && S.wrong[w.h]) {
-    S.wrong[w.h] = S.wrong[w.h] > 1 ? S.wrong[w.h] - 1 : 0;
-    if (!S.wrong[w.h]) delete S.wrong[w.h];
+  else if (fcMode === "wrong" && S.wrong && S.wrong[h]) {
+    S.wrong[h] = S.wrong[h] > 1 ? S.wrong[h] - 1 : 0;
+    if (!S.wrong[h]) delete S.wrong[h];
   }
-  if (ok) gain(3);
+  if (ok) gain(g === 4 ? 4 : 3);
   else save();
   if (fcMode !== "all") {
     fcQ.splice(fcI % fcQ.length, 1);
@@ -169,8 +267,30 @@ function grade(ok) {
   } else fcI++;
   fcShow();
 }
-$("fcYes").onclick = () => grade(true);
-$("fcNo").onclick = () => grade(false);
+$("fcHard").onclick = () => grade(2);
+$("fcEasy").onclick = () => grade(4);
+$("fcMore").onclick = () => {
+  ndToday().x += 10;
+  save();
+  fcInit();
+};
+$("nlimSel").onchange = () => {
+  S.nlim = +$("nlimSel").value;
+  save();
+  if (fcMode === "due") fcInit();
+};
+/* phím tắt khi đang ở trang thẻ: 1 Quên · 2 Khó · 3 Nhớ · 4 Dễ */
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) return;
+  if ($("v-tu-vung").classList.contains("hide") || !$("ltBox").classList.contains("hide")) return;
+  const g = { 1: "fcNo", 2: "fcHard", 3: "fcYes", 4: "fcEasy" }[e.key];
+  if (g && !$(g).disabled) {
+    e.preventDefault();
+    $(g).click();
+  }
+});
+$("fcYes").onclick = () => grade(3);
+$("fcNo").onclick = () => grade(1);
 segs("fcMode", (d) => {
   const lt = d.m === "lt";
   $("ltBox").classList.toggle("hide", !lt);

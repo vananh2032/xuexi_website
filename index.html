@@ -226,8 +226,14 @@
       <div class="fcbar">
         <button class="btn" id="fcSay"></button><button class="btn" id="fcDet">Chi tiết</button>
         <span class="grow muted" id="fcCount" style="font-size:14px"></span>
-        <button class="btn" id="fcNo">Chưa nhớ</button>
-        <button class="btn j" id="fcYes">Nhớ rồi</button>
+        <button class="btn p hide" id="fcMore">Học thêm 10 thẻ mới</button>
+        <div class="fcg">
+        <button class="btn gb" id="fcNo" title="Phím 1"><b>Quên</b><small></small></button>
+        <button class="btn gb" id="fcHard" title="Phím 2"><b>Khó</b><small></small></button>
+        <button class="btn j gb" id="fcYes" title="Phím 3"><b>Nhớ</b><small></small></button>
+        <button class="btn gb" id="fcEasy" title="Phím 4"><b>Dễ</b><small></small></button>
+      
+        </div>
       </div>
     </div>
     <div class="panel">
@@ -477,6 +483,8 @@
     <div class="pgrid">
       <div class="panel"><h3>Giao diện &amp; học tập</h3>
       <div class="setrow"><button class="btn" id="plAgain">Làm bài xếp lớp</button><button class="btn" id="hvB">Âm Hán Việt</button><button class="btn hide" id="hideMe">Bảng xếp hạng</button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
+      <div class="setrow" style="margin-top:10px"><label class="tlab" style="flex:1 1 220px">Thẻ mới mỗi ngày <select class="search" id="nlimSel" style="margin:0 0 0 8px;width:auto"><option value="5">5 thẻ</option><option value="10">10 thẻ</option><option value="20">20 thẻ</option><option value="30">30 thẻ</option><option value="50">50 thẻ</option><option value="0">Không giới hạn</option></select></label></div>
+      <p class="note">Thẻ ôn theo thuật toán FSRS: nút Quên / Khó / Nhớ / Dễ cho biết bao lâu nữa bạn sẽ gặp lại từ đó. Phím tắt 1–4.</p>
       </div>
       <div class="panel"><h3>Giọng đọc tiếng Trung</h3>
       <div class="setrow"><select class="search" id="voiceSel" aria-label="Chọn giọng đọc" style="margin:0;flex:1 1 220px"></select><button class="btn" id="voiceTest">Nghe thử</button><button class="btn" id="voiceHelpB">Cách cài giọng</button></div>
