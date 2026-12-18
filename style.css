@@ -1247,3 +1247,7 @@ main.view:focus{outline:none}
 .tsy.no{border-color:var(--red)}
 .tsy.neu{opacity:.8}
 @keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 22%,transparent)}}
+
+/* bài đang học được làm nổi bật khi đến từ nút trên trang chủ */
+.node.ping .n{animation:nping 1s ease-in-out 3}
+@keyframes nping{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--red) 0%,transparent);transform:scale(1.08)}}

@@ -429,6 +429,10 @@ function route() {
   if (v !== "tro-choi") gamesStop();
   if (typeof gateView === "function") gateView(v);
   window.scrollTo(0, 0);
+  if (PATH_FOCUS) {
+    PATH_FOCUS = false;
+    if (v === "bai-hoc") setTimeout(pathFocus, 80);
+  }
 }
 addEventListener("hashchange", route);
 function setLv(l) {
@@ -513,6 +517,20 @@ function home() {
           : "Học chặng " + (nn.ti + 1) + " · bài " + (nn.i + 1);
   $("heroGoA").href = c === -1 ? "#kiem-tra" : "#bai-hoc";
   dash();
+}
+/* nút "Học chặng…" trên trang chủ: sang Bài học rồi cuộn tới đúng bài đang học và làm nổi bật */
+let PATH_FOCUS = false;
+$("heroGoA").addEventListener("click", () => {
+  PATH_FOCUS = true;
+});
+function pathFocus() {
+  const el = document.querySelector("#path .node.cur");
+  if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  el.classList.remove("ping");
+  void el.offsetWidth;
+  el.classList.add("ping");
+  setTimeout(() => el.classList.remove("ping"), 3200);
 }
 $("bookRows").onclick = (e) => {
   const c = e.target.closest(".cell");
