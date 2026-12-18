@@ -5,9 +5,16 @@
 let T = null,
   tIv = 0,
   tKind = "q";
-const SECN = (lv) => ["Nghe", "Đọc hiểu", lv >= 3 ? "Viết" : "Ngữ âm"];
+const SECN = (lv) => ["Nghe", "Đọc hiểu", lv >= 3 || STD === "3" ? "Viết" : "Ngữ âm"];
 /* cấu trúc đề HSK 2.0 thật: số câu từng phần, thời gian (phút), thang điểm */
-const FULL = {
+/* chuẩn HSK 3.0 (từ 13/12/2026): cấp 1 chỉ nghe + đọc; từ cấp 2 có phần viết (viết chữ, đặt câu theo tranh, cấp 4 viết đoạn ≥ 80 chữ) */
+const FULL3 = {
+  1: { n: [20, 20, 0], min: 35, max: 200 },
+  2: { n: [25, 25, 10], min: 55, max: 300 },
+  3: { n: [30, 30, 10], min: 78, max: 300 },
+  4: { n: [32, 32, 6], min: 80, max: 300 },
+};
+const FULL = STD === "3" ? FULL3 : {
   1: { n: [20, 20, 0], min: 40, max: 200 },
   2: { n: [35, 25, 0], min: 55, max: 200 },
   3: { n: [40, 30, 10], min: 90, max: 300 },
@@ -22,9 +29,9 @@ function testHome() {
     full = tKind === "f",
     min = full ? F.min : lv <= 2 ? 15 : 25;
   $("tBox").innerHTML =
-    `<div class="vh"><div><h1>Thi thử HSK ${lv}</h1><p>Đề được tạo ngẫu nhiên từ từ vựng, mẫu câu và bài đọc của cấp này, mỗi lần làm là một đề mới. Không hiện đáp án cho đến khi nộp bài.</p></div></div><div class="hsknote" role="note">${STD === "3" ? "<b>Đề theo từ vựng HSK 3.0</b> (đề cương 2025, kỳ thi HSK 1–6 từ 13/12/2026). Cấu trúc đề thi thử vẫn theo dạng câu hỏi quen thuộc; đề thật HSK 3.0 có thêm phần viết từ cấp 2 và thi nói từ cấp 3." : "<b>Đề theo chuẩn HSK 2.0.</b> Từ 13/12/2026, kỳ thi HSK 1–6 chuyển sang HSK 3.0 (HSK 4 mới khoảng 2.000 từ). Muốn ôn theo chuẩn mới, đổi sang HSK 3.0 ở trang Hồ sơ."}</div>
+    `<div class="vh"><div><h1>Thi thử HSK ${lv}</h1><p>Đề được tạo ngẫu nhiên từ từ vựng, mẫu câu và bài đọc của cấp này, mỗi lần làm là một đề mới. Không hiện đáp án cho đến khi nộp bài.</p></div></div><div class="hsknote" role="note">${STD === "3" ? "<b>Đề theo từ vựng HSK 3.0</b> (đề cương 2025, kỳ thi HSK 1–6 từ 13/12/2026). Đề chuẩn theo cấu trúc HSK 3.0: số câu, thời gian, thang điểm và phần viết mới (viết chữ, đặt câu theo tranh, viết đoạn văn). Thi nói (từ cấp 3) luyện ở mục <a href=\"#noi\">Luyện nói › Thi nói</a>." : "<b>Đề theo chuẩn HSK 2.0.</b> Từ 13/12/2026, kỳ thi HSK 1–6 chuyển sang HSK 3.0 (HSK 4 mới khoảng 2.000 từ). Muốn ôn theo chuẩn mới, đổi sang HSK 3.0 ở trang Hồ sơ."}</div>
 <div class="tstart"><div class="tcover"><h2>Đề thi thử HSK ${lv}</h2><div class="seg tkind" id="tKind"><button data-k="q" aria-pressed="${!full}">Đề nhanh · 27 câu</button><button data-k="f" aria-pressed="${full}">Đề chuẩn HSK ${lv}</button></div>
-<div class="tparts">${full ? `<div><span>Phần 1 · Nghe</span><b>${F.n[0]} câu</b></div><div><span>Phần 2 · Đọc hiểu</span><b>${F.n[1]} câu</b></div>${F.n[2] ? `<div><span>Phần 3 · Viết</span><b>${F.n[2]} câu</b></div>` : ""}<div><span>Thời gian</span><b>${min} phút</b></div><div><span>Thang điểm</span><b>${F.max} · đạt từ ${F.max * 0.6}</b></div>` : `<div><span>Phần 1 · Nghe</span><b>10 câu</b></div><div><span>Phần 2 · Đọc hiểu</span><b>12 câu</b></div><div><span>Phần 3 · ${lv >= 3 ? "Viết (sắp xếp câu)" : "Ngữ âm (pinyin)"}</span><b>5 câu</b></div><div><span>Thời gian</span><b>${min} phút</b></div>`}</div><p style="margin:0;opacity:.9">${full ? `Số câu, số phần và thời gian theo đề HSK ${lv} thật; mỗi phần tính 100 điểm.` : "Đạt từ 60% trở lên là qua."} Nên làm ở nơi yên tĩnh và bật loa.</p><button class="btn w big" id="tGo" style="justify-self:start">Bắt đầu làm bài</button></div>
+<div class="tparts">${full ? `<div><span>Phần 1 · Nghe</span><b>${F.n[0]} câu</b></div><div><span>Phần 2 · Đọc hiểu</span><b>${F.n[1]} câu</b></div>${F.n[2] ? `<div><span>Phần 3 · Viết</span><b>${F.n[2]} câu</b></div>` : ""}<div><span>Thời gian</span><b>${min} phút</b></div><div><span>Thang điểm</span><b>${F.max} · đạt từ ${F.max * 0.6}</b></div>` : `<div><span>Phần 1 · Nghe</span><b>10 câu</b></div><div><span>Phần 2 · Đọc hiểu</span><b>12 câu</b></div><div><span>Phần 3 · ${lv >= 3 ? "Viết (sắp xếp câu)" : "Ngữ âm (pinyin)"}</span><b>5 câu</b></div><div><span>Thời gian</span><b>${min} phút</b></div>`}</div><p style="margin:0;opacity:.9">${full ? `Số câu, số phần và thời gian theo đề HSK ${lv} thật${STD === "3" ? " (chuẩn 3.0)" : ""}; mỗi phần tính 100 điểm.` : "Đạt từ 60% trở lên là qua."} Nên làm ở nơi yên tĩnh và bật loa.</p><button class="btn w big" id="tGo" style="justify-self:start">Bắt đầu làm bài</button></div>
 <div><h3 style="font-size:19px;font-weight:800;margin-bottom:10px">Kết quả của bạn</h3><div class="tlvls">${[1, 2, 3, 4].map((l) => `<button class="tl" data-l="${l}" aria-pressed="${l === lv}"><b>HSK ${l}</b><small>${S.test[l] != null ? "Cao nhất: " + S.test[l] + "% " + (S.test[l] >= 60 ? "· Đạt" : "· Chưa đạt") : "Chưa thi"}${(S.testF || {})[l] != null ? "<br>Đề chuẩn: " + S.testF[l] + "/" + FULL[l].max : ""}</small></button>`).join("")}</div>
 <div class="panel" style="margin-top:12px"><h3>Mẹo làm bài</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px"><li>Phần nghe: đọc trước các lựa chọn, rồi mới bấm nghe.</li><li>Có thể nghe lại, nhưng thi thật chỉ nghe 2 lần, hãy tập nghe tối đa 2 lần.</li><li>Phần đọc: đọc câu hỏi trước, rồi tìm thông tin trong đoạn văn.</li><li>Dùng phím 1–4 để chọn nhanh, phím mũi tên để chuyển câu.</li></ul></div></div></div>`;
 }
@@ -103,7 +110,8 @@ $("tBox").onclick = (e) => {
     }
   }
 };
-const tAnswered = (i) => (T.qs[i].ord ? T.ord[i].B.length === 0 : T.ans[i] != null);
+const tAnswered = (i) =>
+  T.qs[i].ord ? T.ord[i].B.length === 0 : T.qs[i].inp ? !!String(T.ans[i] || "").trim() : T.ans[i] != null;
 function testStart() {
   const lv = S.lv,
     ws = W[lv];
@@ -362,7 +370,8 @@ function fullQs(lv) {
       };
     },
   ];
-  for (let i = 0; i < F.n[2]; i++) qs.push(Wq[i % 2]());
+  if (STD === "3") qs.push(...wq3(lv, F.n[2], ns4, exs));
+  else for (let i = 0; i < F.n[2]; i++) qs.push(Wq[i % 2]());
   return qs;
 }
 function tTick() {
@@ -393,10 +402,16 @@ function tRender() {
   if (q.pas) body += `<div class="tpass hz">${esc(q.pas)}</div>`;
   if (q.big) body += `<div class="tbig hz">${esc(q.big)}</div>`;
   if (q.big2) body += `<div class="tbig2 hz">${esc(q.big2)}</div>`;
-  if (q.ord) {
+  if (q.pic) body += `<div class="tpic" aria-hidden="true">${esc(q.pic)}</div>`;
+  if (q.inp) {
+    const v = esc(T.ans[T.i] || "");
+    body += q.long
+      ? `<textarea id="tInp" class="tinp hz" rows="6" lang="zh-CN" placeholder="Gõ chữ Hán vào đây">${v}</textarea><div class="muted" id="tCnt" style="font-size:14px;margin-top:6px">${hzN(T.ans[T.i] || "")} chữ Hán</div>`
+      : `<input id="tInp" class="tinp hz" lang="zh-CN" autocomplete="off" placeholder="${q.one ? "Gõ 1 chữ Hán" : "Gõ câu tiếng Trung"}" value="${v}">`;
+  } else if (q.ord) {
     const ob = T.ord[T.i];
     body += `<div class="line hz">${ob.A.map((x, k) => `<button class="tok" data-a="${k}">${esc(x)}</button>`).join("")}</div><div class="pick hz">${ob.B.map((x, k) => `<button class="tok" data-b="${k}">${esc(x)}</button>`).join("")}</div>`;
-  } else
+  } else if (!q.inp)
     body += `<div class="lopts" style="margin-top:12px">${q.o.map((x, k) => `<button class="lo ${T.ans[T.i] === k ? "sel2" : ""}" data-o="${k}" style="${T.ans[T.i] === k ? "border-color:var(--ink);background:var(--soft)" : ""}"><kbd>${"ABCD"[k]}</kbd><span class="${q.hz ? "hz" : ""}" style="${q.hz ? "font-size:22px" : ""}">${esc(x)}</span></button>`).join("")}</div>`;
   $("tBox").innerHTML =
     `<div class="ttop"><b>HSK ${T.lv} · Phần ${q.sec + 1}: ${secs[q.sec]}</b><span>Câu ${T.i + 1} / ${T.qs.length}</span><span class="clock" id="tClock">--:--</span></div><div class="tnav">${nav}</div>
@@ -406,6 +421,7 @@ function tRender() {
 }
 addEventListener("keydown", (e) => {
   if (!T || T.done || $("v-kiem-tra").classList.contains("hide")) return;
+  if (e.target.closest && e.target.closest("input,textarea")) return;
   if (e.key === "ArrowRight" && T.i < T.qs.length - 1) {
     T.i++;
     tRender();
@@ -429,13 +445,23 @@ function tSubmit() {
     wrong = [];
   T.qs.forEach((q, i) => {
     tot[q.sec]++;
-    const ok = q.ord ? T.ord[i].A.join("") === q.ord[0].replace(/ /g, "") : T.ans[i] === q.a;
-    if (ok) sc[q.sec]++;
-    else
+    const val = q.inp
+      ? q.grade(String(T.ans[i] || ""))
+      : (q.ord ? T.ord[i].A.join("") === q.ord[0].replace(/ /g, "") : T.ans[i] === q.a)
+        ? 1
+        : 0;
+    sc[q.sec] += val;
+    if (val < 0.6)
       wrong.push({
         i,
         q,
-        mine: q.ord ? T.ord[i].A.join("") || "(chưa làm)" : T.ans[i] != null ? q.o[T.ans[i]] : "(chưa làm)",
+        mine: q.inp
+          ? String(T.ans[i] || "").trim() || "(chưa làm)"
+          : q.ord
+            ? T.ord[i].A.join("") || "(chưa làm)"
+            : T.ans[i] != null
+              ? q.o[T.ans[i]]
+              : "(chưa làm)",
       });
   });
   wrong.forEach((x) => {
@@ -461,8 +487,112 @@ function tSubmit() {
   $("tBox").innerHTML =
     `<div class="cert"><div><div class="seal3 hz ${pass ? "" : "f"}">${pass ? "合格" : "加油"}</div><p class="muted" style="margin:0">Kết quả thi thử</p><h2>HSK ${T.lv} · ${pass ? "Đạt, chúc mừng bạn!" : "Chưa đạt, cố lên nhé!"}</h2><div class="pct">${full ? `${pts}<small style="font-size:.35em;color:var(--mut)"> / ${F.max} điểm</small>` : pct + "%"}</div>${pass && T.lv < 4 ? `<p class="unlock">Đã vượt ải cuối · mở khóa lộ trình HSK ${T.lv + 1}!</p>` : ""}<p class="muted">${sc[0] + sc[1] + sc[2]} / ${T.qs.length} câu đúng · ${full ? "cần " + F.max * 0.6 + " điểm" : "cần 60%"} để qua${prev != null ? " · lần trước cao nhất " + prev + "%" : ""}</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn p big" id="tAgain">Làm đề mới</button>${pass && T.lv < 4 ? `<button class="btn j big" data-golv="${T.lv + 1}">Học HSK ${T.lv + 1}</button>` : ""}<button class="btn big" id="tBack">Chọn cấp khác</button></div></div>
- <div style="padding-top:40px">${secs.map((n, k) => (!tot[k] ? "" : `<div class="secrow"><span>${n}</span><div class="pbar"><i style="width:${tot[k] ? (sc[k] / tot[k]) * 100 : 0}%;background:${tot[k] && sc[k] / tot[k] >= 0.6 ? "var(--jade)" : "#e07800"}"></i></div><b>${full ? secPts[k] + " đ" : sc[k] + "/" + tot[k]}</b></div>`)).join("")}
+ <div style="padding-top:40px">${secs.map((n, k) => (!tot[k] ? "" : `<div class="secrow"><span>${n}</span><div class="pbar"><i style="width:${tot[k] ? (sc[k] / tot[k]) * 100 : 0}%;background:${tot[k] && sc[k] / tot[k] >= 0.6 ? "var(--jade)" : "#e07800"}"></i></div><b>${full ? secPts[k] + " đ" : Math.round(sc[k] * 10) / 10 + "/" + tot[k]}</b></div>`)).join("")}
  <p style="font-size:15px;margin-top:14px">${pass ? (T.lv < 4 ? `Bạn đã sẵn sàng chuyển sang HSK ${T.lv + 1}. Hãy giữ thói quen ôn thẻ từ mỗi ngày.` : "Bạn đã chinh phục HSK 4. Tiếp tục đọc sách báo và hội thoại để lên HSK 5.") : `Hãy ôn lại phần ${secs[sc.map((v, k) => (tot[k] ? v / tot[k] : 1)).indexOf(Math.min(...sc.map((v, k) => (tot[k] ? v / tot[k] : 1))))]} trước, rồi làm lại đề mới.`}</p></div></div>
  ${wrong.length ? `<div class="panel" style="margin-top:16px"><h3>Xem lại ${wrong.length} câu sai</h3><div class="wrong">${wrong.map((w) => `<div><b>Câu ${w.i + 1}</b> · ${esc(w.q.p)}<br>Bạn chọn: <span class="hz" style="color:var(--red)">${esc(w.mine)}</span><br>Đáp án: <span class="hz" style="color:var(--jade)">${esc(w.q.exp)}</span></div>`).join("")}</div></div>` : ""}`;
   window.scrollTo(0, 0);
 }
+
+/* ===== phần Viết theo chuẩn HSK 3.0 ===== */
+const hzN = (t) => (String(t).match(/[一-鿿]/g) || []).length;
+/* chữ phải viết tay tính đến cấp lv (cấp 2: 100, cấp 3: 250, cấp 4: 400) */
+const hwUpTo = (lv) => {
+  const H = (window.HSK3 && window.HSK3.HW) || {};
+  return [2, 3, 4].filter((l) => l <= lv).flatMap((l) => [...(H[l] || "")]);
+};
+const hasWord = (t, w) => t.replace(/\s/g, "").includes(w);
+function wq3(lv, n, ns4, exs) {
+  if (!n) return [];
+  const I = (window.HSK3 && window.HSK3.HWI) || {},
+    own = [...((window.HSK3.HW || {})[lv] || "")],
+    all = hwUpTo(lv),
+    pool = shuf(own.length ? own : all).filter((c) => I[c]),
+    qs = [];
+  let pi = 0;
+  const nextC = (f) => {
+    for (let k = 0; k < pool.length; k++) {
+      const c = pool[(pi + k) % pool.length];
+      if (!f || f(c)) {
+        pi += k + 1;
+        return c;
+      }
+    }
+    return null;
+  };
+  /* câu có chứa từ của chữ c: câu ví dụ của từ, rồi mẫu câu trong bài */
+  const senOf = (c) => {
+    const w = I[c][1],
+      v = (window.HSK_VD || {})[w],
+      vs = !v ? [] : Array.isArray(v[0]) ? v : [v];
+    const c1 = vs.map((x) => [x[0], x[2]]).concat(SALL.map((o) => [o.s[0].replace(/ /g, ""), o.s[2]]));
+    return shuf(c1.filter((x) => x[0] && x[0].includes(w)))[0] || null;
+  };
+  const oneOk = (c) => (t) => ([...t].filter((x) => /[一-鿿]/.test(x))[0] === c ? 1 : 0);
+  const wordQ = () => {
+    const c = nextC();
+    if (!c) return null;
+    const [cp, w, wp, m] = I[c];
+    return {
+      sec: 2, inp: 1, one: 1, grade: oneOk(c),
+      p: w.length === 1 ? "Nhìn pinyin và nghĩa, viết chữ Hán" : "Viết chữ còn thiếu trong từ (gõ chữ Hán)",
+      big2: [...w].map((x) => (x === c ? "（　）" : x)).join(""),
+      p2: `${wp} · ${m}`,
+      exp: `${c} (${cp}) trong ${w} ${wp} · ${m}`,
+    };
+  };
+  const senQ = (withPy) => {
+    const c = nextC((x) => senOf(x));
+    if (!c) return wordQ();
+    const [cp, w, wp, m] = I[c],
+      s = senOf(c),
+      at = s[0].indexOf(w) + w.indexOf(c);
+    return {
+      sec: 2, inp: 1, one: 1, grade: oneOk(c),
+      p: withPy ? "Nhìn pinyin, viết chữ Hán vào chỗ trống" : "Viết chữ còn thiếu trong câu",
+      big2: s[0].slice(0, at) + "（　）" + s[0].slice(at + 1),
+      p2: withPy ? `${cp} · ${s[1]}` : `Gợi ý: chữ này nằm trong từ đọc là “${wp}” · ${s[1]}`,
+      exp: `${c} (${cp}) · ${s[0]} · ${s[1]}`,
+    };
+  };
+  const N = window.HSK3.NOI || {};
+  if (lv === 2) {
+    for (let i = 0; i < 5; i++) qs.push(wordQ());
+    for (let i = 0; i < n - 5; i++) qs.push(senQ(0));
+  } else if (lv === 3) {
+    for (let i = 0; i < 5; i++) qs.push(senQ(1));
+    shuf(N.p3 || [])
+      .slice(0, n - 5)
+      .forEach(([pic, w, ex, vi]) =>
+        qs.push({
+          sec: 2, inp: 1, pic,
+          p: `Nhìn tranh, dùng từ「${w}」viết một câu`,
+          p2: "Câu đúng phải có từ đã cho và dài ít nhất 7 chữ Hán.",
+          grade: (t) => (hasWord(t, w) ? 0.5 : 0) + 0.5 * Math.min(1, hzN(t) / 7),
+          exp: `Câu mẫu: ${ex} · ${vi}`,
+        }),
+      );
+  } else {
+    for (let i = 0; i < n - 1; i++) {
+      const s = ns4();
+      qs.push({ sec: 2, ord: s, p: "Sắp xếp các từ thành câu hoàn chỉnh", exp: exs(s) });
+    }
+    const [pic, ws, ex, vi] = shuf(N.p4 || [])[0] || ["", "", "", ""],
+      wl = ws.split(" · ").filter(Boolean);
+    qs.push({
+      sec: 2, inp: 1, long: 1, pic,
+      p: `Nhìn tranh, dùng các từ「${wl.join("」「")}」viết một đoạn văn ngắn khoảng 80 chữ`,
+      p2: "Chấm ước tính: đủ 80 chữ Hán và có dùng đủ các từ cho sẵn.",
+      grade: (t) => 0.6 * Math.min(1, hzN(t) / 80) + wl.filter((w) => hasWord(t, w)).length * (0.4 / wl.length),
+      exp: `Đoạn mẫu: ${ex} · ${vi}`,
+    });
+  }
+  return qs.filter(Boolean);
+}
+$("tBox").addEventListener("input", (e) => {
+  if (e.target.id !== "tInp" || !T || T.done) return;
+  T.ans[T.i] = e.target.value;
+  const b = document.querySelector(`#tBox [data-j="${T.i}"]`);
+  if (b) b.classList.toggle("a", tAnswered(T.i));
+  const c = $("tCnt");
+  if (c) c.textContent = hzN(e.target.value) + " chữ Hán";
+});
