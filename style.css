@@ -1027,3 +1027,16 @@ html:not(.cute) .st.on{fill:#ffcf1f;stroke:#f0a800;filter:drop-shadow(0 1px 2px 
 .lesFoot.ok .btn.big{box-shadow:0 10px 20px -12px var(--jade)}
 html.cute .lesFoot.ok .btn.big{background:linear-gradient(180deg,#45d1ad,#2db896);border-color:transparent;box-shadow:0 5px 0 #1f9a7c}
 html.cute .lesFoot.ok .btn.big:active{transform:translateY(3px);box-shadow:0 2px 0 #1f9a7c}
+/* HSK 3.0: phần viết trong đề thi, tranh gợi ý, danh sách chữ viết tay */
+.tpic{font-size:clamp(54px,9vw,80px);line-height:1.15;text-align:center;margin:6px 0 12px;letter-spacing:.08em}
+.tinp{width:100%;font-size:24px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-top:8px}
+textarea.tinp{font-size:19px;line-height:1.7;resize:vertical}
+.tinp:focus{outline:none;border-color:var(--red)}
+.hwhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hwlv{margin:14px 0 8px;font-size:15px;color:var(--mut)}
+.hwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.hwgrid button{min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.hwgrid button.ok{background:color-mix(in srgb,var(--jade) 18%,var(--card));border-color:var(--jade)}
+.hwgrid button.cur{outline:3px solid var(--red);outline-offset:1px}
+#tnBox .lq{font-size:clamp(18px,2.2vw,21px)}
+#tnBox .tnSample summary{cursor:pointer;font-weight:600}

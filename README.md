@@ -24,11 +24,13 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 | `hsk3.js` | Từ vựng HSK 3.0 cấp 1–4 theo đề cương 《HSK 考试大纲》 tháng 11/2025 (danh sách và cấp lấy từ chinesetest.cn qua github.com/ofou/hsk, MIT), chia chặng theo chủ đề; câu ví dụ cho 879 từ/nghĩa mới; âm Hán Việt bổ sung |
 | `nguphap3.js` | Ngữ pháp HSK 3.0 cấp 1–4: 339 điểm theo đề cương 2025 (70/78/96/95), tên và giải thích tiếng Việt, ví dụ chính thức có pinyin và bản dịch, câu đố chọn câu đúng; dùng khi người học chọn chuẩn HSK 3.0 |
 | `js/15-chuan.js` | Chọn chuẩn HSK 2.0 / 3.0 ở trang Hồ sơ |
+| `viet3.js` | HSK 3.0: 400 chữ phải viết tay (cấp 2: 100, cấp 3: +150, cấp 4: +150) kèm từ ví dụ, và đề luyện thi nói cấp 3–4. Sinh bằng `tools/build_viet3.py` (không có trong repo), đừng sửa tay |
+| `js/16-thi3.js` | Luyện viết theo danh sách chữ viết tay HSK 3.0 (trang Viết), và Thi nói HSK 3–4 (trang Luyện nói › Thi nói) |
 | `vidu.js` | Câu ví dụ (chữ Hán, pinyin, nghĩa) cho các từ chưa có câu trong `data.js`; hiện ở trang chi tiết từ |
 | `nguphap.js` | Điểm ngữ pháp bổ sung, cùng định dạng `GRX` trong `data.js` |
 | `hanviet.js` | Âm Hán Việt của từng từ (`HV_W`) và từng chữ (`HV_C`); sửa tay được nếu thấy âm nào chưa đúng |
 | `pinyin-zi.js` | Âm pinyin (bỏ thanh) của 6.763 chữ thông dụng, dùng để chấm phần Luyện nói theo âm |
-| `hsk1.html` … `hsk4.html`, `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
+| `hsk1.html` … `hsk4.html` (chuẩn 3.0, có chữ viết tay), `hsk1-chuan-2.html` … `hsk4-chuan-2.html` (chuẩn 2.0 cũ), `sitemap.xml` | Trang danh sách từ từng cấp cho Google tìm thấy; sinh bằng `node tools/tao-trang-hsk.js` |
 | `js/01-core.js` … `js/12-main.js` | Chức năng, mỗi tệp một phần: nền tảng, kỹ năng, pinyin (`03d-pinyin.js`), bài học, ngữ pháp, trò chơi, thi thử, hội thoại, tài khoản, công cụ, khởi động |
 | `audio/` | Bản ghi âm người đọc thật cho từ vựng, tên tệp là mã Unicode của chữ (ví dụ `4f60-597d.mp3` là 你好); `audio/list.js` là danh sách các từ có bản ghi; `audio/py/` là bản ghi từng âm tiết cho trang Phát âm |
 | `config.js` | Cấu hình tài khoản trực tuyến (không bắt buộc) |
@@ -131,7 +133,7 @@ Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Ch
 
 ## Google tìm thấy trang
 
-Các trang `hsk1.html` … `hsk4.html` là danh sách từ tĩnh để Google đọc được. Sau khi đưa lên, vào [Google Search Console](https://search.google.com/search-console) → thêm trang `https://vananh2032.github.io/xuexi_website/` (kiểu "Tiền tố URL", xác minh bằng thẻ HTML dán vào `<head>` của `index.html`) → mục **Sơ đồ trang web** → gửi `sitemap.xml`.
+Các trang `hsk1.html` … `hsk4.html` (và bản chuẩn 2.0 `hsk*-chuan-2.html`) là danh sách từ tĩnh để Google đọc được. Sau khi đưa lên, vào [Google Search Console](https://search.google.com/search-console) → thêm trang `https://vananh2032.github.io/xuexi_website/` (kiểu "Tiền tố URL", xác minh bằng thẻ HTML dán vào `<head>` của `index.html`) → mục **Sơ đồ trang web** → gửi `sitemap.xml`.
 
 ## Thông báo nhắc học
 

@@ -35,7 +35,7 @@ function merge(a, b) {
     }
     return r;
   };
-  ["box", "due", "les", "test", "gok", "open", "wrong", "hist", "testF", "stk"].forEach((k) => {
+  ["box", "due", "les", "test", "gok", "open", "wrong", "hist", "testF", "stk", "hwOk", "tn"].forEach((k) => {
     o[k] = mx(a[k], b[k]);
   });
   o.best = {};
