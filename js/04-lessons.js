@@ -343,7 +343,7 @@ function startLesson(lv, idx) {
     lessonGram(lv, node).forEach((k, j) => qs.splice(Math.min(qs.length, 5 + j * 3), 0, { t: "gq", k }));
   }
   if (node.type === "boss")
-    shuf(gramOf(lv, node.ti)).slice(0, 2).forEach((k, j) => qs.splice(Math.min(qs.length, 4 + j * 5), 0, { t: "gq", k }));
+    shuf(gramOf(lv, node.ti).filter((k) => !/minh họa điểm ngữ pháp/.test(GR[lv][k].q[0]))).slice(0, 2).forEach((k, j) => qs.splice(Math.min(qs.length, 4 + j * 5), 0, { t: "gq", k }));
   L = {
     lv,
     idx,
@@ -436,7 +436,7 @@ function lesQ() {
       q.o = shuf(x.q[1].map((t, i) => ({ t, c: i === 0 })));
       q.a = q.o.findIndex((z) => z.c);
     }
-    box.innerHTML = `<div class="lq">Ngữ pháp: ${esc(x.t)}</div><div class="fillc"><div style="font-size:18px;font-weight:600;line-height:1.5">${esc(x.q[0])}</div></div>` + opt(q.o, (z) => esc(z.t), 1);
+    box.innerHTML = `<div class="lq">Ngữ pháp: ${esc(x.t)}</div><div class="fillc"><div style="font-size:18px;font-weight:600;line-height:1.5">${esc(x.q[0])}</div></div>` + opt(q.o, (z) => esc(z.t), q.o.some((z) => /[一-鿿]/.test(z.t)) && !q.o.some((z) => /[a-zà-ỹ]{3}/i.test(z.t)));
     box.querySelectorAll(".lo").forEach((b) => (b.onclick = () => answer(+b.dataset.k === q.a, b, q)));
     return;
   }
