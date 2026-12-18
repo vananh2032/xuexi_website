@@ -1,13 +1,13 @@
 /* Tra từ, sổ từ sai, hộp thoại, Hanzi Writer, trang chi tiết từ, hướng dẫn giọng đọc, sao lưu, nhắc học, hồ sơ.
    Các tệp trong js/ dùng chung tên biến với nhau và phải nạp đúng thứ tự số trong index.html. */
 
-/* ================= từ điển tra nhanh: mọi từ của 4 cấp ================= */
+/* ================= từ điển tra nhanh: mọi từ của 6 cấp ================= */
 const WALL = {};
-for (const l of [1, 2, 3, 4])
+for (const l of LVS)
   W[l].forEach((w) => {
     if (!WALL[w.h]) WALL[w.h] = w;
   });
-const SALL = [1, 2, 3, 4].flatMap((l) => (SEN[l] || []).map((s) => ({ s, l })));
+const SALL = LVS.flatMap((l) => (SEN[l] || []).map((s) => ({ s, l })));
 
 /* ================= sổ từ sai ================= */
 function miss(w) {
@@ -103,7 +103,7 @@ function radOf(c) {
 function wordDetail(h) {
   const w = WALL[h];
   if (!w) return;
-  const lvOf = [1, 2, 3, 4].find((l) => W[l].includes(w)) || w.l,
+  const lvOf = LVS.find((l) => W[l].includes(w)) || w.l,
     tp = (TOP[w.l] && TOP[w.l][w.tp]) || null;
   const chars = [...new Set([...w.h].filter((c) => /[一-鿿]/.test(c)))];
   const rel = Object.values(WALL)
@@ -501,7 +501,7 @@ function profRender() {
   ]
     .map((x) => `<div><b>${esc(x[0])}</b><span>${x[1]}</span></div>`)
     .join("");
-  $("tbest").innerHTML = [1, 2, 3, 4]
+  $("tbest").innerHTML = LVS
     .map(
       (l) =>
         `<div class="${lvPassed(l) ? "ok" : ""}"><small>Thi HSK ${l}</small><b>${S.test[l] != null ? S.test[l] + "%" : "–"}</b>${(S.testF || {})[l] != null ? `<small>đề chuẩn ${S.testF[l]}/${FULL[l].max}</small>` : ""}</div>`,
@@ -511,7 +511,7 @@ function profRender() {
   {
     let got = 0,
       all = 0;
-    $("cups").innerHTML = [1, 2, 3, 4]
+    $("cups").innerHTML = LVS
       .map(
         (l) =>
           `<div class="cabrow"><b>HSK ${l}</b><div class="cabcups">${(TOP[l] || [])

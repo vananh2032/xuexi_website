@@ -7,8 +7,7 @@ let TN = null,
 const TNS = ["ā", "á", "ǎ", "à"],
   TNN = ["Thanh 1", "Thanh 2", "Thanh 3", "Thanh 4"];
 const tnPool = () =>
-  [1, 2, 3, 4]
-    .filter((l) => l <= Math.max(S.lv, 2))
+  LVS.filter((l) => l <= Math.max(S.lv, 2))
     .flatMap((l) => W[l])
     .filter((w) => toneK(w) >= 0);
 $("tnOpts").innerHTML = TNS.map(

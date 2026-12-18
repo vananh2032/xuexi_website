@@ -1,7 +1,7 @@
 /* Service worker: cho phép mở trang khi mất mạng và cài như ứng dụng.
    Tệp của trang: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu.
    Font, Hanzi Writer, dữ liệu nét chữ: dùng bản đã lưu, cập nhật ngầm. */
-const V = "xuexi-v26",
+const V = "xuexi-v27",
   RT = "xuexi-rt";
 const SHELL = [
   "./",
@@ -9,7 +9,6 @@ const SHELL = [
   "style.css",
   "data.js",
   "vidu.js",
-  "nguphap.js",
   "hsk3.js",
   "nguphap3.js",
   "viet3.js",
@@ -35,7 +34,6 @@ const SHELL = [
   "js/12-main.js",
   "js/13-them.js",
   "js/14-dangky.js",
-  "js/15-chuan.js",
   "js/16-thi3.js",
   "js/16-ky-nang.js",
   "icons/icon.svg",

@@ -23,8 +23,8 @@ const dnum = (d) => {
 };
 function merge(a, b) {
   b = b || {};
-  /* hai máy có thể đang học hai chuẩn khác nhau: đưa b về cùng chuẩn với a trước khi gộp */
-  if ((b.std || "2") !== (a.std || "2")) b = stdView(b, a.std || "2");
+  /* bản trên đám mây có thể còn ở dạng HSK 2.0 cũ: đưa về 3.0 trước khi gộp */
+  b = to3(b);
   const o = Object.assign(fresh(a.lv), a);
   const mx = (x, y) => {
     const r = Object.assign({}, x || {});
@@ -57,24 +57,12 @@ function merge(a, b) {
     o.today = Math.max(a.today || 0, b.today || 0);
   }
   if (typeof b.hideBoard === "boolean") o.hideBoard = b.hideBoard;
-  /* tiến độ của chuẩn đang không học: gộp từng phần như trên */
-  const aa = a.alt || {},
-    ba = b.alt || {};
-  o.alt = {};
-  new Set([...Object.keys(aa), ...Object.keys(ba)]).forEach((sd) => {
-    const x = aa[sd] || {},
-      y = ba[sd] || {},
-      r = {};
-    ["les", "test", "testF", "open", "gok"].forEach((k) => (r[k] = mx(x[k], y[k])));
-    r.lv = Math.max(x.lv || 1, y.lv || 1);
-    o.alt[sd] = r;
-  });
-  o.std = a.std || "2";
+  o.std = "3";
   return o;
 }
 const topLv = () => {
   let m = 1;
-  for (const l of [1, 2, 3]) if (lvPassed(l)) m = l + 1;
+  for (const l of [1, 2, 3, 4, 5]) if (lvPassed(l)) m = l + 1;
   return m;
 };
 const gatesN = () => Object.keys(S.les).filter((k) => k.endsWith("-b") && S.les[k] > 0).length;
@@ -333,14 +321,6 @@ async function connect(bk) {
   }
   done = true;
   clearTimeout(tm);
-  /* máy mới chưa học gì mà tài khoản đang học chuẩn khác: theo chuẩn của tài khoản rồi tải lại trang */
-  if (r && (r.std || "2") !== (S.std || "2") && !Object.keys(S.les || {}).length && (S.xp || 0) < 30) {
-    S.std = r.std || "2";
-    S = merge(S, r);
-    save();
-    location.reload();
-    return;
-  }
   if (r) S = merge(S, r);
   READY = true;
   if (typeof wallHide === "function") wallHide();
