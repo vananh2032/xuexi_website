@@ -410,7 +410,7 @@ function lesGram() {
       .map((k) => {
         const x = GR[L.lv][k],
           e = x.ex[0];
-        return `<div class="gcard"><b>${esc(x.t)}</b><div class="gf">${x.f.map((p) => esc(p)).join(" + ")}</div><p>${esc(x.d)}</p>${e ? `<button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])}</i><em>${esc(e[2])}</em></button>` : ""}</div>`;
+        return `<div class="lgram"><b>${esc(x.t)}</b><div class="gf">${x.f.map((p) => esc(p)).join(" + ")}</div><p>${esc(x.d)}</p>${e ? `<button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])}</i><em>${esc(e[2])}</em></button>` : ""}</div>`;
       })
       .join("");
   foot("", '<span class="muted" style="font-weight:600">Bấm ví dụ để nghe.</span>', "Bắt đầu thử thách");

@@ -359,6 +359,31 @@ $("mic").innerHTML = IC.mic;
 const SK = ["phat-am", "tu-vung", "nghe", "noi", "doc", "viet", "hoi-thoai"],
   SK2 = [...SK, "ngu-phap", "bo-thu", "kiem-tra"];
 const VIEWS = ["home", "bai-hoc", "ngu-phap", "bo-thu", "tro-choi", "kiem-tra", "ho-so", ...SK];
+/* sidebar: thanh nền trượt mượt tới mục đang chọn */
+function snavMove(now) {
+  const nav = $("tabs"), b = $("snb");
+  if (!nav || !b) return;
+  const a = nav.querySelector("a[aria-current=page]");
+  if (!a || !a.offsetHeight) {
+    b.style.opacity = 0;
+    nav.classList.remove("sl");
+    delete nav.dataset.rd;
+    return;
+  }
+  const first = !nav.dataset.rd;
+  if (first || now === true) b.style.transition = "none";
+  b.style.height = a.offsetHeight + "px";
+  b.style.transform = "translateY(" + a.offsetTop + "px)";
+  b.style.opacity = 1;
+  nav.classList.add("sl");
+  if (first || now === true) {
+    void b.offsetHeight;
+    b.style.transition = "";
+    nav.dataset.rd = 1;
+  }
+}
+addEventListener("resize", () => snavMove(true));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => snavMove(true));
 function route() {
   let v = location.hash.slice(1);
   if (!VIEWS.includes(v)) v = "home";
@@ -368,6 +393,7 @@ function route() {
     if (a.dataset.v === k) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  snavMove();
   $("sub").classList.toggle("hide", !SK2.includes(v));
   $("sub").dataset.x = SK.includes(v) ? "0" : "1";
   document.querySelectorAll("#sub a").forEach((a) => {
@@ -566,11 +592,10 @@ function dash() {
       })
       .join("");
   }
-  const NW = [0, 150, 300, 600, 1200];
   $("hskR").innerHTML = [1, 2, 3, 4]
     .map(
       (l) =>
-        `<button data-hl="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "ps" : lvOpen(l) ? "" : "lk"}"><span class="sl">${["", "一", "二", "三", "四"][l]}</span><span><b>HSK ${l}</b><small>${NW[l]} từ · ${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</small></span></button>`,
+        `<button data-hl="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "ps" : lvOpen(l) ? "" : "lk"}"><span class="sl">${["", "一", "二", "三", "四"][l]}</span><span><b>HSK ${l}</b><small>${W[l].length} từ</small><i class="lst">${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</i></span></button>`,
     )
     .join("");
   miniBoard();
