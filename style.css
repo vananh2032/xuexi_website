@@ -1072,3 +1072,12 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 .wi b{overflow-wrap:anywhere;line-height:1.25}
 .wi small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .wi .hz{white-space:nowrap}
+
+/* Vòng luyện gọn hơn */
+.round{padding:6px 14px;margin:-8px 0 14px;font-size:13.5px;gap:10px}
+.round .pips{gap:4px}.round .pips i{width:12px;height:12px;border-width:1.5px}
+/* thanh chọn dài: cuộn ngang thay vì xuống nhiều dòng */
+#rdPick,#dPick,#lsMode,#fcMode,#wrMode{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+#rdPick::-webkit-scrollbar,#dPick::-webkit-scrollbar,#lsMode::-webkit-scrollbar,#fcMode::-webkit-scrollbar{display:none}
+#rdPick button,#dPick button,#lsMode button,#fcMode button,#lsSub button{flex:none;white-space:nowrap}
+#v-phat-am .ptab{margin-bottom:20px}

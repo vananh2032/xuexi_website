@@ -109,3 +109,11 @@ $("ltOpts").onclick = (e) => {
   autoNext(() => $("ltNext").click(), ok);
 };
 $("ltNext").onclick = ltNew;
+
+/* Phát âm: chuyển thẻ */
+$("paTabs").onclick = (e) => {
+  const b = e.target.closest("[data-pab]");
+  if (!b) return;
+  $("paTabs").querySelectorAll("[data-pab]").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("#v-phat-am .ptab").forEach((t) => (t.hidden = t.dataset.pa !== b.dataset.pab));
+};

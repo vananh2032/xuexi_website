@@ -200,7 +200,8 @@ $("wl").onclick = (e) => {
 };
 
 /* listening */
-let lsM = "x",
+let lsSub = "n",
+  lsM = "x",
   ls,
   lsOk = 0,
   lsN = 0,
@@ -210,7 +211,7 @@ function lsNew() {
   lsDone = false;
   $("lsFb").textContent = "";
   $("lsReveal").textContent = "";
-  const m = lsM === "x" ? pick(["w", "w", "h", "s", "d"]) : lsM;
+  const m = lsM === "x" ? pick(["w", "w", "h", "s", "d"]) : lsM === "z" ? lsSub : lsM;
   if ("ntmk".includes(m)) {
     ls = lsNum(m === "k" ? "d" : m);
     $("lsQ").textContent = ls.q;
@@ -315,6 +316,11 @@ $("lsNext").onclick = () => {
 };
 segs("lsMode", (d) => {
   lsM = d.m;
+  $("lsSub").classList.toggle("hide", lsM !== "z");
+  lsNew();
+});
+segs("lsSub", (d) => {
+  lsSub = d.m;
   lsNew();
 });
 segs("lsRate", (d) => {
