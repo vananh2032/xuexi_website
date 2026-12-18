@@ -5,7 +5,8 @@
 let T = null,
   tIv = 0,
   tKind = "q";
-const SECN = (lv) => ["Nghe", "Đọc hiểu", lv >= 3 || STD === "3" ? "Viết" : "Ngữ âm"];
+/* đề nhanh cấp 1–2 có phần pinyin; đề chuẩn HSK 3.0 có phần Viết từ cấp 2 */
+const SECN = (lv, kind) => ["Nghe", "Đọc hiểu", lv >= 3 || (STD === "3" && kind === "f") ? "Viết" : "Ngữ âm"];
 /* cấu trúc đề HSK 2.0 thật: số câu từng phần, thời gian (phút), thang điểm */
 /* chuẩn HSK 3.0 (từ 13/12/2026): cấp 1 chỉ nghe + đọc; từ cấp 2 có phần viết (viết chữ, đặt câu theo tranh, cấp 4 viết đoạn ≥ 80 chữ) */
 const FULL3 = {
@@ -386,7 +387,7 @@ function tTick() {
 }
 function tRender() {
   const q = T.qs[T.i],
-    secs = SECN(T.lv);
+    secs = SECN(T.lv, T.kind);
   let nav = "",
     last = -1;
   T.qs.forEach((x, i) => {
@@ -439,7 +440,7 @@ function tSubmit() {
   if (!T || T.done) return;
   T.done = true;
   clearInterval(tIv);
-  const secs = SECN(T.lv),
+  const secs = SECN(T.lv, T.kind),
     sc = [0, 0, 0],
     tot = [0, 0, 0],
     wrong = [];
