@@ -1,4 +1,4 @@
-/* Ngữ pháp HSK 3.0 cấp 1–4 theo đề cương 《HSK 考试大纲》 tháng 11/2025: 339 điểm (70/78/96/95), đúng thứ tự đề cương.
+/* Ngữ pháp HSK 3.0 cấp 1–6 theo đề cương 《HSK 考试大纲》 tháng 11/2025: 459 điểm (70/78/96/95/70/50), đúng thứ tự đề cương.
    Câu ví dụ là ví dụ chính thức của đề cương (tối đa 4 câu mỗi điểm), pinyin sinh tự động rồi rà soát, dịch tiếng Việt.
    Câu đố: chọn câu đúng giữa câu gốc và hai câu đặt từ khóa sai vị trí (hoặc chọn đúng tên điểm ngữ pháp).
    Cùng định dạng với GR trong 03-extras.js; trang dùng danh sách này khi người học chọn chuẩn HSK 3.0. */
@@ -8314,7 +8314,7 @@ window.HSK3.G = {
     ],
     [
      "对于学习成绩优秀的同学，学校每年都会提供奖学金。",
-     "Duìyú xuéxí chéngjì yōuxiù de tóngxué, xuéxiào měi nián dū huì tígōng jiǎngxuéjīn.",
+     "Duìyú xuéxí chéngjì yōuxiù de tóngxué, xuéxiào měi nián dōu huì tígōng jiǎngxuéjīn.",
      "Đối với học sinh có thành tích xuất sắc, hằng năm trường đều cấp học bổng."
     ],
     [
@@ -10822,6 +10822,3715 @@ window.HSK3.G = {
     "Câu đúng là 我们班有三分之一的同学没去过长城。. Số thập phân, phân số, phần trăm, bội số: 零点五 = 0,5; 三分之一 = một phần ba (mẫu số đọc trước); 百分之二十 = 20%; 两倍 = gấp đôi."
    ],
    "no": 339
+  }
+ ],
+ "5": [
+  {
+   "t": "Hậu tố 头",
+   "f": [
+    "—头"
+   ],
+   "d": "头 đứng sau danh từ/phương vị từ: 石头 (đá), 里头 (bên trong). Thường đọc nhẹ.",
+   "ex": [
+    [
+     "那块石头上刻着一些汉字。",
+     "Nà kuài shítou shàng kè zhe yìxiē Hànzì.",
+     "Trên tảng đá đó khắc mấy chữ Hán."
+    ],
+    [
+     "那本书里头是不是有一封信？",
+     "Nà běn shū lǐtou shìbú shì yǒu yì fēngxìn?",
+     "Trong cuốn sách đó có phải có một lá thư không?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trên tảng đá đó khắc mấy chữ Hán.”",
+    [
+     "那块石头上刻着一些汉字。",
+     "那块上刻石头着一些汉字。",
+     "石头那块上刻着一些汉字。"
+    ],
+    "Câu đúng là 那块石头上刻着一些汉字。. Hậu tố 头: 头 đứng sau danh từ/phương vị từ: 石头 (đá), 里头 (bên trong). Thường đọc nhẹ."
+   ],
+   "no": 340
+  },
+  {
+   "t": "Chỉ thị: 彼此, 如此, 本",
+   "f": [
+    "彼此 · 如此 · 本"
+   ],
+   "d": "彼此: lẫn nhau; 如此: như vậy; 本: này, hiện tại (văn viết, trang trọng).",
+   "ex": [
+    [
+     "在日常交流中，我们应该尊重彼此。",
+     "Zài rìcháng jiāoliú zhōng, wǒmen yīnggāi zūnzhòng bǐcǐ.",
+     "Trong giao tiếp hằng ngày, chúng ta nên tôn trọng lẫn nhau."
+    ],
+    [
+     "这里的夏天异常炎热，年年如此。",
+     "Zhèlǐ de xiàtiān yìcháng yánrè, niánnián rúcǐ.",
+     "Mùa hè ở đây nóng khác thường, năm nào cũng như vậy."
+    ],
+    [
+     "本规定自明日起正式实施。",
+     "Běn guīdìng zì míngrì qǐ zhèngshì shíshī.",
+     "Quy định này chính thức có hiệu lực từ ngày mai."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Quy định này chính thức có hiệu lực từ ngày mai.”",
+    [
+     "本规定自明日起正式实施。",
+     "规定自明日起正式实施本。",
+     "规定自本明日起正式实施。"
+    ],
+    "Câu đúng là 本规定自明日起正式实施。. Chỉ thị: 彼此, 如此, 本: 彼此: lẫn nhau; 如此: như vậy; 本: này, hiện tại (văn viết, trang trọng)."
+   ],
+   "no": 341
+  },
+  {
+   "t": "Danh lượng từ: 册, 朵, 届, 颗, 匹, 行, 架, 群, 支, 根, 批, 束, 副, 集, 周",
+   "f": [
+    "册 · 朵 · 届 · 颗 · 匹 · 行 · 架 · 群 · 支 · 根 · 批 · 束 …"
+   ],
+   "d": "Mỗi lượng từ đi với một nhóm danh từ riêng: 册 (quyển), 朵 (đóa hoa), 届 (khóa, kỳ), 颗 (hạt, viên), 匹 (con ngựa), 架 (chiếc máy bay)…",
+   "ex": [
+    [
+     "这册历史书讲述了古代中国的发展过程。",
+     "Zhè cè lìshǐ shū jiǎngshù le gǔdài Zhōngguó de fāzhǎn guòchéng.",
+     "Cuốn sách lịch sử này kể về quá trình phát triển của Trung Quốc cổ đại."
+    ],
+    [
+     "这届会议讨论了许多重要的话题。",
+     "Zhè jiè huìyì tǎolùn le xǔduō zhòngyào de huàtí.",
+     "Kỳ hội nghị này đã thảo luận nhiều chủ đề quan trọng."
+    ],
+    [
+     "那匹马跑得特别快，赢得了这次比赛。",
+     "Nà pǐ mǎ pǎo de tèbié kuài, yíngdé le zhè cì bǐsài.",
+     "Con ngựa kia chạy rất nhanh, giành chiến thắng trong cuộc đua này."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Kỳ hội nghị này đã thảo luận nhiều chủ đề quan trọng.”",
+    [
+     "这届会议讨论了许多重要的话题。",
+     "会议这届讨论了许多重要的话题。",
+     "会议讨论了许多重要这届的话题。"
+    ],
+    "Câu đúng là 这届会议讨论了许多重要的话题。. Danh lượng từ: 册, 朵, 届, 颗, 匹, 行, 架, 群, 支, 根, 批, 束, 副, 集, 周: Mỗi lượng từ đi với một nhóm danh từ riêng: 册 (quyển), 朵 (đóa hoa), 届 (khóa, kỳ), 颗 (hạt, viên), 匹 (con ngựa), 架 (chiếc máy bay)…"
+   ],
+   "no": 342
+  },
+  {
+   "t": "Động lượng từ 眼",
+   "f": [
+    "眼"
+   ],
+   "d": "眼 = cái nhìn: 看了一眼 (nhìn một cái).",
+   "ex": [
+    [
+     "新娘看了一眼新郎，害羞得低下了头。",
+     "Xīnniáng kàn le yì yǎn xīnláng, hàixiū de dīxià le tóu.",
+     "Cô dâu liếc nhìn chú rể một cái, thẹn thùng cúi đầu xuống."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cô dâu liếc nhìn chú rể một cái, thẹn thùng cúi đầu xuống.”",
+    [
+     "新娘看了一眼新郎，害羞得低下了头。",
+     "新娘一眼看了新郎，害羞得低下了头。",
+     "新娘看了新郎一眼，害羞得低下了头。"
+    ],
+    "Câu đúng là 新娘看了一眼新郎，害羞得低下了头。. Động lượng từ 眼: 眼 = cái nhìn: 看了一眼 (nhìn một cái)."
+   ],
+   "no": 343
+  },
+  {
+   "t": "Phó từ mức độ: 过于, 相当, 较, 可, 格外, 极其",
+   "f": [
+    "过于 · 相当 · 较 · 可 · 格外 · 极其"
+   ],
+   "d": "过于: quá mức; 相当: khá, tương đối; 较: khá hơn; 可: thật là (khẩu ngữ); 格外: đặc biệt; 极其: vô cùng.",
+   "ex": [
+    [
+     "他在面试时过于紧张，连话都说不清楚了。",
+     "Tā zài miànshì shí guòyú jǐnzhāng, liánhuà dōu shuōbù qīngchu le.",
+     "Anh ấy quá căng thẳng khi phỏng vấn, đến nói cũng không rõ."
+    ],
+    [
+     "这次考试的题目相当难，很多同学都没有及格。",
+     "Zhè cì kǎoshì de tímù xiāngdāng nán, hěn duō tóngxué dōu méiyǒu jígé.",
+     "Đề thi lần này khá khó, nhiều bạn không đạt."
+    ],
+    [
+     "如何才能在短期内较快地提高中文水平？",
+     "Rúhé cáinéng zài duǎnqī nèi jiàokuài de tígāo Zhōngwén shuǐpíng?",
+     "Làm sao để nâng cao trình độ tiếng Trung khá nhanh trong thời gian ngắn?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Làm sao để nâng cao trình độ tiếng Trung khá nhanh trong thời gian ngắn?”",
+    [
+     "如何才能在短期内较快地提高中文水平？",
+     "如何才能在短期内地提高较快中文水平？",
+     "如何才能在短期内地提高中文较快水平？"
+    ],
+    "Câu đúng là 如何才能在短期内较快地提高中文水平？. Phó từ mức độ: 过于, 相当, 较, 可, 格外, 极其: 过于: quá mức; 相当: khá, tương đối; 较: khá hơn; 可: thật là (khẩu ngữ); 格外: đặc biệt; 极其: vô cùng."
+   ],
+   "no": 344
+  },
+  {
+   "t": "Phó từ thời gian: 时刻, 曾经, 立刻, 连忙, 始终, 早已, 即将, 急忙, 渐渐, 尽快, 早晚",
+   "f": [
+    "时刻 · 曾经 · 立刻 · 连忙 · 始终 · 早已 · 即将 · 急忙 · 渐渐 · 尽快 · 早晚"
+   ],
+   "d": "时刻: luôn luôn; 曾经: đã từng; 立刻: lập tức; 连忙/急忙: vội vàng; 始终: từ đầu đến cuối; 早已: đã từ lâu; 即将: sắp; 渐渐: dần dần; 尽快: càng nhanh càng tốt; 早晚: sớm muộn.",
+   "ex": [
+    [
+     "父母要时刻关心孩子的心理健康。",
+     "Fùmǔ yào shíkè guānxīn háizi de xīnlǐ jiànkāng.",
+     "Cha mẹ phải luôn quan tâm đến sức khỏe tâm lý của con."
+    ],
+    [
+     "她曾经当过导游，在设计旅行线路方面很有经验。",
+     "Tā céngjīng dāng guo dǎoyóu, zài shèjì lǚxíng xiànlù fāngmiàn hěn yǒu jīngyàn.",
+     "Cô ấy từng làm hướng dẫn viên, rất có kinh nghiệm thiết kế tuyến du lịch."
+    ],
+    [
+     "为了迎接客人的到来，他一下班就立刻回家准备晚餐。",
+     "Wèile yíngjiē kèrén de dàolái, tā yí xiàbān jiù lìkè huíjiā zhǔnbèi wǎncān.",
+     "Để đón khách đến, anh ấy vừa tan làm là lập tức về nhà chuẩn bị bữa tối."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cha mẹ phải luôn quan tâm đến sức khỏe tâm lý của con.”",
+    [
+     "父母要时刻关心孩子的心理健康。",
+     "父母要关心孩子的时刻心理健康。",
+     "父母时刻要关心孩子的心理健康。"
+    ],
+    "Câu đúng là 父母要时刻关心孩子的心理健康。. Phó từ thời gian: 时刻, 曾经, 立刻, 连忙, 始终, 早已, 即将, 急忙, 渐渐, 尽快, 早晚: 时刻: luôn luôn; 曾经: đã từng; 立刻: lập tức; 连忙/急忙: vội vàng; 始终: từ đầu đến cuối; 早已: đã từ lâu; 即将: sắp; 渐渐: dần dần; 尽快: càng nhanh càng tốt; 早晚: sớm muộn."
+   ],
+   "no": 345
+  },
+  {
+   "t": "Phó từ tần suất: 老是, 通常, 时常",
+   "f": [
+    "老是 · 通常 · 时常"
+   ],
+   "d": "老是: cứ mãi, hay; 通常: thông thường; 时常: thường xuyên.",
+   "ex": [
+    [
+     "他最近老是熬夜，所以脸色很不好。",
+     "Tā zuìjìn lǎoshì áoyè, suǒyǐ liǎnsè hěn bù hǎo.",
+     "Dạo này anh ấy cứ thức khuya, nên sắc mặt rất kém."
+    ],
+    [
+     "旅行社通常在寒暑假生意更好。",
+     "Lǚxíngshè tōngcháng zài hán shǔjià shēngyi gèng hǎo.",
+     "Công ty du lịch thường làm ăn tốt hơn vào kỳ nghỉ hè và nghỉ đông."
+    ],
+    [
+     "他时常下班后去公园散步，顺便放松一下心情。",
+     "Tā shícháng xiàbān hòu qù gōngyuán sànbù, shùnbiàn fàngsōng yíxià xīnqíng.",
+     "Anh ấy thường đi dạo công viên sau giờ làm, nhân tiện thư giãn đầu óc."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Công ty du lịch thường làm ăn tốt hơn vào kỳ nghỉ hè và nghỉ đông.”",
+    [
+     "旅行社通常在寒暑假生意更好。",
+     "旅行社在寒暑假生意通常更好。",
+     "通常旅行社在寒暑假生意更好。"
+    ],
+    "Câu đúng là 旅行社通常在寒暑假生意更好。. Phó từ tần suất: 老是, 通常, 时常: 老是: cứ mãi, hay; 通常: thông thường; 时常: thường xuyên."
+   ],
+   "no": 346
+  },
+  {
+   "t": "Phó từ cách thức: 尽量, 亲自",
+   "f": [
+    "尽量 · 亲自"
+   ],
+   "d": "尽量: cố gắng hết mức; 亲自: đích thân.",
+   "ex": [
+    [
+     "冬天尽量少吃雪糕，容易着凉。",
+     "Dōngtiān jǐnliàng shǎo chī xuěgāo, róngyì zháoliáng.",
+     "Mùa đông nên ăn ít kem, vì dễ bị lạnh."
+    ],
+    [
+     "公司老板亲自参与了新产品的设计与开发。",
+     "Gōngsī lǎobǎn qīnzì cānyù le xīn chǎnpǐn de shèjì yǔ kāifā.",
+     "Ông chủ công ty đích thân tham gia thiết kế và phát triển sản phẩm mới."
+    ],
+    [
+     "这些点心是我亲自为你做的。",
+     "Zhèxiē diǎnxin shì wǒ qīnzì wèi nǐ zuò de.",
+     "Những món bánh ngọt này là tôi tự tay làm cho bạn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Những món bánh ngọt này là tôi tự tay làm cho bạn.”",
+    [
+     "这些点心是我亲自为你做的。",
+     "这些点心是我为亲自你做的。",
+     "这些点心是亲自我为你做的。"
+    ],
+    "Câu đúng là 这些点心是我亲自为你做的。. Phó từ cách thức: 尽量, 亲自: 尽量: cố gắng hết mức; 亲自: đích thân."
+   ],
+   "no": 347
+  },
+  {
+   "t": "Phó từ liên kết: 便, 一旦",
+   "f": [
+    "便 · 一旦"
+   ],
+   "d": "便: liền (văn viết, = 就); 一旦: một khi.",
+   "ex": [
+    [
+     "会议一结束，我便赶回公司了。",
+     "Huìyì yì jiéshù, wǒ biàn gǎnhuí gōngsī le.",
+     "Cuộc họp vừa kết thúc là tôi liền quay về công ty."
+    ],
+    [
+     "一旦确定了目标，就不要放弃。",
+     "Yídàn quèdìng le mùbiāo, jiù búyào fàngqì.",
+     "Một khi đã xác định mục tiêu thì đừng bỏ cuộc."
+    ],
+    [
+     "这次机会非常难得，一旦错过了，你会后悔的。",
+     "Zhè cì jīhuì fēicháng nándé, yídàn cuòguò le, nǐ huì hòuhuǐ de.",
+     "Cơ hội này rất hiếm có, một khi bỏ lỡ, bạn sẽ hối hận."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cuộc họp vừa kết thúc là tôi liền quay về công ty.”",
+    [
+     "会议一结束，我便赶回公司了。",
+     "会议一结束，我赶回公司便了。",
+     "会议便一结束，我赶回公司了。"
+    ],
+    "Câu đúng là 会议一结束，我便赶回公司了。. Phó từ liên kết: 便, 一旦: 便: liền (văn viết, = 就); 一旦: một khi."
+   ],
+   "no": 348
+  },
+  {
+   "t": "Phó từ tình thái: 似乎, 仿佛",
+   "f": [
+    "似乎 · 仿佛"
+   ],
+   "d": "似乎: dường như; 仿佛: hình như, như thể.",
+   "ex": [
+    [
+     "他似乎在犹豫要不要接受这份新工作。",
+     "Tā sìhū zài yóuyù yàobù yào jiēshòu zhè fèn xīn gōngzuò.",
+     "Anh ấy dường như đang do dự có nên nhận công việc mới này không."
+    ],
+    [
+     "我们仿佛在哪儿见过似的。",
+     "Wǒmen fǎngfú zài nǎr jiàn guo shìde.",
+     "Hình như chúng ta đã gặp nhau ở đâu đó rồi."
+    ],
+    [
+     "他俩见面不打招呼，仿佛谁也不认识谁。",
+     "Tā liǎ jiànmiàn bù dǎ zhāohu, fǎngfú shéi yě bú rènshi shéi.",
+     "Hai người họ gặp nhau không chào hỏi, cứ như chẳng ai quen ai."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Hình như chúng ta đã gặp nhau ở đâu đó rồi.”",
+    [
+     "我们仿佛在哪儿见过似的。",
+     "我们在哪儿见过似的仿佛。",
+     "我们在哪儿仿佛见过似的。"
+    ],
+    "Câu đúng là 我们仿佛在哪儿见过似的。. Phó từ tình thái: 似乎, 仿佛: 似乎: dường như; 仿佛: hình như, như thể."
+   ],
+   "no": 349
+  },
+  {
+   "t": "Phó từ ngữ khí: 毕竟, 居然, 反正, 根本, 果然, 简直, 绝对, 的确, 反而, 白, 刚好, 可",
+   "f": [
+    "毕竟 · 居然 · 反正 · 根本 · 果然 · 简直 · 绝对 · 的确 · 反而 · 白 · 刚好 · 可"
+   ],
+   "d": "Các phó từ biểu thị thái độ của người nói: 毕竟 (suy cho cùng), 居然 (không ngờ), 反正 (dù sao), 根本 (hoàn toàn), 果然 (quả nhiên), 简直 (quả thực)…",
+   "ex": [
+    [
+     "毕竟他刚来公司一个月，还需要时间适应。",
+     "Bìjìng tā gāng lái gōngsī yí gè yuè, hái xūyào shíjiān shìyìng.",
+     "Suy cho cùng anh ấy mới vào công ty một tháng, vẫn cần thời gian thích nghi."
+    ],
+    [
+     "昨天我才发现新来的同事居然是我的邻居。",
+     "Zuótiān wǒ cái fāxiàn xīn lái de tóngshì jūrán shì wǒ de línjū.",
+     "Hôm qua tôi mới phát hiện đồng nghiệp mới lại là hàng xóm của tôi."
+    ],
+    [
+     "你要去就去吧，反正我肯定不会去。",
+     "Nǐ yào qù jiù qù ba, fǎnzhèng wǒ kěndìng bú huì qù.",
+     "Bạn muốn đi thì cứ đi, dù sao tôi chắc chắn sẽ không đi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bạn muốn đi thì cứ đi, dù sao tôi chắc chắn sẽ không đi.”",
+    [
+     "你要去就去吧，反正我肯定不会去。",
+     "反正你要去就去吧，我肯定不会去。",
+     "你要去就去吧，我肯定反正不会去。"
+    ],
+    "Câu đúng là 你要去就去吧，反正我肯定不会去。. Phó từ ngữ khí: 毕竟, 居然, 反正, 根本, 果然, 简直, 绝对, 的确, 反而, 白, 刚好, 可: Các phó từ biểu thị thái độ của người nói: 毕竟 (suy cho cùng), 居然 (không ngờ), 反正 (dù sao), 根本 (hoàn toàn), 果然 (quả nhiên), 简直 (quả thực)…"
+   ],
+   "no": 350
+  },
+  {
+   "t": "Giới từ 自从",
+   "f": [
+    "自从"
+   ],
+   "d": "自从: kể từ khi (mốc thời gian trong quá khứ).",
+   "ex": [
+    [
+     "自从和丈夫离了婚，她一个人去了很多地方旅行。",
+     "Zìcóng hé zhàngfu lí le hūn, tā yí gè rén qù le hěn duō dìfang lǚxíng.",
+     "Kể từ khi ly hôn với chồng, cô ấy một mình đi du lịch nhiều nơi."
+    ],
+    [
+     "自从进入大学，每次与就业有关的讲座他都会参加。",
+     "Zìcóng jìnrù dàxué, měi cì yǔ jiùyè yǒuguān de jiǎngzuò tā dōu huì cānjiā.",
+     "Từ khi vào đại học, buổi tọa đàm nào liên quan đến việc làm anh ấy cũng tham gia."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Kể từ khi ly hôn với chồng, cô ấy một mình đi du lịch nhiều nơi.”",
+    [
+     "自从和丈夫离了婚，她一个人去了很多地方旅行。",
+     "和丈夫离了婚，她一个人去自从了很多地方旅行。",
+     "和丈夫离了婚，她一个人去了很多自从地方旅行。"
+    ],
+    "Câu đúng là 自从和丈夫离了婚，她一个人去了很多地方旅行。. Giới từ 自从: 自从: kể từ khi (mốc thời gian trong quá khứ)."
+   ],
+   "no": 351
+  },
+  {
+   "t": "Giới từ chỉ hướng: 朝, 沿(着)",
+   "f": [
+    "朝 · 沿(着)"
+   ],
+   "d": "朝: hướng về; 沿着: men theo, dọc theo.",
+   "ex": [
+    [
+     "沿着这条路朝东走就是我们今晚要住的酒店。",
+     "Yán zhe zhè tiáo lù cháodōng zǒu jiùshì wǒmen jīnwǎn yào zhù de jiǔdiàn.",
+     "Men theo con đường này đi về hướng đông là khách sạn chúng ta ở tối nay."
+    ],
+    [
+     "沿着这条高速公路一直开，就能到达那座城市。",
+     "Yán zhe zhè tiáo gāosù gōnglù yìzhí kāi, jiù néng dàodá nà zuò chéngshì.",
+     "Cứ men theo đường cao tốc này lái thẳng là đến được thành phố đó."
+    ],
+    [
+     "你沿着这个思路进行下去，就能找到解决问题的方法。",
+     "Nǐ yán zhe zhège sīlù jìnxíng xiàqù, jiù néng zhǎodào jiějué wèntí de fāngfǎ.",
+     "Bạn cứ đi tiếp theo hướng suy nghĩ này thì sẽ tìm ra cách giải quyết vấn đề."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Men theo con đường này đi về hướng đông là khách sạn chúng ta ở tối nay.”",
+    [
+     "沿着这条路朝东走就是我们今晚要住的酒店。",
+     "沿着这条路走就是我们今晚要住的酒店朝东。",
+     "沿着这条路走就是我们今晚要住的朝东酒店。"
+    ],
+    "Câu đúng là 沿着这条路朝东走就是我们今晚要住的酒店。. Giới từ chỉ hướng: 朝, 沿(着): 朝: hướng về; 沿着: men theo, dọc theo."
+   ],
+   "no": 352
+  },
+  {
+   "t": "Giới từ chỉ đối tượng: 替, 同, 较",
+   "f": [
+    "替 · 同 · 较"
+   ],
+   "d": "替: thay, giúp; 同: với (= 和); 较: so với (văn viết).",
+   "ex": [
+    [
+     "希望这次采访能替我们宣传一下公司的新产品。",
+     "Xīwàng zhè cì cǎifǎng néng tì wǒmen xuānchuán yíxià gōngsī de xīn chǎnpǐn.",
+     "Hy vọng buổi phỏng vấn lần này giúp chúng tôi quảng bá sản phẩm mới của công ty."
+    ],
+    [
+     "汉语同其他语言一样，有很多独特的表达方式。",
+     "Hànyǔ tóng qítā yǔyán yíyàng, yǒu hěn duō dútè de biǎodá fāngshì.",
+     "Tiếng Hán cũng như các ngôn ngữ khác, có nhiều cách diễn đạt độc đáo."
+    ],
+    [
+     "今年的放假时间较去年稍有变化。",
+     "Jīnnián de fàngjià shíjiān jiào qùnián shāo yǒu biànhuà.",
+     "Thời gian nghỉ năm nay có thay đổi chút ít so với năm ngoái."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Thời gian nghỉ năm nay có thay đổi chút ít so với năm ngoái.”",
+    [
+     "今年的放假时间较去年稍有变化。",
+     "今年较的放假时间去年稍有变化。",
+     "今年的放假较时间去年稍有变化。"
+    ],
+    "Câu đúng là 今年的放假时间较去年稍有变化。. Giới từ chỉ đối tượng: 替, 同, 较: 替: thay, giúp; 同: với (= 和); 较: so với (văn viết)."
+   ],
+   "no": 353
+  },
+  {
+   "t": "Giới từ 凭",
+   "f": [
+    "凭"
+   ],
+   "d": "凭: dựa vào, nhờ vào, căn cứ vào.",
+   "ex": [
+    [
+     "她凭这部电影成为了今年的最佳导演。",
+     "Tā píng zhè bù diànyǐng chéngwéi le jīnnián de zuìjiā dǎoyǎn.",
+     "Nhờ bộ phim này, cô ấy trở thành đạo diễn xuất sắc nhất năm nay."
+    ],
+    [
+     "凭这张票，你可以免费参观这场展览。",
+     "Píng zhè zhāng piào, nǐ kěyǐ miǎnfèi cānguān zhè chǎng zhǎnlǎn.",
+     "Có tấm vé này, bạn có thể vào xem triển lãm miễn phí."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nhờ bộ phim này, cô ấy trở thành đạo diễn xuất sắc nhất năm nay.”",
+    [
+     "她凭这部电影成为了今年的最佳导演。",
+     "她这部凭电影成为了今年的最佳导演。",
+     "她这部电影成为了凭今年的最佳导演。"
+    ],
+    "Câu đúng là 她凭这部电影成为了今年的最佳导演。. Giới từ 凭: 凭: dựa vào, nhờ vào, căn cứ vào."
+   ],
+   "no": 354
+  },
+  {
+   "t": "Giới từ 据",
+   "f": [
+    "据"
+   ],
+   "d": "据: theo, căn cứ vào (nguồn thông tin).",
+   "ex": [
+    [
+     "据我们掌握的数据，这个地区的石油资源十分丰富。",
+     "Jù wǒmen zhǎngwò de shùjù, zhège dìqū de shíyóu zīyuán shífēn fēngfù.",
+     "Theo số liệu chúng tôi nắm được, khu vực này có tài nguyên dầu mỏ rất phong phú."
+    ],
+    [
+     "据我观察，这个问题不难解决。",
+     "Jù wǒ guānchá, zhège wèntí bù nán jiějué.",
+     "Theo quan sát của tôi, vấn đề này không khó giải quyết."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Theo quan sát của tôi, vấn đề này không khó giải quyết.”",
+    [
+     "据我观察，这个问题不难解决。",
+     "我观察，这个问题不难据解决。",
+     "我观察据，这个问题不难解决。"
+    ],
+    "Câu đúng là 据我观察，这个问题不难解决。. Giới từ 据: 据: theo, căn cứ vào (nguồn thông tin)."
+   ],
+   "no": 355
+  },
+  {
+   "t": "Giới từ 依据",
+   "f": [
+    "依据"
+   ],
+   "d": "依据: căn cứ vào, dựa trên (làm cơ sở).",
+   "ex": [
+    [
+     "法律的修改应当依据社会现实。",
+     "Fǎlǜ de xiūgǎi yīngdāng yījù shèhuì xiànshí.",
+     "Việc sửa đổi luật pháp cần căn cứ vào thực tế xã hội."
+    ],
+    [
+     "企业要依据消费者的需求研发新产品。",
+     "Qǐyè yào yījù xiāofèizhě de xūqiú yánfā xīn chǎnpǐn.",
+     "Doanh nghiệp phải dựa vào nhu cầu người tiêu dùng để nghiên cứu sản phẩm mới."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Việc sửa đổi luật pháp cần căn cứ vào thực tế xã hội.”",
+    [
+     "法律的修改应当依据社会现实。",
+     "法律的修改应当社会现实依据。",
+     "法律的依据修改应当社会现实。"
+    ],
+    "Câu đúng là 法律的修改应当依据社会现实。. Giới từ 依据: 依据: căn cứ vào, dựa trên (làm cơ sở)."
+   ],
+   "no": 356
+  },
+  {
+   "t": "Liên từ 以及, 同",
+   "f": [
+    "以及 · 同"
+   ],
+   "d": "以及: cũng như, và (nối các thành phần, thường là mục cuối); 同: và, cùng với.",
+   "ex": [
+    [
+     "他负责项目的设计、执行以及最终的总结工作。",
+     "Tā fùzé xiàngmù de shèjì, zhíxíng yǐjí zuìzhōng de zǒngjié gōngzuò.",
+     "Anh ấy phụ trách thiết kế, thực hiện cũng như tổng kết cuối cùng của dự án."
+    ],
+    [
+     "你同新来的同事一起去吧，顺便给他介绍一下公司的情况。",
+     "Nǐ tóng xīn lái de tóngshì yìqǐ qù ba, shùnbiàn gěi tā jièshào yíxià gōngsī de qíngkuàng.",
+     "Bạn đi cùng đồng nghiệp mới nhé, nhân tiện giới thiệu cho anh ấy tình hình công ty."
+    ],
+    [
+     "这项比赛要求孩子同家长一起参加。",
+     "Zhè xiàng bǐsài yāoqiú háizi tóng jiāzhǎng yìqǐ cānjiā.",
+     "Cuộc thi này yêu cầu trẻ em tham gia cùng phụ huynh."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cuộc thi này yêu cầu trẻ em tham gia cùng phụ huynh.”",
+    [
+     "这项比赛要求孩子同家长一起参加。",
+     "这项比赛要求孩子家长同一起参加。",
+     "这项比赛要求孩子家长一起同参加。"
+    ],
+    "Câu đúng là 这项比赛要求孩子同家长一起参加。. Liên từ 以及, 同: 以及: cũng như, và (nối các thành phần, thường là mục cuối); 同: và, cùng với."
+   ],
+   "no": 357
+  },
+  {
+   "t": "Liên từ nối câu: 从而, 可见, 假如, 总之",
+   "f": [
+    "从而 · 可见 · 假如 · 总之"
+   ],
+   "d": "从而: do đó, nhờ vậy; 可见: có thể thấy; 假如: giả sử; 总之: tóm lại.",
+   "ex": [
+    [
+     "学校更新了教学设备，从而为学生提供了更好的学习环境。",
+     "Xuéxiào gēngxīn le jiàoxué shèbèi, cóng'ér wèi xuésheng tígōng le gèng hǎo de xuéxí huánjìng.",
+     "Nhà trường đã đổi mới thiết bị giảng dạy, nhờ đó mang lại môi trường học tập tốt hơn cho học sinh."
+    ],
+    [
+     "他每天都工作到很晚，可见他十分热爱这份工作。",
+     "Tā měitiān dōu gōngzuò dào hěn wǎn, kějiàn tā shífēn rè'ài zhè fèn gōngzuò.",
+     "Ngày nào anh ấy cũng làm việc đến rất khuya, có thể thấy anh ấy rất yêu công việc này."
+    ],
+    [
+     "假如让我重新选择，我还是会选择医学专业。",
+     "Jiǎrú ràng wǒ chóngxīn xuǎnzé, wǒ háishi huì xuǎnzé yīxué zhuānyè.",
+     "Nếu được chọn lại, tôi vẫn sẽ chọn ngành y."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nếu được chọn lại, tôi vẫn sẽ chọn ngành y.”",
+    [
+     "假如让我重新选择，我还是会选择医学专业。",
+     "让我重新选择，我还是会选择假如医学专业。",
+     "让我重新假如选择，我还是会选择医学专业。"
+    ],
+    "Câu đúng là 假如让我重新选择，我还是会选择医学专业。. Liên từ nối câu: 从而, 可见, 假如, 总之: 从而: do đó, nhờ vậy; 可见: có thể thấy; 假如: giả sử; 总之: tóm lại."
+   ],
+   "no": 358
+  },
+  {
+   "t": "Trợ từ 似的",
+   "f": [
+    "似的"
+   ],
+   "d": "似的: như, giống như (đặt cuối cụm so sánh).",
+   "ex": [
+    [
+     "她笑得像个孩子似的。",
+     "Tā xiào de xiàng gè háizi shìde.",
+     "Cô ấy cười như một đứa trẻ."
+    ],
+    [
+     "他们讨论得很激烈，像是要吵起来似的。",
+     "Tāmen tǎolùn de hěn jīliè, xiàngshì yào chǎo qǐlai shìde.",
+     "Họ thảo luận sôi nổi, như thể sắp cãi nhau đến nơi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cô ấy cười như một đứa trẻ.”",
+    [
+     "她笑得像个孩子似的。",
+     "她笑得似的像个孩子。",
+     "她笑得像个似的孩子。"
+    ],
+    "Câu đúng là 她笑得像个孩子似的。. Trợ từ 似的: 似的: như, giống như (đặt cuối cụm so sánh)."
+   ],
+   "no": 359
+  },
+  {
+   "t": "Cấu trúc A来A去",
+   "f": [
+    "A来A去"
+   ],
+   "d": "Động từ lặp lại: hành động diễn ra lặp đi lặp lại, nhiều lần.",
+   "ex": [
+    [
+     "我们争来争去，还是没找到最佳方案。",
+     "Wǒmen zhēng lái zhēng qù, háishi méi zhǎodào zuìjiā fāng'àn.",
+     "Chúng tôi tranh cãi qua lại mà vẫn chưa tìm ra phương án tốt nhất."
+    ],
+    [
+     "他工作很忙，经常在国内外飞来飞去。",
+     "Tā gōngzuò hěn máng, jīngcháng zài guó nèiwài fēilái fēi qù.",
+     "Anh ấy rất bận, thường xuyên bay đi bay lại giữa trong và ngoài nước."
+    ],
+    [
+     "我想来想去，决定先不告诉她这个坏消息。",
+     "Wǒ xiǎnglái xiǎng qù, juédìng xiān bú gàosu tā zhège huài xiāoxi.",
+     "Tôi nghĩ đi nghĩ lại, quyết định tạm thời chưa nói với cô ấy tin xấu này."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chúng tôi tranh cãi qua lại mà vẫn chưa tìm ra phương án tốt nhất.”",
+    [
+     "我们争来争去，还是没找到最佳方案。",
+     "我们去，还是争来争没找到最佳方案。",
+     "我们去，还是没找到争来争最佳方案。"
+    ],
+    "Câu đúng là 我们争来争去，还是没找到最佳方案。. Cấu trúc A来A去: Động từ lặp lại: hành động diễn ra lặp đi lặp lại, nhiều lần."
+   ],
+   "no": 360
+  },
+  {
+   "t": "Cấu trúc A着A着",
+   "f": [
+    "A着A着"
+   ],
+   "d": "Đang làm A thì bỗng xảy ra việc khác, ngoài dự kiến.",
+   "ex": [
+    [
+     "我今天太困了，写着写着作业就睡着了。",
+     "Wǒ jīntiān tài kùn le, xiě zhe xiě zhe zuòyè jiù shuì zháo le.",
+     "Hôm nay tôi buồn ngủ quá, làm bài tập được một lúc thì ngủ thiếp đi."
+    ],
+    [
+     "他走着走着，突然发现自己迷路了。",
+     "Tā zǒu zhe zǒu zhe, tūrán fāxiàn zìjǐ mílù le.",
+     "Anh ấy đang đi thì bỗng phát hiện mình bị lạc đường."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy đang đi thì bỗng phát hiện mình bị lạc đường.”",
+    [
+     "他走着走着，突然发现自己迷路了。",
+     "他走走着，突然着发现自己迷路了。",
+     "他走着走，着突然发现自己迷路了。"
+    ],
+    "Câu đúng là 他走着走着，突然发现自己迷路了。. Cấu trúc A着A着: Đang làm A thì bỗng xảy ra việc khác, ngoài dự kiến."
+   ],
+   "no": 361
+  },
+  {
+   "t": "Cấu trúc 没A没B",
+   "f": [
+    "没A没B"
+   ],
+   "d": "Hai danh từ/tính từ đối nhau, diễn tả \"không còn phân biệt A và B\": 没日没夜, 没大没小.",
+   "ex": [
+    [
+     "你这样没日没夜地工作，身体早晚会出问题的。",
+     "Nǐ zhèyàng méi rì méi yè de gōngzuò, shēntǐ zǎowǎn huì chū wèntí de.",
+     "Bạn làm việc ngày đêm như thế này, sớm muộn sức khỏe cũng gặp vấn đề."
+    ],
+    [
+     "这孩子说话没大没小，父母必须要好好教育。",
+     "Zhè háizi shuōhuà méi dà méi xiǎo, fùmǔ bìxū yào hǎohǎo jiàoyù.",
+     "Đứa trẻ này nói chuyện không biết trên dưới, cha mẹ phải dạy dỗ cho tốt."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đứa trẻ này nói chuyện không biết trên dưới, cha mẹ phải dạy dỗ cho tốt.”",
+    [
+     "这孩子说话没大没小，父母必须要好好教育。",
+     "这孩子说话，父母必须要没大没小好好教育。",
+     "这孩子说话，没大没小父母必须要好好教育。"
+    ],
+    "Câu đúng là 这孩子说话没大没小，父母必须要好好教育。. Cấu trúc 没A没B: Hai danh từ/tính từ đối nhau, diễn tả \"không còn phân biệt A và B\": 没日没夜, 没大没小."
+   ],
+   "no": 362
+  },
+  {
+   "t": "Cấu trúc 说A就A",
+   "f": [
+    "说A就A"
+   ],
+   "d": "Nói là làm ngay, không chần chừ: 说走就走, 说干就干.",
+   "ex": [
+    [
+     "越来越多的年轻人选择说走就走的旅行。",
+     "Yuè lái yuè duō de niánqīng rén xuǎnzé shuōzǒu jiù zǒu de lǚxíng.",
+     "Ngày càng nhiều người trẻ chọn những chuyến du lịch nói đi là đi."
+    ],
+    [
+     "他总是说干就干，从不浪费时间。",
+     "Tā zǒngshì shuōgàn jiù gàn, cóngbù làngfèi shíjiān.",
+     "Anh ấy luôn nói làm là làm, không bao giờ lãng phí thời gian."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy luôn nói làm là làm, không bao giờ lãng phí thời gian.”",
+    [
+     "他总是说干就干，从不浪费时间。",
+     "他总是，从不浪费时间说干就干。",
+     "他说干就干总是，从不浪费时间。"
+    ],
+    "Câu đúng là 他总是说干就干，从不浪费时间。. Cấu trúc 说A就A: Nói là làm ngay, không chần chừ: 说走就走, 说干就干."
+   ],
+   "no": 363
+  },
+  {
+   "t": "Cụm 不得了",
+   "f": [
+    "不得了"
+   ],
+   "d": "不得了: rất ghê gớm, hết sức (sau 得); hoặc \"chết rồi!\" khi có chuyện nghiêm trọng.",
+   "ex": [
+    [
+     "他最近的表现好得不得了，老师都说他进步很大。",
+     "Tā zuìjìn de biǎoxiàn hǎo de bùdéliǎo, lǎoshī dōu shuō tā jìnbù hěn dà.",
+     "Dạo này anh ấy thể hiện tốt vô cùng, thầy giáo nói em tiến bộ rất nhiều."
+    ],
+    [
+     "不得了了，厨房着火了！",
+     "Bùdéliǎo le, chúfáng zháohuǒ le!",
+     "Chết rồi, bếp cháy rồi!"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chết rồi, bếp cháy rồi!”",
+    [
+     "不得了了，厨房着火了！",
+     "了，厨房不得了着火了！",
+     "了，厨房着火了不得了！"
+    ],
+    "Câu đúng là 不得了了，厨房着火了！. Cụm 不得了: 不得了: rất ghê gớm, hết sức (sau 得); hoặc \"chết rồi!\" khi có chuyện nghiêm trọng."
+   ],
+   "no": 364
+  },
+  {
+   "t": "Cụm 用不着",
+   "f": [
+    "用不着"
+   ],
+   "d": "用不着: không cần, khỏi phải.",
+   "ex": [
+    [
+     "这点儿小病，用不着去医院。",
+     "Zhè diǎnr xiǎobìng, yòngbuzháo qù yīyuàn.",
+     "Bệnh vặt thế này, không cần đến bệnh viện."
+    ],
+    [
+     "这件事用不着大家都来帮忙，我自己就能完成。",
+     "Zhè jiàn shì yòngbuzháo dàjiā dōu lái bāngmáng, wǒ zìjǐ jiù néng wánchéng.",
+     "Việc này không cần mọi người đều đến giúp, tôi tự làm được."
+    ],
+    [
+     "我们还有时间，你现在用不着着急。",
+     "Wǒmen háiyǒu shíjiān, nǐ xiànzài yòngbuzháo zháojí.",
+     "Chúng ta vẫn còn thời gian, bây giờ bạn không cần phải vội."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bệnh vặt thế này, không cần đến bệnh viện.”",
+    [
+     "这点儿小病，用不着去医院。",
+     "用不着这点儿小病，去医院。",
+     "这点儿用不着小病，去医院。"
+    ],
+    "Câu đúng là 这点儿小病，用不着去医院。. Cụm 用不着: 用不着: không cần, khỏi phải."
+   ],
+   "no": 365
+  },
+  {
+   "t": "Cấu trúc 从……来看",
+   "f": [
+    "从……来看"
+   ],
+   "d": "从……来看: xét từ…, nhìn từ góc độ… (đưa ra căn cứ để nhận định).",
+   "ex": [
+    [
+     "从这次的考试成绩来看，大家都付出了很多努力。",
+     "Cóng zhè cì de kǎoshì chéngjì láikàn, dàjiā dōu fùchū le hěn duō nǔlì.",
+     "Xét từ kết quả thi lần này, mọi người đều đã nỗ lực rất nhiều."
+    ],
+    [
+     "从长远来看，掌握一门外语对个人发展很有帮助。",
+     "Cóng chángyuǎn láikàn, zhǎngwò yì mén wàiyǔ duì gèrén fāzhǎn hěn yǒu bāngzhù.",
+     "Xét về lâu dài, thành thạo một ngoại ngữ rất có ích cho sự phát triển cá nhân."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Xét từ kết quả thi lần này, mọi người đều đã nỗ lực rất nhiều.”",
+    [
+     "从这次的考试成绩来看，大家都付出了很多努力。",
+     "这次的从考试成绩来看，大家都付出了很多努力。",
+     "这次的考试成绩来看，大家都付出了很多从努力。"
+    ],
+    "Câu đúng là 从这次的考试成绩来看，大家都付出了很多努力。. Cấu trúc 从……来看: 从……来看: xét từ…, nhìn từ góc độ… (đưa ra căn cứ để nhận định)."
+   ],
+   "no": 366
+  },
+  {
+   "t": "Cấu trúc A的A，B的B",
+   "f": [
+    "A的A，B的B"
+   ],
+   "d": "Liệt kê các tình huống khác nhau: người thì…, người thì…",
+   "ex": [
+    [
+     "这些汉字写得大的大、小的小，一点儿也不整齐。",
+     "Zhèxiē Hànzì xiě de dà de dà, xiǎo de xiǎo, yìdiǎnr yě bù zhěngqí.",
+     "Những chữ Hán này viết chữ to chữ nhỏ, chẳng ngay ngắn chút nào."
+    ],
+    [
+     "广场上孩子们跑的跑，跳的跳，热闹极了。",
+     "Guǎngchǎng shàng háizimen pǎo de pǎo, tiào de tiào, rènao jí le.",
+     "Trên quảng trường bọn trẻ đứa chạy, đứa nhảy, náo nhiệt vô cùng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trên quảng trường bọn trẻ đứa chạy, đứa nhảy, náo nhiệt vô cùng.”",
+    [
+     "广场上孩子们跑的跑，跳的跳，热闹极了。",
+     "广场上孩子们跑跑，跳的跳，热闹极了的。",
+     "广场上孩子们跑的跑，跳跳的，热闹极了。"
+    ],
+    "Câu đúng là 广场上孩子们跑的跑，跳的跳，热闹极了。. Cấu trúc A的A，B的B: Liệt kê các tình huống khác nhau: người thì…, người thì…"
+   ],
+   "no": 367
+  },
+  {
+   "t": "Cấu trúc (自)……以来",
+   "f": [
+    "(自)……以来"
+   ],
+   "d": "(自)……以来: kể từ… đến nay.",
+   "ex": [
+    [
+     "自改革开放以来，中国社会发生了巨大的改变。",
+     "Zì gǎigé kāifàng yǐlái, Zhōngguó shèhuì fāshēng le jùdà de gǎibiàn.",
+     "Từ khi cải cách mở cửa đến nay, xã hội Trung Quốc đã có những thay đổi to lớn."
+    ],
+    [
+     "外公去世以来，我时常梦到他。",
+     "Wàigōng qùshì yǐlái, wǒ shícháng mèng dào tā.",
+     "Từ khi ông ngoại qua đời đến nay, tôi thường mơ thấy ông."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Từ khi ông ngoại qua đời đến nay, tôi thường mơ thấy ông.”",
+    [
+     "外公去世以来，我时常梦到他。",
+     "外公去世，我时常以来梦到他。",
+     "外公去世，我以来时常梦到他。"
+    ],
+    "Câu đúng là 外公去世以来，我时常梦到他。. Cấu trúc (自)……以来: (自)……以来: kể từ… đến nay."
+   ],
+   "no": 368
+  },
+  {
+   "t": "Cấu trúc 由……组成",
+   "f": [
+    "由……组成"
+   ],
+   "d": "由……组成: được tạo thành từ…",
+   "ex": [
+    [
+     "本课程由理论学习和实践操作两部分内容组成。",
+     "Běn kèchéng yóu lǐlùn xuéxí hé shíjiàn cāozuò liǎng bùfen nèiróng zǔchéng.",
+     "Khóa học này gồm hai phần nội dung: học lý thuyết và thực hành."
+    ],
+    [
+     "项目团队由三位工程师组成。",
+     "Xiàngmù tuánduì yóu sān wèi gōngchéngshī zǔchéng.",
+     "Nhóm dự án gồm ba kỹ sư."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nhóm dự án gồm ba kỹ sư.”",
+    [
+     "项目团队由三位工程师组成。",
+     "由项目团队三位工程师组成。",
+     "项目团队由三位组成工程师。"
+    ],
+    "Câu đúng là 项目团队由三位工程师组成。. Cấu trúc 由……组成: 由……组成: được tạo thành từ…"
+   ],
+   "no": 369
+  },
+  {
+   "t": "Cấu trúc X也不是，Y也不是",
+   "f": [
+    "X也不是，Y也不是"
+   ],
+   "d": "Rơi vào thế khó xử, làm gì cũng không được.",
+   "ex": [
+    [
+     "马上就要面试了，他紧张得坐也不是，站也不是。",
+     "Mǎshàng jiù yào miànshì le, tā jǐnzhāng de zuò yě bú shì, zhàn yě bú shì.",
+     "Sắp phỏng vấn rồi, anh ấy căng thẳng đến mức ngồi cũng không được, đứng cũng không xong."
+    ],
+    [
+     "公司已经三个月没有发工资了，他走也不是，留也不是，不知道怎么办好。",
+     "Gōngsī yǐjīng sān gè yuè méiyǒu fā gōngzī le, tā zǒu yě bú shì, liú yě bú shì, bù zhīdào zěnme bàn hǎo.",
+     "Công ty đã ba tháng không trả lương, anh ấy đi cũng không được, ở cũng không xong, không biết làm sao."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Sắp phỏng vấn rồi, anh ấy căng thẳng đến mức ngồi cũng không được, đứng cũng không xong.”",
+    [
+     "马上就要面试了，他紧张得坐也不是，站也不是。",
+     "马上就要面试了，他得紧张坐也不是，站也不是。",
+     "马上就要面试了，他紧张得坐也不是，也站不是。"
+    ],
+    "Câu đúng là 马上就要面试了，他紧张得坐也不是，站也不是。. Cấu trúc X也不是，Y也不是: Rơi vào thế khó xử, làm gì cũng không được."
+   ],
+   "no": 370
+  },
+  {
+   "t": "Cấu trúc X也X不得，Y也Y不得",
+   "f": [
+    "X也X不得，Y也Y不得"
+   ],
+   "d": "Làm cái này cũng không được, làm cái kia cũng không xong (bó tay).",
+   "ex": [
+    [
+     "对这个孩子他实在没办法，打也打不得，说也说不得。",
+     "Duì zhège háizi tā shízài méi bànfǎ, dǎ yě dǎ bùdé, shuō yě shuō bùdé.",
+     "Anh ấy thật sự hết cách với đứa trẻ này: đánh không được, mắng cũng không xong."
+    ],
+    [
+     "听到消息后，她哭也哭不得，笑也笑不得。",
+     "Tīngdào xiāoxi hòu, tā kū yě kū bùdé, xiào yě xiào bùdé.",
+     "Nghe tin, cô ấy khóc dở mếu dở."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nghe tin, cô ấy khóc dở mếu dở.”",
+    [
+     "听到消息后，她哭也哭不得，笑也笑不得。",
+     "听到消息后，她哭也也哭不得，笑笑不得。",
+     "听到也消息后，她哭也哭不得，笑笑不得。"
+    ],
+    "Câu đúng là 听到消息后，她哭也哭不得，笑也笑不得。. Cấu trúc X也X不得，Y也Y不得: Làm cái này cũng không được, làm cái kia cũng không xong (bó tay)."
+   ],
+   "no": 371
+  },
+  {
+   "t": "Cấu trúc X是它，Y也是它",
+   "f": [
+    "X是它，Y也是它"
+   ],
+   "d": "Nhấn mạnh chỉ có một lựa chọn, dù kết quả thế nào cũng là nó.",
+   "ex": [
+    [
+     "好是它，坏也是它，你没有别的选择。",
+     "Hǎo shì tā, huài yě shì tā, nǐ méiyǒu biéde xuǎnzé.",
+     "Tốt là nó, xấu cũng là nó, bạn không có lựa chọn nào khác."
+    ],
+    [
+     "成功是它，失败也是它，这个决定我绝对不后悔。",
+     "Chénggōng shì tā, shībài yě shì tā, zhège juédìng wǒ juéduì bú hòuhuǐ.",
+     "Thành công là nó, thất bại cũng là nó, quyết định này tôi tuyệt đối không hối hận."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Tốt là nó, xấu cũng là nó, bạn không có lựa chọn nào khác.”",
+    [
+     "好是它，坏也是它，你没有别的选择。",
+     "好是它，坏也是它，你没有选择别的。",
+     "好是它，也坏是它，你没有别的选择。"
+    ],
+    "Câu đúng là 好是它，坏也是它，你没有别的选择。. Cấu trúc X是它，Y也是它: Nhấn mạnh chỉ có một lựa chọn, dù kết quả thế nào cũng là nó."
+   ],
+   "no": 372
+  },
+  {
+   "t": "Cấu trúc X着也是X着",
+   "f": [
+    "X着也是X着"
+   ],
+   "d": "Dù sao cũng đang rảnh/để không, chi bằng làm việc khác.",
+   "ex": [
+    [
+     "闲着也是闲着，明天我准备把车库打扫一遍。",
+     "Xián zhe yě shì xián zhe, míngtiān wǒ zhǔnbèi bǎ chēkù dǎsǎo yí biàn.",
+     "Rảnh cũng là rảnh, ngày mai tôi định dọn dẹp nhà để xe."
+    ],
+    [
+     "那辆旧车你很少开，放着也是放着，要不卖了吧。",
+     "Nà liàng jiùchē nǐ hěn shǎo kāi, fàng zhe yě shì fàng zhe, yàobù mài le ba.",
+     "Chiếc xe cũ đó bạn ít khi lái, để không cũng là để không, hay là bán đi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Rảnh cũng là rảnh, ngày mai tôi định dọn dẹp nhà để xe.”",
+    [
+     "闲着也是闲着，明天我准备把车库打扫一遍。",
+     "也是闲着，明天我准备把车库闲着打扫一遍。",
+     "也是闲着，明天闲着我准备把车库打扫一遍。"
+    ],
+    "Câu đúng là 闲着也是闲着，明天我准备把车库打扫一遍。. Cấu trúc X着也是X着: Dù sao cũng đang rảnh/để không, chi bằng làm việc khác."
+   ],
+   "no": 373
+  },
+  {
+   "t": "Cấu trúc 不管怎么说",
+   "f": [
+    "不管怎样说"
+   ],
+   "d": "不管怎么说: dù nói thế nào đi nữa, nói gì thì nói.",
+   "ex": [
+    [
+     "不管怎么说，健康才是最重要的，要注意身体。",
+     "Bùguǎn zěnme shuō, jiànkāng cái shì zuì zhòngyào de, yào zhùyì shēntǐ.",
+     "Dù nói thế nào, sức khỏe mới là quan trọng nhất, phải chú ý giữ gìn."
+    ],
+    [
+     "不管怎么说，用打骂的方法教育孩子是不对的。",
+     "Bùguǎn zěnme shuō, yòng dǎmà de fāngfǎ jiàoyù háizi shì bú duì de.",
+     "Dù nói thế nào, dạy con bằng đánh mắng là không đúng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Dù nói thế nào, sức khỏe mới là quan trọng nhất, phải chú ý giữ gìn.”",
+    [
+     "不管怎么说，健康才是最重要的，要注意身体。",
+     "不管说怎么，健康才是最重要的，要注意身体。",
+     "不管怎么说，健康才最是重要的，要注意身体。"
+    ],
+    "Câu đúng là 不管怎么说，健康才是最重要的，要注意身体。. Cấu trúc 不管怎么说: 不管怎么说: dù nói thế nào đi nữa, nói gì thì nói."
+   ],
+   "no": 374
+  },
+  {
+   "t": "Cấu trúc 真有你/他/她的",
+   "f": [
+    "真有你/他/她的"
+   ],
+   "d": "Lời khen/cảm thán: \"giỏi thật đấy!\", \"bạn thật có tài!\"",
+   "ex": [
+    [
+     "真有你的，这么难的题目都做对了！",
+     "Zhēn yǒu nǐ de, zhème nán de tímù dōu zuò duìle!",
+     "Bạn giỏi thật đấy, bài khó thế này mà cũng làm đúng!"
+    ],
+    [
+     "真有他的，一个人爬上了这么高的山！",
+     "Zhēn yǒu tā de, yí gè rén pá shàng le zhème gāo de shān!",
+     "Anh ấy giỏi thật, một mình leo lên được ngọn núi cao như vậy!"
+    ],
+    [
+     "真有她的，在这么吵的地方都能睡着！",
+     "Zhēn yǒu tā de, zài zhème chǎo de dìfang dōu néng shuì zháo!",
+     "Cô ấy giỏi thật, ở nơi ồn ào như vậy mà cũng ngủ được!"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bạn giỏi thật đấy, bài khó thế này mà cũng làm đúng!”",
+    [
+     "真有你的，这么难的题目都做对了！",
+     "真有你的，难这么的题目都做对了！",
+     "真有你的，这么的难题目都做对了！"
+    ],
+    "Câu đúng là 真有你的，这么难的题目都做对了！. Cấu trúc 真有你/他/她的: Lời khen/cảm thán: \"giỏi thật đấy!\", \"bạn thật có tài!\""
+   ],
+   "no": 375
+  },
+  {
+   "t": "Cấu trúc X什么X",
+   "f": [
+    "X什么X"
+   ],
+   "d": "Lặp động từ để phàn nàn, ngăn cản: \"…cái gì mà…\".",
+   "ex": [
+    [
+     "吵什么吵，公共场所禁止大声说话！",
+     "Chǎo shénme chǎo, gōnggòng chǎngsuǒ jìnzhǐ dàshēng shuōhuà!",
+     "Cãi gì mà cãi, nơi công cộng cấm nói to!"
+    ],
+    [
+     "玩什么玩，作业还没写完呢！",
+     "Wán shénme wán, zuòyè hái méi xiě wán ne!",
+     "Chơi gì mà chơi, bài tập còn chưa làm xong kìa!"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chơi gì mà chơi, bài tập còn chưa làm xong kìa!”",
+    [
+     "玩什么玩，作业还没写完呢！",
+     "玩玩，什么作业还没写完呢！",
+     "玩玩，作业还没写什么完呢！"
+    ],
+    "Câu đúng là 玩什么玩，作业还没写完呢！. Cấu trúc X什么X: Lặp động từ để phàn nàn, ngăn cản: \"…cái gì mà…\"."
+   ],
+   "no": 376
+  },
+  {
+   "t": "Cấu trúc 什么X不X（的）",
+   "f": [
+    "什么X不X(的)"
+   ],
+   "d": "Gạt đi sự khách sáo: \"…gì mà …với không…\".",
+   "ex": [
+    [
+     "什么谢不谢的，我们之间不用这么客气。",
+     "Shénme xièbù xiè de, wǒmen zhījiān búyòng zhème kèqi.",
+     "Cảm ơn gì chứ, giữa chúng ta không cần khách sáo như vậy."
+    ],
+    [
+     "什么麻烦不麻烦的，朋友之间互相帮忙是应该的。",
+     "Shénme máfan bù máfan de, péngyou zhījiān hùxiāng bāngmáng shì yīnggāi de.",
+     "Phiền hà gì chứ, bạn bè giúp đỡ lẫn nhau là chuyện nên làm."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cảm ơn gì chứ, giữa chúng ta không cần khách sáo như vậy.”",
+    [
+     "什么谢不谢的，我们之间不用这么客气。",
+     "谢不谢的，我们之间不用什么这么客气。",
+     "不用什么谢不谢的，我们之间这么客气。"
+    ],
+    "Câu đúng là 什么谢不谢的，我们之间不用这么客气。. Cấu trúc 什么X不X（的）: Gạt đi sự khách sáo: \"…gì mà …với không…\"."
+   ],
+   "no": 377
+  },
+  {
+   "t": "Cấu trúc 不X白不X",
+   "f": [
+    "不X白不X"
+   ],
+   "d": "Không làm thì phí, làm mới không thiệt (cơ hội được lợi).",
+   "ex": [
+    [
+     "音乐会的门票是客户赠送的，咱们不听白不听。",
+     "Yīnyuè huì de ménpiào shì kèhù zèngsòng de, zánmen bù tīng bái bù tīng.",
+     "Vé buổi hòa nhạc là do khách hàng tặng, chúng ta không nghe thì phí."
+    ],
+    [
+     "这件衣服难得打折，不买白不买。",
+     "Zhè jiàn yīfu nándé dǎzhé, bù mǎi báibù mǎi.",
+     "Chiếc áo này hiếm khi giảm giá, không mua thì phí."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chiếc áo này hiếm khi giảm giá, không mua thì phí.”",
+    [
+     "这件衣服难得打折，不买白不买。",
+     "这件白不买衣服难得打折，不买。",
+     "这件不买衣服难得打折，白不买。"
+    ],
+    "Câu đúng là 这件衣服难得打折，不买白不买。. Cấu trúc 不X白不X: Không làm thì phí, làm mới không thiệt (cơ hội được lợi)."
+   ],
+   "no": 378
+  },
+  {
+   "t": "Cấu trúc X来X去，都是/就是……",
+   "f": [
+    "X来X去",
+    "都是/就是……"
+   ],
+   "d": "Làm đi làm lại mãi, kết quả vẫn chỉ là… hoặc vẫn không…",
+   "ex": [
+    [
+     "听来听去，都是一些差不多的意见。",
+     "Tīnglái tīng qù, dōu shì yìxiē chàbuduō de yìjiàn.",
+     "Nghe đi nghe lại, toàn là những ý kiến na ná nhau."
+    ],
+    [
+     "大家商量来商量去，就是想不出什么好办法。",
+     "Dàjiā shāngliang lái shāngliang qù, jiùshì xiǎngbù chū shénme hǎo bànfǎ.",
+     "Mọi người bàn đi bàn lại mà vẫn không nghĩ ra cách nào hay."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nghe đi nghe lại, toàn là những ý kiến na ná nhau.”",
+    [
+     "听来听去，都是一些差不多的意见。",
+     "听来听去，是都一些差不多的意见。",
+     "听来听去，都一些是差不多的意见。"
+    ],
+    "Câu đúng là 听来听去，都是一些差不多的意见。. Cấu trúc X来X去，都是/就是……: Làm đi làm lại mãi, kết quả vẫn chỉ là… hoặc vẫn không…"
+   ],
+   "no": 379
+  },
+  {
+   "t": "Cấu trúc 动词+什么（就）是什么",
+   "f": [
+    "动词",
+    "什么(就)是什么"
+   ],
+   "d": "Muốn gì thì là nấy / nói gì là nấy.",
+   "ex": [
+    [
+     "孩子长大了，不像以前，父母说什么就是什么。",
+     "Háizi zhǎngdà le, bú xiàng yǐqián, fùmǔ shuō shénme jiùshì shénme.",
+     "Con lớn rồi, không như trước, cha mẹ nói gì cũng là nấy."
+    ],
+    [
+     "工作要按照公司的规定执行，不能你想什么就是什么。",
+     "Gōngzuò yào ànzhào gōngsī de guīdìng zhíxíng, bù néng nǐ xiǎng shénme jiùshì shénme.",
+     "Công việc phải làm theo quy định của công ty, không thể anh nghĩ sao thì là vậy."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Con lớn rồi, không như trước, cha mẹ nói gì cũng là nấy.”",
+    [
+     "孩子长大了，不像以前，父母说什么就是什么。",
+     "什么孩子长大了，不像以前，父母说就是什么。",
+     "孩子长大了，不像以前，父母就是说什么什么。"
+    ],
+    "Câu đúng là 孩子长大了，不像以前，父母说什么就是什么。. Cấu trúc 动词+什么（就）是什么: Muốn gì thì là nấy / nói gì là nấy."
+   ],
+   "no": 380
+  },
+  {
+   "t": "Nhiều trạng ngữ",
+   "f": [
+    "多项状语"
+   ],
+   "d": "Trật tự thường gặp: thời gian → địa điểm/mục đích → cách thức → động từ.",
+   "ex": [
+    [
+     "他为了锻炼身体每天早上在公园里跑步。",
+     "Tā wèile duànliàn shēntǐ měitiān zǎoshang zài gōngyuán lǐ pǎobù.",
+     "Để rèn luyện sức khỏe, mỗi sáng anh ấy chạy bộ trong công viên."
+    ],
+    [
+     "他昨天晚上一个人在图书馆认真地复习了三个小时。",
+     "Tā zuótiān wǎnshang yí gè rén zài túshūguǎn rènzhēn de fùxí le sān gè xiǎoshí.",
+     "Tối qua anh ấy một mình ôn bài chăm chỉ ba tiếng ở thư viện."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Để rèn luyện sức khỏe, mỗi sáng anh ấy chạy bộ trong công viên.”",
+    [
+     "他为了锻炼身体每天早上在公园里跑步。",
+     "他为了锻炼身体每天早上在公园跑步里。",
+     "为了他锻炼身体每天早上在公园里跑步。"
+    ],
+    "Câu đúng là 他为了锻炼身体每天早上在公园里跑步。. Nhiều trạng ngữ: Trật tự thường gặp: thời gian → địa điểm/mục đích → cách thức → động từ."
+   ],
+   "no": 381
+  },
+  {
+   "t": "Bổ ngữ khả năng: động từ + 得/不得",
+   "f": [
+    "动词",
+    "得/不得"
+   ],
+   "d": "V得/V不得: được/không được làm V (vì hoàn cảnh, lý lẽ, tình cảm).",
+   "ex": [
+    [
+     "伤害人的玩笑可开不得。",
+     "Shānghài rén de wánxiào kě kāi bùdé.",
+     "Những trò đùa làm tổn thương người khác thì không được đùa."
+    ],
+    [
+     "写论文这件事情急不得，你得多看多想。",
+     "Xiě lùnwén zhè jiàn shìqing jí bùdé, nǐ děi duō kàn duō xiǎng.",
+     "Việc viết luận văn không thể vội, bạn phải đọc nhiều, nghĩ nhiều."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Những trò đùa làm tổn thương người khác thì không được đùa.”",
+    [
+     "伤害人的玩笑可开不得。",
+     "伤害不得人的玩笑可开。",
+     "伤害人的不得玩笑可开。"
+    ],
+    "Câu đúng là 伤害人的玩笑可开不得。. Bổ ngữ khả năng: động từ + 得/不得: V得/V不得: được/không được làm V (vì hoàn cảnh, lý lẽ, tình cảm)."
+   ],
+   "no": 382
+  },
+  {
+   "t": "Bổ ngữ mức độ: 得+不得了",
+   "f": [
+    "形容词/心理动词",
+    "得",
+    "不得了"
+   ],
+   "d": "Tính từ / động từ tâm lý + 得不得了: … vô cùng, … không chịu nổi.",
+   "ex": [
+    [
+     "收到大学的录取通知书，她激动得不得了。",
+     "Shōudào dàxué de lùqǔ tōngzhī shū, tā jīdòng de bùdéliǎo.",
+     "Nhận được giấy báo trúng tuyển đại học, cô ấy xúc động vô cùng."
+    ],
+    [
+     "听到父亲被送去急诊的消息，她担心得不得了。",
+     "Tīngdào fùqīn bèi sòngqù jízhěn de xiāoxi, tā dānxīn de bùdéliǎo.",
+     "Nghe tin bố bị đưa đi cấp cứu, cô ấy lo lắng vô cùng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nhận được giấy báo trúng tuyển đại học, cô ấy xúc động vô cùng.”",
+    [
+     "收到大学的录取通知书，她激动得不得了。",
+     "收到大学的录取通知书，得她激动不得了。",
+     "收到大学的录取通知书，她不得了激动得。"
+    ],
+    "Câu đúng là 收到大学的录取通知书，她激动得不得了。. Bổ ngữ mức độ: 得+不得了: Tính từ / động từ tâm lý + 得不得了: … vô cùng, … không chịu nổi."
+   ],
+   "no": 383
+  },
+  {
+   "t": "Bổ ngữ xu hướng nghĩa mở rộng: 下来/下去/起来/过来/过去",
+   "f": [
+    "趋向补语的引申用法：表示状态意义：动词/形容词",
+    "下来/下去/起来/过来/过去"
+   ],
+   "d": "Chỉ trạng thái: 平静下来 (bình tĩnh lại), 收拾起来 (dọn dẹp lên), 睡过去 (ngủ thiếp đi).",
+   "ex": [
+    [
+     "听着窗外的雨声，我的心慢慢地平静下来了。",
+     "Tīng zhe chuāngwài de yǔshēng, wǒ de xīn mànmàn de píngjìng xiàlái le.",
+     "Nghe tiếng mưa ngoài cửa sổ, lòng tôi dần dần bình tĩnh lại."
+    ],
+    [
+     "该睡觉了，快把你的玩具收拾起来。",
+     "Gāi shuìjiào le, kuài bǎ nǐ de wánjù shōushi qǐlai.",
+     "Đến giờ ngủ rồi, mau dọn đồ chơi của con lại đi."
+    ],
+    [
+     "经过一天的长途旅行，大家都很累，一上车就纷纷睡过去了。",
+     "Jīngguò yì tiān de chángtú lǚxíng, dàjiā dōu hěn lèi, yí shàngchē jiù fēnfēn shuì guòqù le.",
+     "Sau một ngày đi đường dài, mọi người đều mệt, vừa lên xe là lần lượt ngủ thiếp đi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đến giờ ngủ rồi, mau dọn đồ chơi của con lại đi.”",
+    [
+     "该睡觉了，快把你的玩具收拾起来。",
+     "起来该睡觉了，快把你的玩具收拾。",
+     "该睡觉起来了，快把你的玩具收拾。"
+    ],
+    "Câu đúng là 该睡觉了，快把你的玩具收拾起来。. Bổ ngữ xu hướng nghĩa mở rộng: 下来/下去/起来/过来/过去: Chỉ trạng thái: 平静下来 (bình tĩnh lại), 收拾起来 (dọn dẹp lên), 睡过去 (ngủ thiếp đi)."
+   ],
+   "no": 384
+  },
+  {
+   "t": "Bổ ngữ trạng thái: 得+cụm động từ",
+   "f": [
+    "动词/形容词",
+    "得",
+    "动词短语"
+   ],
+   "d": "V/A + 得 + cụm động từ: miêu tả hậu quả của hành động/trạng thái.",
+   "ex": [
+    [
+     "孩子们玩儿得忘了时间，直到天黑才回家。",
+     "Háizimen wánr de wàng le shíjiān, zhídào tiānhēi cái huíjiā.",
+     "Bọn trẻ chơi đến quên cả thời gian, mãi đến tối mới về nhà."
+    ],
+    [
+     "面对自己喜欢的明星，他紧张得说不出话。",
+     "Miànduì zìjǐ xǐhuan de míngxīng, tā jǐnzhāng de shuō bu chū huà.",
+     "Trước ngôi sao mình yêu thích, anh ấy căng thẳng đến nỗi không nói nên lời."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bọn trẻ chơi đến quên cả thời gian, mãi đến tối mới về nhà.”",
+    [
+     "孩子们玩儿得忘了时间，直到天黑才回家。",
+     "孩子们玩儿忘了时间，直到天黑得才回家。",
+     "孩子们玩儿忘了得时间，直到天黑才回家。"
+    ],
+    "Câu đúng là 孩子们玩儿得忘了时间，直到天黑才回家。. Bổ ngữ trạng thái: 得+cụm động từ: V/A + 得 + cụm động từ: miêu tả hậu quả của hành động/trạng thái."
+   ],
+   "no": 385
+  },
+  {
+   "t": "Bổ ngữ trạng thái: 得+cụm chủ vị",
+   "f": [
+    "动词/形容词",
+    "得",
+    "主谓短语"
+   ],
+   "d": "V/A + 得 + chủ ngữ + vị ngữ: miêu tả kết quả bằng một mệnh đề.",
+   "ex": [
+    [
+     "他跑得全身是汗，终于按时到了公司。",
+     "Tā pǎo de quánshēn shì hàn, zhōngyú ànshí dào le gōngsī.",
+     "Anh ấy chạy đến mướt mồ hôi cả người, cuối cùng cũng đến công ty đúng giờ."
+    ],
+    [
+     "天气热得大家都不想出门。",
+     "Tiānqì rè de dàjiā dōu bù xiǎng chūmén.",
+     "Trời nóng đến mức ai cũng không muốn ra ngoài."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trời nóng đến mức ai cũng không muốn ra ngoài.”",
+    [
+     "天气热得大家都不想出门。",
+     "天气大家热得都不想出门。",
+     "天气大家都热得不想出门。"
+    ],
+    "Câu đúng là 天气热得大家都不想出门。. Bổ ngữ trạng thái: 得+cụm chủ vị: V/A + 得 + chủ ngữ + vị ngữ: miêu tả kết quả bằng một mệnh đề."
+   ],
+   "no": 386
+  },
+  {
+   "t": "Bổ ngữ trạng thái: 得+thành ngữ cố định",
+   "f": [
+    "动词/形容词",
+    "得",
+    "固定短语"
+   ],
+   "d": "V/A + 得 + cụm cố định (thành ngữ, quán ngữ): miêu tả sinh động.",
+   "ex": [
+    [
+     "快上课了，他跑得上气不接下气。",
+     "Kuài shàngkè le, tā pǎo de shàngqì bù jiēxià qì.",
+     "Sắp vào học rồi, anh ấy chạy đến thở không ra hơi."
+    ],
+    [
+     "为了准备年夜饭，她累得满头大汗。",
+     "Wèile zhǔnbèi niányèfàn, tā lèi de mǎntóu dà hàn.",
+     "Để chuẩn bị bữa cơm tất niên, cô ấy mệt đến mướt mồ hôi đầy đầu."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Sắp vào học rồi, anh ấy chạy đến thở không ra hơi.”",
+    [
+     "快上课了，他跑得上气不接下气。",
+     "得快上课了，他跑上气不接下气。",
+     "快上课了，他得跑上气不接下气。"
+    ],
+    "Câu đúng là 快上课了，他跑得上气不接下气。. Bổ ngữ trạng thái: 得+thành ngữ cố định: V/A + 得 + cụm cố định (thành ngữ, quán ngữ): miêu tả sinh động."
+   ],
+   "no": 387
+  },
+  {
+   "t": "Câu 有: 有着",
+   "f": [
+    "表示存在、具有：主语",
+    "有",
+    "着",
+    "宾语"
+   ],
+   "d": "主语+有+着+宾语: có (mang sắc thái trang trọng, thường với danh từ trừu tượng).",
+   "ex": [
+    [
+     "尽管是兄弟，但是他们心里有着很深的矛盾。",
+     "Jǐnguǎn shì xiōngdì, dànshì tāmen xīnlǐ yǒuzhe hěn shēn de máodùn.",
+     "Tuy là anh em, nhưng trong lòng họ có mâu thuẫn rất sâu sắc."
+    ],
+    [
+     "两国之间有着长期友好的关系。",
+     "Liǎng guó zhījiān yǒuzhe chángqī yǒuhǎo de guānxi.",
+     "Giữa hai nước có mối quan hệ hữu nghị lâu dài."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Giữa hai nước có mối quan hệ hữu nghị lâu dài.”",
+    [
+     "两国之间有着长期友好的关系。",
+     "有着两国之间长期友好的关系。",
+     "两国之间长期友好的关系有着。"
+    ],
+    "Câu đúng là 两国之间有着长期友好的关系。. Câu 有: 有着: 主语+有+着+宾语: có (mang sắc thái trang trọng, thường với danh từ trừu tượng)."
+   ],
+   "no": 388
+  },
+  {
+   "t": "Câu 有: động từ + 有 (tồn tại)",
+   "f": [
+    "表示附着：主语",
+    "动词",
+    "有",
+    "宾语"
+   ],
+   "d": "Chủ ngữ + động từ + 有 + tân ngữ: diễn tả vật bám/ghi ở nơi nào đó.",
+   "ex": [
+    [
+     "门关着，墙上挂有“暂停营业”的牌子。",
+     "Mén guān zhe, qiángshàng guàyǒu \"Zàntíng yíngyè\"de páizi.",
+     "Cửa đóng, trên tường treo tấm biển \"Tạm ngừng kinh doanh\"."
+    ],
+    [
+     "这本书的第一页写有作者的名字。",
+     "Zhè běn shū de dì yī yè xiě yǒu zuòzhě de míngzi.",
+     "Trang đầu cuốn sách này có ghi tên tác giả."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trang đầu cuốn sách này có ghi tên tác giả.”",
+    [
+     "这本书的第一页写有作者的名字。",
+     "这有本书的第一页写作者的名字。",
+     "这本书有的第一页写作者的名字。"
+    ],
+    "Câu đúng là 这本书的第一页写有作者的名字。. Câu 有: động từ + 有 (tồn tại): Chủ ngữ + động từ + 有 + tân ngữ: diễn tả vật bám/ghi ở nơi nào đó."
+   ],
+   "no": 389
+  },
+  {
+   "t": "Câu 把: 把+tân ngữ+一+động từ",
+   "f": [
+    "主语",
+    "把",
+    "宾语",
+    "一",
+    "动词"
+   ],
+   "d": "Hành động xảy ra chớp nhoáng, kéo theo việc khác ngay sau đó.",
+   "ex": [
+    [
+     "孩子把书包一扔，坐在地上哭了起来。",
+     "Háizi bǎ shūbāo yì rēng, zuòzài dìshàng kū le qǐlai.",
+     "Đứa trẻ vừa ném cặp sách xuống là ngồi xuống đất khóc."
+    ],
+    [
+     "经理把任务一说，员工们就开始干活了。",
+     "Jīnglǐ bǎ rènwu yì shuō, yuángōngmen jiù kāishǐ gànhuó le.",
+     "Giám đốc vừa giao nhiệm vụ xong là nhân viên bắt tay vào làm ngay."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đứa trẻ vừa ném cặp sách xuống là ngồi xuống đất khóc.”",
+    [
+     "孩子把书包一扔，坐在地上哭了起来。",
+     "孩子书包一扔把，坐在地上哭了起来。",
+     "孩子书包把一扔，坐在地上哭了起来。"
+    ],
+    "Câu đúng là 孩子把书包一扔，坐在地上哭了起来。. Câu 把: 把+tân ngữ+一+động từ: Hành động xảy ra chớp nhoáng, kéo theo việc khác ngay sau đó."
+   ],
+   "no": 390
+  },
+  {
+   "t": "Câu 把 với hai tân ngữ",
+   "f": [
+    "主语",
+    "把",
+    "宾语1",
+    "动词",
+    "宾语2"
+   ],
+   "d": "主语+把+宾语1+động từ+宾语2: dùng tiền/thứ gì để làm việc gì, hoặc đưa cho ai.",
+   "ex": [
+    [
+     "他把存款都买车了。",
+     "Tā bǎ cúnkuǎn dōu mǎichē le.",
+     "Anh ấy đã dùng hết tiền tiết kiệm để mua xe."
+    ],
+    [
+     "我把父母给的生活费借朋友了。",
+     "Wǒ bǎ fùmǔ gěi de shēnghuó fèi jiè péngyou le.",
+     "Tôi đem tiền sinh hoạt bố mẹ cho cho bạn mượn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy đã dùng hết tiền tiết kiệm để mua xe.”",
+    [
+     "他把存款都买车了。",
+     "他存款都买车了把。",
+     "把他存款都买车了。"
+    ],
+    "Câu đúng là 他把存款都买车了。. Câu 把 với hai tân ngữ: 主语+把+宾语1+động từ+宾语2: dùng tiền/thứ gì để làm việc gì, hoặc đưa cho ai."
+   ],
+   "no": 391
+  },
+  {
+   "t": "Câu liên động: quan hệ nhân quả, nghịch, điều kiện",
+   "f": [
+    "前后两个动词性词语具有因果 · 转折 · 条件关系"
+   ],
+   "d": "Hai động từ liền nhau nhưng có quan hệ: nguyên nhân – kết quả, đối lập hoặc điều kiện.",
+   "ex": [
+    [
+     "她丈夫生病住院了。",
+     "Tā zhàngfu shēngbìng zhùyuàn le.",
+     "Chồng cô ấy ốm nên nhập viện."
+    ],
+    [
+     "王经理开会忘了带会议资料。",
+     "Wáng jīnglǐ kāihuì wàng le dài huìyì zīliào.",
+     "Giám đốc Vương đi họp mà quên mang tài liệu."
+    ],
+    [
+     "面对快速变化的形势，我们应该尽快制定方案应对风险。",
+     "Miànduì kuàisù biànhuà de xíngshì, wǒmen yīnggāi jǐnkuài zhìdìng fāng'àn yìngduì fēngxiǎn.",
+     "Trước tình hình thay đổi nhanh chóng, chúng ta nên sớm lập phương án để ứng phó rủi ro."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chồng cô ấy ốm nên nhập viện.”",
+    [
+     "她丈夫生病住院了。",
+     "丈夫她生病住院了。",
+     "她丈夫生病了住院。"
+    ],
+    "Câu đúng là 她丈夫生病住院了。. Câu liên động: quan hệ nhân quả, nghịch, điều kiện: Hai động từ liền nhau nhưng có quan hệ: nguyên nhân – kết quả, đối lập hoặc điều kiện."
+   ],
+   "no": 392
+  },
+  {
+   "t": "So sánh: A + tính từ + B + bổ ngữ số lượng",
+   "f": [
+    "A",
+    "形容词",
+    "B",
+    "数量补语"
+   ],
+   "d": "A hơn/kém B bao nhiêu: 高我一头, 重我两公斤.",
+   "ex": [
+    [
+     "他高我一头。",
+     "Tā gāo wǒ yì tóu.",
+     "Anh ấy cao hơn tôi một cái đầu."
+    ],
+    [
+     "姐姐重我两公斤。",
+     "Jiějie zhòng wǒ liǎng gōngjīn.",
+     "Chị nặng hơn tôi hai cân."
+    ],
+    [
+     "哥哥早我两年上学。",
+     "Gēge zǎo wǒ liǎng nián shàngxué.",
+     "Anh trai đi học sớm hơn tôi hai năm."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy cao hơn tôi một cái đầu.”",
+    [
+     "他高我一头。",
+     "他高一头我。",
+     "他我高一头。"
+    ],
+    "Câu đúng là 他高我一头。. So sánh: A + tính từ + B + bổ ngữ số lượng: A hơn/kém B bao nhiêu: 高我一头, 重我两公斤."
+   ],
+   "no": 393
+  },
+  {
+   "t": "Câu bị động: 被/叫/让 + tân ngữ + 给 + động từ",
+   "f": [
+    "主语",
+    "被/叫/让",
+    "宾语",
+    "给",
+    "动词",
+    "其他成分"
+   ],
+   "d": "Thêm 给 trước động từ để nhấn mạnh việc bị tác động (khẩu ngữ).",
+   "ex": [
+    [
+     "我新买的衣服被他给洗坏了。",
+     "Wǒ xīn mǎi de yīfu bèi tā gěi xǐ huài le.",
+     "Bộ quần áo tôi mới mua bị anh ấy giặt hỏng rồi."
+    ],
+    [
+     "她的帽子叫风给吹跑了。",
+     "Tā de màozi jiào fēng gěi chuī pǎo le.",
+     "Chiếc mũ của cô ấy bị gió thổi bay mất."
+    ],
+    [
+     "对不起，这些资料让我给搞乱了。",
+     "Duìbuqǐ, zhèxiē zīliào ràng wǒ gěi gǎoluàn le.",
+     "Xin lỗi, những tài liệu này bị tôi làm lộn xộn rồi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Chiếc mũ của cô ấy bị gió thổi bay mất.”",
+    [
+     "她的帽子叫风给吹跑了。",
+     "她给的帽子叫风吹跑了。",
+     "她的帽子给叫风吹跑了。"
+    ],
+    "Câu đúng là 她的帽子叫风给吹跑了。. Câu bị động: 被/叫/让 + tân ngữ + 给 + động từ: Thêm 给 trước động từ để nhấn mạnh việc bị tác động (khẩu ngữ)."
+   ],
+   "no": 394
+  },
+  {
+   "t": "Câu phức: ……，便……",
+   "f": [
+    "……",
+    "便……"
+   ],
+   "d": "便 = 就: vừa… thì liền… (văn viết, nối tiếp hành động).",
+   "ex": [
+    [
+     "领导还没讲完，他便提前离开了。",
+     "Lǐngdǎo hái méi jiǎngwán, tā biàn tíqián líkāi le.",
+     "Lãnh đạo chưa nói xong, anh ấy đã rời đi trước."
+    ],
+    [
+     "他看我心情不好，便陪我聊了半天。",
+     "Tā kàn wǒ xīnqíng bù hǎo, biàn péi wǒ liáo le bàntiān.",
+     "Thấy tôi tâm trạng không tốt, anh ấy liền ngồi trò chuyện với tôi một lúc lâu."
+    ],
+    [
+     "我写完作业便和朋友一起出去玩儿了。",
+     "Wǒ xiě wán zuòyè biàn hé péngyou yìqǐ chūqù wánr le.",
+     "Tôi làm xong bài tập liền cùng bạn ra ngoài chơi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Lãnh đạo chưa nói xong, anh ấy đã rời đi trước.”",
+    [
+     "领导还没讲完，他便提前离开了。",
+     "领导还没讲完，便他提前离开了。",
+     "领导还没讲完便，他提前离开了。"
+    ],
+    "Câu đúng là 领导还没讲完，他便提前离开了。. Câu phức: ……，便……: 便 = 就: vừa… thì liền… (văn viết, nối tiếp hành động)."
+   ],
+   "no": 395
+  },
+  {
+   "t": "Câu phức: 或是……，或是……",
+   "f": [
+    "或是……",
+    "或是……"
+   ],
+   "d": "Lựa chọn: hoặc là…, hoặc là…",
+   "ex": [
+    [
+     "晚餐我或是吃面条儿，或是喝粥。",
+     "Wǎncān wǒ huòshì chī miàntiáor, huòshì hēzhōu.",
+     "Bữa tối tôi hoặc ăn mì, hoặc ăn cháo."
+    ],
+    [
+     "假期他或是去海边度假，或是去爬山。",
+     "Jiàqī tā huòshì qù hǎibiān dùjià, huòshì qù páshān.",
+     "Kỳ nghỉ anh ấy hoặc đi nghỉ ở biển, hoặc đi leo núi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bữa tối tôi hoặc ăn mì, hoặc ăn cháo.”",
+    [
+     "晚餐我或是吃面条儿，或是喝粥。",
+     "或是晚餐我吃面条儿，或是喝粥。",
+     "晚餐我或是吃或是面条儿，喝粥。"
+    ],
+    "Câu đúng là 晚餐我或是吃面条儿，或是喝粥。. Câu phức: 或是……，或是……: Lựa chọn: hoặc là…, hoặc là…"
+   ],
+   "no": 396
+  },
+  {
+   "t": "Câu phức: 一旦……，就……",
+   "f": [
+    "一旦……",
+    "就……"
+   ],
+   "d": "Giả thiết: một khi…, thì…",
+   "ex": [
+    [
+     "一旦养成坏习惯，就很难改变。",
+     "Yídàn yǎngchéng huài xíguàn, jiù hěn nán gǎibiàn.",
+     "Một khi đã hình thành thói quen xấu thì rất khó thay đổi."
+    ],
+    [
+     "孩子一旦发烧，就赶快送去医院。",
+     "Háizi yídàn fāshāo, jiù gǎnkuài sòngqù yīyuàn.",
+     "Con vừa sốt là phải đưa đến bệnh viện ngay."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Một khi đã hình thành thói quen xấu thì rất khó thay đổi.”",
+    [
+     "一旦养成坏习惯，就很难改变。",
+     "养成坏习惯，就很一旦难改变。",
+     "养成一旦坏习惯，就很难改变。"
+    ],
+    "Câu đúng là 一旦养成坏习惯，就很难改变。. Câu phức: 一旦……，就……: Giả thiết: một khi…, thì…"
+   ],
+   "no": 397
+  },
+  {
+   "t": "Câu phức: 假如……，（就）……",
+   "f": [
+    "假如……",
+    "(就)……"
+   ],
+   "d": "Giả thiết: nếu như…, thì…",
+   "ex": [
+    [
+     "假如他们也同意，我们就按照计划开展工作。",
+     "Jiǎrú tāmen yě tóngyì, wǒmen jiù ànzhào jìhuà kāizhǎn gōngzuò.",
+     "Nếu họ cũng đồng ý, chúng ta sẽ triển khai công việc theo kế hoạch."
+    ],
+    [
+     "假如有一天你当了校长，你会制定什么规则？",
+     "Jiǎrú yǒu yì tiān nǐ dāng le xiàozhǎng, nǐ huì zhìdìng shénme guīzé?",
+     "Nếu một ngày bạn làm hiệu trưởng, bạn sẽ đặt ra quy định gì?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nếu họ cũng đồng ý, chúng ta sẽ triển khai công việc theo kế hoạch.”",
+    [
+     "假如他们也同意，我们就按照计划开展工作。",
+     "假如他们就也同意，我们按照计划开展工作。",
+     "假如就他们也同意，我们按照计划开展工作。"
+    ],
+    "Câu đúng là 假如他们也同意，我们就按照计划开展工作。. Câu phức: 假如……，（就）……: Giả thiết: nếu như…, thì…"
+   ],
+   "no": 398
+  },
+  {
+   "t": "Câu phức: 万一……，（就）……",
+   "f": [
+    "万一……",
+    "(就)……"
+   ],
+   "d": "Giả thiết về điều không mong muốn, xác suất thấp: lỡ như…",
+   "ex": [
+    [
+     "万一他不配合，我们就要想其他办法。",
+     "Wànyī tā bú pèihé, wǒmen jiù yào xiǎng qítā bànfǎ.",
+     "Lỡ như anh ấy không hợp tác, chúng ta phải nghĩ cách khác."
+    ],
+    [
+     "万一失败了，你考虑过后果吗？",
+     "Wànyī shībài le, nǐ kǎolǜ guo hòuguǒ ma?",
+     "Lỡ như thất bại, bạn đã nghĩ đến hậu quả chưa?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Lỡ như thất bại, bạn đã nghĩ đến hậu quả chưa?”",
+    [
+     "万一失败了，你考虑过后果吗？",
+     "失败了，你考虑过万一后果吗？",
+     "失败了，万一你考虑过后果吗？"
+    ],
+    "Câu đúng là 万一失败了，你考虑过后果吗？. Câu phức: 万一……，（就）……: Giả thiết về điều không mong muốn, xác suất thấp: lỡ như…"
+   ],
+   "no": 399
+  },
+  {
+   "t": "Câu phức: ……，要不然/不然……",
+   "f": [
+    "……",
+    "要不然/不然……"
+   ],
+   "d": "Giả thiết ngược: nếu không thì…",
+   "ex": [
+    [
+     "公司需要敢想敢干的年轻人，要不然就很难有发展。",
+     "Gōngsī xūyào gǎnxiǎng gǎn gàn de niánqīng rén, yào bùrán jiù hěn nán yǒu fāzhǎn.",
+     "Công ty cần những người trẻ dám nghĩ dám làm, nếu không thì rất khó phát triển."
+    ],
+    [
+     "还好我反应快，不然孩子就摔倒了。",
+     "Háihǎo wǒ fǎnyìng kuài, bùrán háizi jiù shuāidǎo le.",
+     "May mà tôi phản ứng nhanh, không thì đứa bé đã ngã rồi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “May mà tôi phản ứng nhanh, không thì đứa bé đã ngã rồi.”",
+    [
+     "还好我反应快，不然孩子就摔倒了。",
+     "还好我反应快，孩子就摔倒了不然。",
+     "还好不然我反应快，孩子就摔倒了。"
+    ],
+    "Câu đúng là 还好我反应快，不然孩子就摔倒了。. Câu phức: ……，要不然/不然……: Giả thiết ngược: nếu không thì…"
+   ],
+   "no": 400
+  },
+  {
+   "t": "Câu phức: ……，因而……",
+   "f": [
+    "……",
+    "因而……"
+   ],
+   "d": "Nhân quả: …, vì vậy / cho nên… (văn viết).",
+   "ex": [
+    [
+     "她上课坚持认真听讲，因而成绩始终非常优秀。",
+     "Tā shàngkè jiānchí rènzhēn tīng jiǎng, yīn'ér chéngjì shǐzhōng fēicháng yōuxiù.",
+     "Cô ấy kiên trì nghe giảng chăm chỉ, vì vậy thành tích luôn rất xuất sắc."
+    ],
+    [
+     "我和他认识很多年了，因而很了解他的性格。",
+     "Wǒ hé tā rènshi hěn duō nián le, yīn'ér hěn liǎojiě tā de xìnggé.",
+     "Tôi và anh ấy quen nhau nhiều năm, nên rất hiểu tính cách anh ấy."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Tôi và anh ấy quen nhau nhiều năm, nên rất hiểu tính cách anh ấy.”",
+    [
+     "我和他认识很多年了，因而很了解他的性格。",
+     "我和他认识因而很多年了，很了解他的性格。",
+     "我因而和他认识很多年了，很了解他的性格。"
+    ],
+    "Câu đúng là 我和他认识很多年了，因而很了解他的性格。. Câu phức: ……，因而……: Nhân quả: …, vì vậy / cho nên… (văn viết)."
+   ],
+   "no": 401
+  },
+  {
+   "t": "Câu phức: ……，可见……",
+   "f": [
+    "……",
+    "可见……"
+   ],
+   "d": "Rút ra kết luận từ sự việc: …, có thể thấy…",
+   "ex": [
+    [
+     "这个项目完成得如此顺利，可见团队的合作非常有效。",
+     "Zhège xiàngmù wánchéng de rúcǐ shùnlì, kějiàn tuánduì de hézuò fēicháng yǒuxiào.",
+     "Dự án hoàn thành thuận lợi như vậy, có thể thấy sự hợp tác của nhóm rất hiệu quả."
+    ],
+    [
+     "他每天都在图书馆学习，可见他对考试非常重视。",
+     "Tā měitiān dōu zài túshūguǎn xuéxí, kějiàn tā duì kǎoshì fēicháng zhòngshì.",
+     "Ngày nào anh ấy cũng học ở thư viện, có thể thấy anh ấy rất coi trọng kỳ thi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Ngày nào anh ấy cũng học ở thư viện, có thể thấy anh ấy rất coi trọng kỳ thi.”",
+    [
+     "他每天都在图书馆学习，可见他对考试非常重视。",
+     "他每天都在可见图书馆学习，他对考试非常重视。",
+     "他每天都在图书馆学习，他对考试可见非常重视。"
+    ],
+    "Câu đúng là 他每天都在图书馆学习，可见他对考试非常重视。. Câu phức: ……，可见……: Rút ra kết luận từ sự việc: …, có thể thấy…"
+   ],
+   "no": 402
+  },
+  {
+   "t": "Câu phức: 哪怕……，也……",
+   "f": [
+    "哪怕……",
+    "也……"
+   ],
+   "d": "Nhượng bộ: dù cho…, cũng…",
+   "ex": [
+    [
+     "哪怕时间再紧张，也要按时完成任务。",
+     "Nǎpà shíjiān zài jǐnzhāng, yě yào ànshí wánchéng rènwu.",
+     "Dù thời gian có gấp đến đâu cũng phải hoàn thành nhiệm vụ đúng hạn."
+    ],
+    [
+     "哪怕租金继续提高，也仍然有很多人愿意住在这里。",
+     "Nǎpà zūjīn jìxù tígāo, yě réngrán yǒu hěn duō rén yuànyì zhù zài zhèlǐ.",
+     "Dù tiền thuê nhà tiếp tục tăng, vẫn có rất nhiều người sẵn lòng sống ở đây."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Dù thời gian có gấp đến đâu cũng phải hoàn thành nhiệm vụ đúng hạn.”",
+    [
+     "哪怕时间再紧张，也要按时完成任务。",
+     "时间再紧张，也要哪怕按时完成任务。",
+     "时间再紧张，也哪怕要按时完成任务。"
+    ],
+    "Câu đúng là 哪怕时间再紧张，也要按时完成任务。. Câu phức: 哪怕……，也……: Nhượng bộ: dù cho…, cũng…"
+   ],
+   "no": 403
+  },
+  {
+   "t": "Câu phức: 不但不/不但没有……，反而……",
+   "f": [
+    "不但不/不但没有……",
+    "反而……"
+   ],
+   "d": "Tăng tiến ngược kỳ vọng: không những không… mà trái lại còn…",
+   "ex": [
+    [
+     "他不但不改正错误，反而继续犯更大的错误。",
+     "Tā búdàn bù gǎizhèng cuòwù, fǎn'ér jìxù fàn gèng dà de cuòwù.",
+     "Anh ấy không những không sửa lỗi, mà còn tiếp tục phạm lỗi lớn hơn."
+    ],
+    [
+     "你这样做不但没有解决问题，反而增加了新问题。",
+     "Nǐ zhèyàng zuò búdàn méiyǒu jiějué wèntí, fǎn'ér zēngjiā le xīn wèntí.",
+     "Bạn làm thế không những không giải quyết được vấn đề mà còn làm nảy sinh vấn đề mới."
+    ],
+    [
+     "火不但没有灭，反而越来越大了。",
+     "Huǒ búdàn méiyǒu miè, fǎn'ér yuè lái yuè dà le.",
+     "Lửa không những không tắt mà còn ngày càng lớn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Lửa không những không tắt mà còn ngày càng lớn.”",
+    [
+     "火不但没有灭，反而越来越大了。",
+     "火反而不但没有灭，越来越大了。",
+     "火不但没有灭反而，越来越大了。"
+    ],
+    "Câu đúng là 火不但没有灭，反而越来越大了。. Câu phức: 不但不/不但没有……，反而……: Tăng tiến ngược kỳ vọng: không những không… mà trái lại còn…"
+   ],
+   "no": 404
+  },
+  {
+   "t": "Câu phức: 不是……，还/还是……",
+   "f": [
+    "不是……",
+    "还/还是……"
+   ],
+   "d": "Không chỉ… mà còn phải…",
+   "ex": [
+    [
+     "不是光有目标就可以，还要行动起来。",
+     "Bú shì guāng yǒu mùbiāo jiù kěyǐ, háiyào xíngdòng qǐlai.",
+     "Không phải chỉ có mục tiêu là được, còn phải bắt tay vào hành động."
+    ],
+    [
+     "这个问题不是我一个人就能解决的，还是需要大家积极配合。",
+     "Zhège wèntí bú shì wǒ yí gè rén jiù néng jiějué de, háishi xūyào dàjiā jījí pèihé.",
+     "Vấn đề này không phải một mình tôi giải quyết được, vẫn cần mọi người tích cực phối hợp."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Không phải chỉ có mục tiêu là được, còn phải bắt tay vào hành động.”",
+    [
+     "不是光有目标就可以，还要行动起来。",
+     "光有不是目标就可以，还要行动起来。",
+     "不是光有目标就还要可以，行动起来。"
+    ],
+    "Câu đúng là 不是光有目标就可以，还要行动起来。. Câu phức: 不是……，还/还是……: Không chỉ… mà còn phải…"
+   ],
+   "no": 405
+  },
+  {
+   "t": "Câu phức: ……，为的是……",
+   "f": [
+    "……",
+    "为的是……"
+   ],
+   "d": "Mục đích: …, là để…",
+   "ex": [
+    [
+     "他每天早起锻炼，为的是保持健康。",
+     "Tā měitiān zǎoqǐ duànliàn, wèi de shì bǎochí jiànkāng.",
+     "Anh ấy sáng nào cũng dậy sớm tập thể dục, là để giữ gìn sức khỏe."
+    ],
+    [
+     "她每天都练习中文，为的是将来能够来中国留学。",
+     "Tā měitiān dōu liànxí Zhōngwén, wèi de shì jiānglái nénggòu lái Zhōngguó liúxué.",
+     "Cô ấy ngày nào cũng luyện tiếng Trung, là để sau này có thể sang Trung Quốc du học."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy sáng nào cũng dậy sớm tập thể dục, là để giữ gìn sức khỏe.”",
+    [
+     "他每天早起锻炼，为的是保持健康。",
+     "他每天早起锻炼，保持为的是健康。",
+     "他每天早起锻炼，保持健康为的是。"
+    ],
+    "Câu đúng là 他每天早起锻炼，为的是保持健康。. Câu phức: ……，为的是……: Mục đích: …, là để…"
+   ],
+   "no": 406
+  },
+  {
+   "t": "Câu rút gọn: 没有……就没有……",
+   "f": [
+    "没有……就没有……"
+   ],
+   "d": "Không có… thì không có… (điều kiện cần).",
+   "ex": [
+    [
+     "没有老师的努力付出就没有我们今天的成绩。",
+     "Méiyǒu lǎoshī de nǔlì fùchū jiù méiyǒu wǒmen jīntiān de chéngjì.",
+     "Không có sự nỗ lực của thầy cô thì không có thành tích của chúng em hôm nay."
+    ],
+    [
+     "没有汗水就没有收获。",
+     "Méiyǒu hànshuǐ jiù méiyǒu shōuhuò.",
+     "Không có mồ hôi thì không có thu hoạch."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Không có mồ hôi thì không có thu hoạch.”",
+    [
+     "没有汗水就没有收获。",
+     "没有汗水就收获没有。",
+     "没有没有汗水就收获。"
+    ],
+    "Câu đúng là 没有汗水就没有收获。. Câu rút gọn: 没有……就没有……: Không có… thì không có… (điều kiện cần)."
+   ],
+   "no": 407
+  },
+  {
+   "t": "Câu rút gọn: 不……不……",
+   "f": [
+    "不……不……"
+   ],
+   "d": "Không… thì không… (điều kiện – kết quả).",
+   "ex": [
+    [
+     "不尝不知道，这种水果的味道果然很独特。",
+     "Bù cháng bù zhīdào, zhè zhǒng shuǐguǒ de wèidao guǒrán hěn dútè.",
+     "Không nếm thì không biết, vị của loại trái cây này quả nhiên rất đặc biệt."
+    ],
+    [
+     "毛病虽然不大，但还是应该修理一下，不修不安全。",
+     "Máobìng suīrán bú dà, dàn háishi yīnggāi xiūlǐ yíxià, bù xiū bù ānquán.",
+     "Bệnh tuy không nặng nhưng vẫn nên sửa chữa, không sửa thì không an toàn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Không nếm thì không biết, vị của loại trái cây này quả nhiên rất đặc biệt.”",
+    [
+     "不尝不知道，这种水果的味道果然很独特。",
+     "不知道，不尝这种水果的味道果然很独特。",
+     "不知道不尝，这种水果的味道果然很独特。"
+    ],
+    "Câu đúng là 不尝不知道，这种水果的味道果然很独特。. Câu rút gọn: 不……不……: Không… thì không… (điều kiện – kết quả)."
+   ],
+   "no": 408
+  },
+  {
+   "t": "Câu rút gọn: 再……也……",
+   "f": [
+    "再……也……"
+   ],
+   "d": "Dù… đến đâu cũng…",
+   "ex": [
+    [
+     "这首歌再听多少遍也不会烦。",
+     "Zhè shǒu gē zài tīng duōshao biàn yě bú huì fán.",
+     "Bài hát này nghe bao nhiêu lần cũng không chán."
+    ],
+    [
+     "困难再大也要坚持下去。",
+     "Kùnnan zài dà yě yào jiānchí xiàqù.",
+     "Khó khăn lớn đến đâu cũng phải kiên trì đến cùng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Khó khăn lớn đến đâu cũng phải kiên trì đến cùng.”",
+    [
+     "困难再大也要坚持下去。",
+     "困难大也再要坚持下去。",
+     "困难大也要再坚持下去。"
+    ],
+    "Câu đúng là 困难再大也要坚持下去。. Câu rút gọn: 再……也……: Dù… đến đâu cũng…"
+   ],
+   "no": 409
+  }
+ ],
+ "6": [
+  {
+   "t": "Tiền tố: 超—, 多—, 反—, 无—, 亚—, 准—",
+   "f": [
+    "超— · 多— · 反— · 无— · 亚— · 准—"
+   ],
+   "d": "超 (siêu, vượt), 多 (đa), 反 (phản), 无 (vô), 亚 (á, phó), 准 (chuẩn, gần như): 超水平, 反作用, 亚中心.",
+   "ex": [
+    [
+     "没想到他竟然超水平发挥，最终赢得了这场比赛。",
+     "Méi xiǎng dào tā jìngrán chāo shuǐpíng fāhuī, zuìzhōng yíngdé le zhè chǎng bǐsài.",
+     "Không ngờ anh ấy lại thi đấu vượt trình độ, cuối cùng giành chiến thắng trong trận này."
+    ],
+    [
+     "父母过分关注孩子的一举一动，会对孩子的成长起到反作用。",
+     "Fùmǔ guòfèn guānzhù háizi de yì jǔ yí dòng, huì duì háizi de chéngzhǎng qǐdào fǎn zuòyòng.",
+     "Cha mẹ quá quan tâm đến từng cử chỉ của con sẽ gây tác dụng ngược cho sự trưởng thành của trẻ."
+    ],
+    [
+     "新开发的商业区已经成为了城市亚中心，发展潜力巨大。",
+     "Xīn kāifā de shāngyè qū yǐjīng chéngwéi le chéngshì yà zhōngxīn, fāzhǎn qiánlì jùdà.",
+     "Khu thương mại mới phát triển đã trở thành phó trung tâm của thành phố, tiềm năng phát triển rất lớn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Không ngờ anh ấy lại thi đấu vượt trình độ, cuối cùng giành chiến thắng trong trận này.”",
+    [
+     "没想到他竟然超水平发挥，最终赢得了这场比赛。",
+     "没想到他竟然发挥，最终超水平赢得了这场比赛。",
+     "超水平没想到他竟然发挥，最终赢得了这场比赛。"
+    ],
+    "Câu đúng là 没想到他竟然超水平发挥，最终赢得了这场比赛。. Tiền tố: 超—, 多—, 反—, 无—, 亚—, 准—: 超 (siêu, vượt), 多 (đa), 反 (phản), 无 (vô), 亚 (á, phó), 准 (chuẩn, gần như): 超水平, 反作用, 亚中心."
+   ],
+   "no": 410
+  },
+  {
+   "t": "Hậu tố: —化, —式, —型, —性",
+   "f": [
+    "—化 · —式 · —型 · —性"
+   ],
+   "d": "化 (hóa), 式 (kiểu), 型 (loại), 性 (tính): 数字化, 观赏型, 便捷性.",
+   "ex": [
+    [
+     "随着科技的发展，人们迎来了数字化时代。",
+     "Suízhe kējì de fāzhǎn, rénmen yínglái le shùzìhuà shídài.",
+     "Cùng với sự phát triển của khoa học kỹ thuật, con người đã bước vào thời đại số hóa."
+    ],
+    [
+     "这种鱼是观赏型的，很多人把它们当做宠物。",
+     "Zhè zhǒng yú shì guānshǎng xíng de, hěn duō rén bǎ tāmen dàngzuò chǒngwù.",
+     "Loài cá này thuộc loại cá cảnh, nhiều người nuôi chúng như thú cưng."
+    ],
+    [
+     "这款产品具备很好的便捷性，使用十分方便。",
+     "Zhè kuǎn chǎnpǐn jùbèi hěn hǎo de biànjié xìng, shǐyòng shífēn fāngbiàn.",
+     "Sản phẩm này có tính tiện lợi rất tốt, dùng rất dễ."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cùng với sự phát triển của khoa học kỹ thuật, con người đã bước vào thời đại số hóa.”",
+    [
+     "随着科技的发展，人们迎来了数字化时代。",
+     "随着科技的数字化发展，人们迎来了时代。",
+     "随着科技的发展，数字化人们迎来了时代。"
+    ],
+    "Câu đúng là 随着科技的发展，人们迎来了数字化时代。. Hậu tố: —化, —式, —型, —性: 化 (hóa), 式 (kiểu), 型 (loại), 性 (tính): 数字化, 观赏型, 便捷性."
+   ],
+   "no": 411
+  },
+  {
+   "t": "Đại từ 人家",
+   "f": [
+    "人家"
+   ],
+   "d": "人家: người ta (người khác, hoặc chỉ chính mình khi làm nũng/trách nhẹ).",
+   "ex": [
+    [
+     "这是人家的东西，咱们不能随便拿。",
+     "Zhè shì rénjia de dōngxi, zánmen bù néng suíbiàn ná.",
+     "Đây là đồ của người ta, chúng ta không được tùy tiện lấy."
+    ],
+    [
+     "今天多亏了老张来帮忙，我们得好好感谢人家。",
+     "Jīntiān duōkuī le Lǎo Zhāng lái bāngmáng, wǒmen děi hǎohǎo gǎnxiè rénjia.",
+     "Hôm nay may nhờ có lão Trương đến giúp, chúng ta phải cảm ơn anh ấy thật tử tế."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đây là đồ của người ta, chúng ta không được tùy tiện lấy.”",
+    [
+     "这是人家的东西，咱们不能随便拿。",
+     "这是的东西，咱们不能人家随便拿。",
+     "这是的东西人家，咱们不能随便拿。"
+    ],
+    "Câu đúng là 这是人家的东西，咱们不能随便拿。. Đại từ 人家: 人家: người ta (người khác, hoặc chỉ chính mình khi làm nũng/trách nhẹ)."
+   ],
+   "no": 412
+  },
+  {
+   "t": "Lượng từ chuyên dụng: 串, 滴, 枝, 扇, 卷",
+   "f": [
+    "串 · 滴 · 枝 · 扇 · 卷 · 卷"
+   ],
+   "d": "串: chuỗi; 滴: giọt; 枝: cành, bông; 扇: cánh (cửa); 卷: cuộn / quyển.",
+   "ex": [
+    [
+     "这串项链是丈夫送给我的订婚礼物。",
+     "Zhè chuàn xiàngliàn shì zhàngfu sònggěi wǒ de dìnghūn lǐwù.",
+     "Chuỗi vòng cổ này là món quà đính hôn chồng tôi tặng."
+    ],
+    [
+     "下班回家的路上，妈妈买了几枝玫瑰花。",
+     "Xiàbān huíjiā de lùshang, māma mǎi le jǐ zhī méigui huā.",
+     "Trên đường tan làm về nhà, mẹ mua mấy bông hoa hồng."
+    ],
+    [
+     "你把桌子上那卷胶带递给我一下。",
+     "Nǐ bǎ zhuōzi shàng nà juǎn jiāodài dìgěi wǒ yíxià.",
+     "Bạn đưa tôi cuộn băng dính trên bàn một chút."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bạn đưa tôi cuộn băng dính trên bàn một chút.”",
+    [
+     "你把桌子上那卷胶带递给我一下。",
+     "你把那卷桌子上胶带递给我一下。",
+     "你把桌子上胶带递给我那卷一下。"
+    ],
+    "Câu đúng là 你把桌子上那卷胶带递给我一下。. Lượng từ chuyên dụng: 串, 滴, 枝, 扇, 卷: 串: chuỗi; 滴: giọt; 枝: cành, bông; 扇: cánh (cửa); 卷: cuộn / quyển."
+   ],
+   "no": 413
+  },
+  {
+   "t": "Động lượng từ 番",
+   "f": [
+    "番"
+   ],
+   "d": "一番: một phen, một hồi (hành động tốn công sức, thời gian).",
+   "ex": [
+    [
+     "经过一番激烈的争论，我们最终达成了一致。",
+     "Jīngguò yì fān jīliè de zhēnglùn, wǒmen zuìzhōng dáchéng le yízhì.",
+     "Sau một phen tranh luận gay gắt, cuối cùng chúng tôi đã đạt được nhất trí."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Sau một phen tranh luận gay gắt, cuối cùng chúng tôi đã đạt được nhất trí.”",
+    [
+     "经过一番激烈的争论，我们最终达成了一致。",
+     "经过激烈的争论，我们最终一番达成了一致。",
+     "经过激烈的一番争论，我们最终达成了一致。"
+    ],
+    "Câu đúng là 经过一番激烈的争论，我们最终达成了一致。. Động lượng từ 番: 一番: một phen, một hồi (hành động tốn công sức, thời gian)."
+   ],
+   "no": 414
+  },
+  {
+   "t": "Phó từ mức độ: 特, 异常, 较为",
+   "f": [
+    "特 · 异常 · 较为"
+   ],
+   "d": "特: rất (khẩu ngữ); 异常: khác thường, vô cùng; 较为: tương đối (trang trọng).",
+   "ex": [
+    [
+     "听说我获得了奖学金，同学们都特羡慕。",
+     "Tīngshuō wǒ huòdé le jiǎngxuéjīn, tóngxuémen dōu tè xiànmù.",
+     "Nghe nói tôi nhận được học bổng, các bạn đều rất ngưỡng mộ."
+    ],
+    [
+     "改进后的仪器操作异常便捷。",
+     "Gǎijìn hòu de yíqì cāozuò yìcháng biànjié.",
+     "Dụng cụ sau khi cải tiến thao tác cực kỳ thuận tiện."
+    ],
+    [
+     "这本小说较为客观地反映了当时的社会现实。",
+     "Zhè běn xiǎoshuō jiàowéi kèguān de fǎnyìng le dāngshí de shèhuì xiànshí.",
+     "Cuốn tiểu thuyết này phản ánh hiện thực xã hội thời đó một cách tương đối khách quan."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Dụng cụ sau khi cải tiến thao tác cực kỳ thuận tiện.”",
+    [
+     "改进后的仪器操作异常便捷。",
+     "改进后的仪器操作便捷异常。",
+     "改进后异常的仪器操作便捷。"
+    ],
+    "Câu đúng là 改进后的仪器操作异常便捷。. Phó từ mức độ: 特, 异常, 较为: 特: rất (khẩu ngữ); 异常: khác thường, vô cùng; 较为: tương đối (trang trọng)."
+   ],
+   "no": 415
+  },
+  {
+   "t": "Phó từ phạm vi: 净, 一同, 大都",
+   "f": [
+    "净 · 一同 · 大都"
+   ],
+   "d": "净: toàn, chỉ toàn; 一同: cùng nhau; 大都: phần lớn.",
+   "ex": [
+    [
+     "我们净忙着说话，甚至忘了给客人倒茶。",
+     "Wǒmen jìng máng zhe shuōhuà, shènzhì wàng le gěi kèrén dào chá.",
+     "Chúng tôi cứ mải nói chuyện, thậm chí quên rót trà cho khách."
+    ],
+    [
+     "我明天在大厅等你，咱们一同出发。",
+     "Wǒ míngtiān zài dàtīng děng nǐ, zánmen yìtóng chūfā.",
+     "Ngày mai tôi chờ bạn ở sảnh, chúng ta cùng xuất phát."
+    ],
+    [
+     "公园里散步的老年人大都是附近的居民。",
+     "Gōngyuán lǐ sànbù de lǎonián rén dàdū shì fùjìn de jūmín.",
+     "Những người già đi dạo trong công viên phần lớn là cư dân quanh đó."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Ngày mai tôi chờ bạn ở sảnh, chúng ta cùng xuất phát.”",
+    [
+     "我明天在大厅等你，咱们一同出发。",
+     "我明天在大厅等你，一同咱们出发。",
+     "我明天在大厅等你一同，咱们出发。"
+    ],
+    "Câu đúng là 我明天在大厅等你，咱们一同出发。. Phó từ phạm vi: 净, 一同, 大都: 净: toàn, chỉ toàn; 一同: cùng nhau; 大都: phần lớn."
+   ],
+   "no": 416
+  },
+  {
+   "t": "Phó từ thời gian: 一时, 不时, 仍旧, 依旧, 一向",
+   "f": [
+    "一时 · 不时 · 仍旧 · 依旧 · 一向"
+   ],
+   "d": "一时: nhất thời; 不时: thỉnh thoảng; 仍旧/依旧: vẫn như cũ; 一向: từ trước đến nay.",
+   "ex": [
+    [
+     "他一时紧张，忘记要说什么了。",
+     "Tā yìshí jǐnzhāng, wàngjì yào shuō shénme le.",
+     "Anh ấy nhất thời căng thẳng, quên mất mình định nói gì."
+    ],
+    [
+     "她不时看看手机，等待着朋友的消息。",
+     "Tā bùshí kànkan shǒujī, děngdài zhe péngyou de xiāoxi.",
+     "Cô ấy thỉnh thoảng lại xem điện thoại, chờ tin của bạn."
+    ],
+    [
+     "实验失败了，但他们没有放弃，仍旧坚持干下去。",
+     "Shíyàn shībài le, dàn tāmen méiyǒu fàngqì, réngjiù jiānchí gàn xiàqù.",
+     "Thí nghiệm thất bại, nhưng họ không bỏ cuộc, vẫn kiên trì làm tiếp."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy nhất thời căng thẳng, quên mất mình định nói gì.”",
+    [
+     "他一时紧张，忘记要说什么了。",
+     "他紧张一时，忘记要说什么了。",
+     "他紧张，一时忘记要说什么了。"
+    ],
+    "Câu đúng là 他一时紧张，忘记要说什么了。. Phó từ thời gian: 一时, 不时, 仍旧, 依旧, 一向: 一时: nhất thời; 不时: thỉnh thoảng; 仍旧/依旧: vẫn như cũ; 一向: từ trước đến nay."
+   ],
+   "no": 417
+  },
+  {
+   "t": "Phó từ tần suất: 一再, 再三",
+   "f": [
+    "一再 · 再三"
+   ],
+   "d": "一再/再三: nhiều lần, lặp đi lặp lại.",
+   "ex": [
+    [
+     "出发前老师一再提醒大家带上护照，可我还是忘了。",
+     "Chūfā qián lǎoshī yízài tíxǐng dàjiā dàishàng hùzhào, kě wǒ háishi wàng le.",
+     "Trước khi xuất phát, cô giáo nhiều lần nhắc mọi người mang hộ chiếu, vậy mà tôi vẫn quên."
+    ],
+    [
+     "他再三考虑要不要放弃工作的机会。",
+     "Tā zàisān kǎolǜ yàobù yào fàngqì gōngzuò de jīhuì.",
+     "Anh ấy cân nhắc đi cân nhắc lại có nên bỏ cơ hội công việc đó không."
+    ],
+    [
+     "小张再三向领导解释他上班迟到的原因。",
+     "Xiǎo Zhāng zàisān xiàng lǐngdǎo jiěshì tā shàngbān chídào de yuányīn.",
+     "Tiểu Trương nhiều lần giải thích với lãnh đạo lý do mình đi làm muộn."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy cân nhắc đi cân nhắc lại có nên bỏ cơ hội công việc đó không.”",
+    [
+     "他再三考虑要不要放弃工作的机会。",
+     "他考虑要不要再三放弃工作的机会。",
+     "再三他考虑要不要放弃工作的机会。"
+    ],
+    "Câu đúng là 他再三考虑要不要放弃工作的机会。. Phó từ tần suất: 一再, 再三: 一再/再三: nhiều lần, lặp đi lặp lại."
+   ],
+   "no": 418
+  },
+  {
+   "t": "Phó từ cách thức: 不禁, 赶忙, 特地, 特意, 偷偷",
+   "f": [
+    "不禁 · 赶忙 · 特地 · 特意 · 偷偷"
+   ],
+   "d": "不禁: không kìm được; 赶忙: vội vàng; 特地/特意: đặc biệt, cố ý; 偷偷: lén lút.",
+   "ex": [
+    [
+     "听到这可怕的消息，我的心不禁凉了。",
+     "Tīngdào zhè kěpà de xiāoxi, wǒ de xīn bùjīn liáng le.",
+     "Nghe tin đáng sợ này, lòng tôi không khỏi lạnh đi."
+    ],
+    [
+     "上课铃一响，学生们就赶忙跑回了教室。",
+     "Shàngkè líng yì xiǎng, xuéshengmen jiù gǎnmáng pǎo huí le jiàoshì.",
+     "Chuông vào học vừa reo, học sinh vội vàng chạy về lớp."
+    ],
+    [
+     "回国当天，朋友特地开车把我送到了机场。",
+     "Huíguó dàngtiān, péngyou tèdì kāichē bǎ wǒ sòngdào le jīchǎng.",
+     "Hôm về nước, bạn đặc biệt lái xe đưa tôi ra sân bay."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nghe tin đáng sợ này, lòng tôi không khỏi lạnh đi.”",
+    [
+     "听到这可怕的消息，我的心不禁凉了。",
+     "听到这可怕的消息，不禁我的心凉了。",
+     "听到这可怕的不禁消息，我的心凉了。"
+    ],
+    "Câu đúng là 听到这可怕的消息，我的心不禁凉了。. Phó từ cách thức: 不禁, 赶忙, 特地, 特意, 偷偷: 不禁: không kìm được; 赶忙: vội vàng; 特地/特意: đặc biệt, cố ý; 偷偷: lén lút."
+   ],
+   "no": 419
+  },
+  {
+   "t": "Phó từ phủ định 未必",
+   "f": [
+    "未必"
+   ],
+   "d": "未必: chưa chắc, không hẳn.",
+   "ex": [
+    [
+     "她最近工作很忙，未必有时间回老家。",
+     "Tā zuìjìn gōngzuò hěn máng, wèibì yǒu shíjiān huí lǎojiā.",
+     "Dạo này cô ấy rất bận, chưa chắc có thời gian về quê."
+    ],
+    [
+     "有钱就一定会幸福吗？那也未必。",
+     "Yǒuqián jiù yídìng huì xìngfú ma? Nà yě wèibì.",
+     "Có tiền thì nhất định hạnh phúc ư? Cũng chưa chắc."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Có tiền thì nhất định hạnh phúc ư? Cũng chưa chắc.”",
+    [
+     "有钱就一定会幸福吗？那也未必。",
+     "有钱就一定会幸福吗？那未必也。",
+     "有钱就一定会未必幸福吗？那也。"
+    ],
+    "Câu đúng là 有钱就一定会幸福吗？那也未必。. Phó từ phủ định 未必: 未必: chưa chắc, không hẳn."
+   ],
+   "no": 420
+  },
+  {
+   "t": "Phó từ ngữ khí: 恰好, 倒是, 干脆, 明明, 总算",
+   "f": [
+    "恰好 · 倒是 · 干脆 · 明明 · 总算"
+   ],
+   "d": "恰好: vừa đúng lúc; 倒是: lại là, thì có (đối lập nhẹ); 干脆: dứt khoát, thà rằng; 明明: rõ ràng là; 总算: cuối cùng cũng.",
+   "ex": [
+    [
+     "婚礼那天恰好是新娘的生日。",
+     "Hūnlǐ nà tiān qiàhǎo shì xīnniáng de shēngrì.",
+     "Ngày cưới đúng vào sinh nhật cô dâu."
+    ],
+    [
+     "你计划得倒是很好，可是你能做到吗？",
+     "Nǐ jìhuà de dàoshì hěn hǎo, kěshì nǐ néng zuòdào ma?",
+     "Kế hoạch của bạn thì tốt thật, nhưng bạn làm được không?"
+    ],
+    [
+     "既然双方不愿意合作，干脆就不要浪费时间再谈了。",
+     "Jìrán shuāngfāng bú yuànyì hézuò, gāncuì jiù búyào làngfèi shíjiān zài tán le.",
+     "Đã hai bên không muốn hợp tác thì dứt khoát đừng phí thời gian bàn nữa."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Ngày cưới đúng vào sinh nhật cô dâu.”",
+    [
+     "婚礼那天恰好是新娘的生日。",
+     "恰好婚礼那天是新娘的生日。",
+     "婚礼那天是新娘的生日恰好。"
+    ],
+    "Câu đúng là 婚礼那天恰好是新娘的生日。. Phó từ ngữ khí: 恰好, 倒是, 干脆, 明明, 总算: 恰好: vừa đúng lúc; 倒是: lại là, thì có (đối lập nhẹ); 干脆: dứt khoát, thà rằng; 明明: rõ ràng là; 总算: cuối cùng cũng."
+   ],
+   "no": 421
+  },
+  {
+   "t": "Giới từ 于",
+   "f": [
+    "于"
+   ],
+   "d": "于: ở, vào lúc, tại (văn viết).",
+   "ex": [
+    [
+     "这所学校成立于1950年。",
+     "Zhè suǒ xuéxiào chénglì yú 1950 nián.",
+     "Trường này thành lập năm 1950."
+    ],
+    [
+     "他已于上月离京。",
+     "Tā yǐyú shàngyuè líjīng.",
+     "Anh ấy đã rời Bắc Kinh vào tháng trước."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy đã rời Bắc Kinh vào tháng trước.”",
+    [
+     "他已于上月离京。",
+     "他上月已于离京。",
+     "他上月离京已于。"
+    ],
+    "Câu đúng là 他已于上月离京。. Giới từ 于: 于: ở, vào lúc, tại (văn viết)."
+   ],
+   "no": 422
+  },
+  {
+   "t": "Giới từ 至于",
+   "f": [
+    "至于"
+   ],
+   "d": "至于: còn về, đến như (chuyển sang chủ đề liên quan).",
+   "ex": [
+    [
+     "刚来中国时，我既听不懂也说不清楚，至于写作和阅读，就更不行了。",
+     "Gāng lái Zhōngguó shí, wǒ jì tīngbù dǒng yě shuōbù qīngchu, zhìyú xiězuò hé yuèdú, jiù gèng bùxíng le.",
+     "Mới đến Trung Quốc, tôi nghe không hiểu cũng nói không rõ, còn về viết và đọc thì càng không được."
+    ],
+    [
+     "新产品已经开始生产了，至于销售时间和价格，现在还不能确定。",
+     "Xīn chǎnpǐn yǐjīng kāishǐ shēngchǎn le, zhìyú xiāoshòu shíjiān hé jiàgé, xiànzài hái bù néng quèdìng.",
+     "Sản phẩm mới đã bắt đầu sản xuất, còn về thời gian bán và giá thì hiện chưa thể xác định."
+    ]
+   ],
+   "q": [
+    "Ví dụ “刚来中国时，我既听不懂也说不清楚，至于写作和阅读，就更不行了。” minh họa điểm ngữ pháp nào?",
+    [
+     "Giới từ 至于",
+     "Trợ từ kết cấu 所",
+     "Đại từ 人家"
+    ],
+    "Giới từ 至于: 至于: còn về, đến như (chuyển sang chủ đề liên quan)."
+   ],
+   "no": 423
+  },
+  {
+   "t": "Giới từ 因",
+   "f": [
+    "因"
+   ],
+   "d": "因: vì, do (nêu nguyên nhân, văn viết).",
+   "ex": [
+    [
+     "因天气原因，运动会延期至周六举行。",
+     "Yīn tiānqì yuányīn, yùndònghuì yánqī zhì zhōu liù jǔxíng.",
+     "Do thời tiết, hội thao hoãn sang thứ Bảy."
+    ],
+    [
+     "他因迟到而错过了这次面试。",
+     "Tā yīn chídào ér cuòguò le zhè cì miànshì.",
+     "Anh ấy vì đến muộn mà lỡ mất buổi phỏng vấn này."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy vì đến muộn mà lỡ mất buổi phỏng vấn này.”",
+    [
+     "他因迟到而错过了这次面试。",
+     "他迟到而因错过了这次面试。",
+     "他迟到而错过了因这次面试。"
+    ],
+    "Câu đúng là 他因迟到而错过了这次面试。. Giới từ 因: 因: vì, do (nêu nguyên nhân, văn viết)."
+   ],
+   "no": 424
+  },
+  {
+   "t": "Giới từ 除",
+   "f": [
+    "除"
+   ],
+   "d": "除……(以)外: ngoài…, trừ…",
+   "ex": [
+    [
+     "除特殊情况外，不得随意离开工作岗位。",
+     "Chú tèshū qíngkuàng wài, bùdé suíyì líkāi gōngzuò gǎngwèi.",
+     "Trừ trường hợp đặc biệt, không được tùy tiện rời vị trí làm việc."
+    ],
+    [
+     "除申请表以外，申请人还应提交一份个人简历。",
+     "Chú shēnqǐng biǎo yǐwài, shēnqǐng rén hái yīng tíjiāo yí fèn gèrén jiǎnlì.",
+     "Ngoài đơn đăng ký, người nộp còn phải nộp một bản sơ yếu lý lịch."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trừ trường hợp đặc biệt, không được tùy tiện rời vị trí làm việc.”",
+    [
+     "除特殊情况外，不得随意离开工作岗位。",
+     "特殊情况外，不得除随意离开工作岗位。",
+     "特殊情况外，不得随意离开除工作岗位。"
+    ],
+    "Câu đúng là 除特殊情况外，不得随意离开工作岗位。. Giới từ 除: 除……(以)外: ngoài…, trừ…"
+   ],
+   "no": 425
+  },
+  {
+   "t": "Liên từ 不料",
+   "f": [
+    "不料"
+   ],
+   "d": "不料: không ngờ rằng (sự việc xảy ra trái dự đoán).",
+   "ex": [
+    [
+     "我本来打算在房间看书，不料突然停电了，我只好去图书馆。",
+     "Wǒ běnlái dǎsuàn zài fángjiān kànshū, búliào tūrán tíngdiàn le, wǒ zhǐhǎo qù túshūguǎn.",
+     "Tôi vốn định đọc sách trong phòng, không ngờ bỗng mất điện, đành phải đến thư viện."
+    ],
+    [
+     "我以为两个孩子能一起好好玩儿，不料他俩刚一见面就吵起来了。",
+     "Wǒ yǐwéi liǎng gè háizi néng yìqǐ hǎo hǎowánr, búliào tā liǎ gāng yí jiànmiàn jiù chǎo qǐlai le.",
+     "Tôi tưởng hai đứa trẻ có thể chơi vui với nhau, không ngờ vừa gặp là đã cãi nhau."
+    ]
+   ],
+   "q": [
+    "Ví dụ “我本来打算在房间看书，不料突然停电了，我只好去图书馆。” minh họa điểm ngữ pháp nào?",
+    [
+     "Liên từ 不料",
+     "Đại từ 人家",
+     "Câu phức: 除非……，才……"
+    ],
+    "Liên từ 不料: 不料: không ngờ rằng (sự việc xảy ra trái dự đoán)."
+   ],
+   "no": 426
+  },
+  {
+   "t": "Trợ từ kết cấu 所",
+   "f": [
+    "所"
+   ],
+   "d": "所 + động từ: biến động từ thành danh từ (\"điều mà…\").",
+   "ex": [
+    [
+     "这部电影是根据人们所熟悉的故事改编的。",
+     "Zhè bù diànyǐng shì gēnjù rénmen suǒ shúxī de gùshi gǎibiān de.",
+     "Bộ phim này được chuyển thể từ câu chuyện mà mọi người quen thuộc."
+    ],
+    [
+     "你所了解的情况只是一小部分。",
+     "Nǐ suǒ liǎojiě de qíngkuàng zhǐshì yì xiǎo bùfen.",
+     "Tình hình mà bạn biết chỉ là một phần nhỏ."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Tình hình mà bạn biết chỉ là một phần nhỏ.”",
+    [
+     "你所了解的情况只是一小部分。",
+     "你了解的所情况只是一小部分。",
+     "所你了解的情况只是一小部分。"
+    ],
+    "Câu đúng là 你所了解的情况只是一小部分。. Trợ từ kết cấu 所: 所 + động từ: biến động từ thành danh từ (\"điều mà…\")."
+   ],
+   "no": 427
+  },
+  {
+   "t": "Trợ từ ngữ khí: 啦, 嘛",
+   "f": [
+    "啦 · 嘛"
+   ],
+   "d": "啦: = 了+啊, nhấn mạnh sự việc đã xảy ra; 嘛: ngụ ý \"đã rõ ràng\", khuyên nhủ.",
+   "ex": [
+    [
+     "我昨天就已经把作业交给老师啦！",
+     "Wǒ zuótiān jiù yǐjīng bǎ zuòyè jiāogěi lǎoshī la!",
+     "Hôm qua tôi đã nộp bài tập cho thầy rồi!"
+    ],
+    [
+     "我只是开个玩笑，你不要太认真嘛。",
+     "Wǒ zhǐshì kāi gè wánxiào, nǐ búyào tài rènzhēn ma.",
+     "Tôi chỉ đùa thôi mà, bạn đừng quá nghiêm túc."
+    ],
+    [
+     "要是觉得累了，就走慢一点儿嘛。",
+     "Yàoshi juéde lèi le, jiù zǒu màn yìdiǎnr ma.",
+     "Nếu thấy mệt thì cứ đi chậm một chút mà."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Hôm qua tôi đã nộp bài tập cho thầy rồi!”",
+    [
+     "我昨天就已经把作业交给老师啦！",
+     "我啦昨天就已经把作业交给老师！",
+     "我昨天就已经把啦作业交给老师！"
+    ],
+    "Câu đúng là 我昨天就已经把作业交给老师啦！. Trợ từ ngữ khí: 啦, 嘛: 啦: = 了+啊, nhấn mạnh sự việc đã xảy ra; 嘛: ngụ ý \"đã rõ ràng\", khuyên nhủ."
+   ],
+   "no": 428
+  },
+  {
+   "t": "Trợ từ 也好",
+   "f": [
+    "也好"
+   ],
+   "d": "……也好，……也好: dù là… hay là…; hoặc 也好 = cũng được, cũng tốt.",
+   "ex": [
+    [
+     "孩子们假期不回来也好，我可以好好休息休息了。",
+     "Háizimen jiàqī bù huílái yěhǎo, wǒ kěyǐ hǎohǎo xiūxi xiūxi le.",
+     "Các con kỳ nghỉ không về cũng tốt, tôi có thể nghỉ ngơi thoải mái."
+    ],
+    [
+     "手机也好，电脑也好，长时间使用都会造成眼睛疲劳。",
+     "Shǒujī yěhǎo, diànnǎo yěhǎo, cháng shíjiān shǐyòng dōu huì zàochéng yǎnjing píláo.",
+     "Dù là điện thoại hay máy tính, dùng lâu đều gây mỏi mắt."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Các con kỳ nghỉ không về cũng tốt, tôi có thể nghỉ ngơi thoải mái.”",
+    [
+     "孩子们假期不回来也好，我可以好好休息休息了。",
+     "孩子们假期不回来，我可以好好也好休息休息了。",
+     "孩子们假期不回来，我可以好好休息休息了也好。"
+    ],
+    "Câu đúng là 孩子们假期不回来也好，我可以好好休息休息了。. Trợ từ 也好: ……也好，……也好: dù là… hay là…; hoặc 也好 = cũng được, cũng tốt."
+   ],
+   "no": 429
+  },
+  {
+   "t": "Cấu trúc A这A那",
+   "f": [
+    "A这A那"
+   ],
+   "d": "Lặp động từ: hỏi/làm cái này cái kia, liên miên.",
+   "ex": [
+    [
+     "小孩子总是喜欢拉着父母问这问那。",
+     "Xiǎo háizi zǒngshì xǐhuan lā zhe fùmǔ wèn zhè wèn nà.",
+     "Trẻ nhỏ luôn thích kéo bố mẹ hỏi cái này cái kia."
+    ],
+    [
+     "既然决定了就大胆去做吧，不要总是想这想那。",
+     "Jìrán juédìng le jiù dàdǎn qù zuò ba, búyào zǒngshì xiǎng zhè xiǎng nà.",
+     "Đã quyết định rồi thì cứ mạnh dạn làm đi, đừng cứ nghĩ cái này cái kia."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trẻ nhỏ luôn thích kéo bố mẹ hỏi cái này cái kia.”",
+    [
+     "小孩子总是喜欢拉着父母问这问那。",
+     "小孩子总是喜欢问这问那拉着父母。",
+     "小孩子总是喜欢拉着问这问那父母。"
+    ],
+    "Câu đúng là 小孩子总是喜欢拉着父母问这问那。. Cấu trúc A这A那: Lặp động từ: hỏi/làm cái này cái kia, liên miên."
+   ],
+   "no": 430
+  },
+  {
+   "t": "Cấu trúc 左A右B",
+   "f": [
+    "左A右B"
+   ],
+   "d": "Hành động lặp đi lặp lại, thể hiện sự trăn trở: 左思右想, 左挑右选.",
+   "ex": [
+    [
+     "天还没亮，他就醒了，躺在床上左思右想，怎么也睡不着。",
+     "Tiān hái méi liàng, tā jiù xǐng le, tǎng zài chuángshàng zuǒsī yòu xiǎng, zěnme yě shuì bu zháo.",
+     "Trời chưa sáng anh ấy đã tỉnh, nằm trên giường suy nghĩ đủ đường, thế nào cũng không ngủ được."
+    ],
+    [
+     "她在商场里左挑右选，始终没买到一件满意的衣服。",
+     "Tā zài shāngchǎng lǐ zuǒ tiāo yòu xuǎn, shǐzhōng méi mǎidào yí jiàn mǎnyì de yīfu.",
+     "Cô ấy chọn qua chọn lại trong trung tâm thương mại mà vẫn không mua được bộ nào vừa ý."
+    ]
+   ],
+   "q": [
+    "Ví dụ “天还没亮，他就醒了，躺在床上左思右想，怎么也睡不着。” minh họa điểm ngữ pháp nào?",
+    [
+     "Cấu trúc 左A右B",
+     "Phó từ tần suất: 一再, 再三",
+     "Giới từ 于"
+    ],
+    "Cấu trúc 左A右B: Hành động lặp đi lặp lại, thể hiện sự trăn trở: 左思右想, 左挑右选."
+   ],
+   "no": 431
+  },
+  {
+   "t": "Cụm 好（不）容易",
+   "f": [
+    "好(不)容易"
+   ],
+   "d": "好不容易 = 好容易: mãi mới, khó khăn lắm mới (nghĩa như nhau).",
+   "ex": [
+    [
+     "我好不容易才获得这次面试机会，一定不会轻易放弃。",
+     "Wǒ hǎobù róngyì cái huòdé zhè cì miànshì jīhuì, yídìng bú huì qīngyì fàngqì.",
+     "Tôi khó khăn lắm mới có được cơ hội phỏng vấn này, nhất định sẽ không dễ dàng bỏ cuộc."
+    ],
+    [
+     "假期好不容易可以休息一下，你怎么还要去公司加班？",
+     "Jiàqī hǎobù róngyì kěyǐ xiūxi yíxià, nǐ zěnme háiyào qù gōngsī jiābān?",
+     "Kỳ nghỉ khó khăn lắm mới được nghỉ ngơi một chút, sao bạn còn đi công ty làm thêm?"
+    ]
+   ],
+   "q": [
+    "Ví dụ “我好不容易才获得这次面试机会，一定不会轻易放弃。” minh họa điểm ngữ pháp nào?",
+    [
+     "Cụm 好（不）容易",
+     "Cấu trúc 东一A，西一A",
+     "Câu phức: 要么……，要么……"
+    ],
+    "Cụm 好（不）容易: 好不容易 = 好容易: mãi mới, khó khăn lắm mới (nghĩa như nhau)."
+   ],
+   "no": 432
+  },
+  {
+   "t": "Cụm 那倒（也）是",
+   "f": [
+    "那倒(也)是"
+   ],
+   "d": "那倒也是: cái đó thì cũng đúng / cũng là… (đồng ý có điều kiện).",
+   "ex": [
+    [
+     "假如去那家公司工作能为你提供更多的发展空间，那倒也是个不错的选择。",
+     "Jiǎrú qù nà jiā gōngsī gōngzuò néng wèi nǐ tígōng gèng duō de fāzhǎn kōngjiān, nà dào yě shì gè búcuò de xuǎnzé.",
+     "Nếu làm việc ở công ty đó giúp bạn có nhiều không gian phát triển hơn, thì đó cũng là một lựa chọn không tồi."
+    ],
+    [
+     "要是你能从失败中吸取教训，那倒也是件值得高兴的事。",
+     "Yàoshi nǐ néng cóng shībài zhōng xīqǔ jiàoxùn, nà dào yě shì jiàn zhídé gāoxìng de shì.",
+     "Nếu bạn có thể rút ra bài học từ thất bại, thì đó cũng là điều đáng mừng."
+    ]
+   ],
+   "q": [
+    "Ví dụ “假如去那家公司工作能为你提供更多的发展空间，那倒也是个不错的选择。” minh họa điểm ngữ pháp nào?",
+    [
+     "Cụm 那倒（也）是",
+     "Cụm 得了",
+     "Câu phức: 虽……，但/可/却/也……"
+    ],
+    "Cụm 那倒（也）是: 那倒也是: cái đó thì cũng đúng / cũng là… (đồng ý có điều kiện)."
+   ],
+   "no": 433
+  },
+  {
+   "t": "Cụm 算了",
+   "f": [
+    "算了"
+   ],
+   "d": "算了: thôi vậy, bỏ đi (từ bỏ hoặc chấp nhận).",
+   "ex": [
+    [
+     "这些旧衣服扔掉算了，反正也不会再穿了。",
+     "Zhèxiē jiù yīfu rēngdiào suànle, fǎnzhèng yě bú huì zài chuān le.",
+     "Những bộ quần áo cũ này vứt đi cho rồi, dù sao cũng không mặc nữa."
+    ],
+    [
+     "雪下得这么大，估计不会有客人来了，干脆早点儿关门算了。",
+     "Xuě xià de zhème dà, gūjì bú huì yǒu kèrén lái le, gāncuì zǎo diǎnr guānmén suànle.",
+     "Tuyết rơi lớn thế này, chắc sẽ không có khách đến, dứt khoát đóng cửa sớm cho rồi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Những bộ quần áo cũ này vứt đi cho rồi, dù sao cũng không mặc nữa.”",
+    [
+     "这些旧衣服扔掉算了，反正也不会再穿了。",
+     "这些旧衣服扔掉，反正也不会再穿了算了。",
+     "这些旧衣服扔掉，反正也不会算了再穿了。"
+    ],
+    "Câu đúng là 这些旧衣服扔掉算了，反正也不会再穿了。. Cụm 算了: 算了: thôi vậy, bỏ đi (từ bỏ hoặc chấp nhận)."
+   ],
+   "no": 434
+  },
+  {
+   "t": "Cụm 得了",
+   "f": [
+    "得了"
+   ],
+   "d": "得了: thôi đi, được rồi; …得了 = …cho rồi.",
+   "ex": [
+    [
+     "得了，别再想了，结果不可能改变了。",
+     "Déle, bié zài xiǎng le, jiéguǒ bù kěnéng gǎibiàn le.",
+     "Thôi được rồi, đừng nghĩ nữa, kết quả không thể thay đổi được."
+    ],
+    [
+     "你这么喜欢这本书，干脆送给你得了。",
+     "Nǐ zhème xǐhuan zhè běn shū, gāncuì sònggěi nǐ déle.",
+     "Bạn thích cuốn sách này đến vậy, thôi tặng bạn luôn cho rồi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Thôi được rồi, đừng nghĩ nữa, kết quả không thể thay đổi được.”",
+    [
+     "得了，别再想了，结果不可能改变了。",
+     "得了，别想再了，结果不可能改变了。",
+     "得了，别再想了，不结果可能改变了。"
+    ],
+    "Câu đúng là 得了，别再想了，结果不可能改变了。. Cụm 得了: 得了: thôi đi, được rồi; …得了 = …cho rồi."
+   ],
+   "no": 435
+  },
+  {
+   "t": "Cấu trúc A一+量词，B一+量词",
+   "f": [
+    "A一",
+    "量词，B一",
+    "量词"
+   ],
+   "d": "Hai bên nối tiếp nhau, qua lại: 左一句右一句, 你一言我一语.",
+   "ex": [
+    [
+     "我们左一句、右一句地安慰，她才终于不哭了。",
+     "Wǒmen zuǒ yí jù, yòu yí jù de ānwèi, tā cái zhōngyú bù kū le.",
+     "Chúng tôi người một câu, kẻ một câu an ủi, cuối cùng cô ấy mới thôi khóc."
+    ],
+    [
+     "大家你一言，我一语，很快就商量出了解决的办法。",
+     "Dàjiā nǐ yì yán, wǒ yì yǔ, hěn kuài jiù shāngliang chū le jiějué de bànfǎ.",
+     "Mọi người kẻ nói một lời, người nói một câu, chẳng mấy chốc đã bàn ra cách giải quyết."
+    ]
+   ],
+   "q": [
+    "Ví dụ “我们左一句、右一句地安慰，她才终于不哭了。” minh họa điểm ngữ pháp nào?",
+    [
+     "Cấu trúc A一+量词，B一+量词",
+     "Câu phức: 凡是……，都……",
+     "Phó từ cách thức: 不禁, 赶忙, 特地, 特意, 偷偷"
+    ],
+    "Cấu trúc A一+量词，B一+量词: Hai bên nối tiếp nhau, qua lại: 左一句右一句, 你一言我一语."
+   ],
+   "no": 436
+  },
+  {
+   "t": "Cấu trúc 东一A，西一A",
+   "f": [
+    "东一A，西一A"
+   ],
+   "d": "Rải rác, lộn xộn khắp nơi: chỗ này một cái, chỗ kia một cái.",
+   "ex": [
+    [
+     "房间里的衣服东一件，西一件，扔得哪儿都是。",
+     "Fángjiān lǐ de yīfu dōng yí jiàn, xī yí jiàn, rēng de nǎr dōu shì.",
+     "Quần áo trong phòng chỗ này một cái, chỗ kia một cái, vứt khắp nơi."
+    ],
+    [
+     "最近他东一本，西一本地看了不少书。",
+     "Zuìjìn tā dōng yì běn, xī yì běndì kàn le bù shǎo shū.",
+     "Dạo này anh ấy đọc sách lung tung, cuốn này cuốn kia, đọc được khá nhiều."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Dạo này anh ấy đọc sách lung tung, cuốn này cuốn kia, đọc được khá nhiều.”",
+    [
+     "最近他东一本，西一本地看了不少书。",
+     "最近西一他东一本，本地看了不少书。",
+     "最近他东一本，本地看了西一不少书。"
+    ],
+    "Câu đúng là 最近他东一本，西一本地看了不少书。. Cấu trúc 东一A，西一A: Rải rác, lộn xộn khắp nơi: chỗ này một cái, chỗ kia một cái."
+   ],
+   "no": 437
+  },
+  {
+   "t": "Cấu trúc 到……为止",
+   "f": [
+    "到……为止"
+   ],
+   "d": "到……为止: cho đến…, tính đến…",
+   "ex": [
+    [
+     "到目前为止，双方已经达成了初步的合作。",
+     "Dào mùqián wéizhǐ, shuāngfāng yǐjīng dáchéng le chūbù de hézuò.",
+     "Cho đến nay, hai bên đã đạt được hợp tác ban đầu."
+    ],
+    [
+     "他把产品设计改了很多遍，一直到客户满意为止。",
+     "Tā bǎ chǎnpǐn shèjì gǎi le hěn duōbiàn, yì zhídào kèhù mǎnyì wéizhǐ.",
+     "Anh ấy sửa thiết kế sản phẩm rất nhiều lần, cho đến khi khách hàng hài lòng mới thôi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cho đến nay, hai bên đã đạt được hợp tác ban đầu.”",
+    [
+     "到目前为止，双方已经达成了初步的合作。",
+     "到目前，双方已经达成了初步的为止合作。",
+     "到目前，双方已经达成了为止初步的合作。"
+    ],
+    "Câu đúng là 到目前为止，双方已经达成了初步的合作。. Cấu trúc 到……为止: 到……为止: cho đến…, tính đến…"
+   ],
+   "no": 438
+  },
+  {
+   "t": "Cấu trúc X到Y头上来了",
+   "f": [
+    "X到Y头上来了"
+   ],
+   "d": "Làm gì đó với bạn/ai đó một cách xấc xược: \"lại dám lừa đến đầu tôi\".",
+   "ex": [
+    [
+     "我把你当作好朋友，没想到你竟然骗到我头上来了。",
+     "Wǒ bǎ nǐ dàngzuò hǎo péngyou, méi xiǎng dào nǐ jìngrán piàndào wǒ tóu shànglái le.",
+     "Tôi coi bạn là bạn tốt, không ngờ bạn lại dám lừa tôi."
+    ],
+    [
+     "问题不是我造成的，怎么怪到我头上来了？",
+     "Wèntí bú shì wǒ zàochéng de, zěnme guài dào wǒ tóu shànglái le?",
+     "Vấn đề đâu phải do tôi gây ra, sao lại đổ lên đầu tôi?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Vấn đề đâu phải do tôi gây ra, sao lại đổ lên đầu tôi?”",
+    [
+     "问题不是我造成的，怎么怪到我头上来了？",
+     "问题不是我造成的，怪到怎么我头上来了？",
+     "问题不是我怪到造成的，怎么我头上来了？"
+    ],
+    "Câu đúng là 问题不是我造成的，怎么怪到我头上来了？. Cấu trúc X到Y头上来了: Làm gì đó với bạn/ai đó một cách xấc xược: \"lại dám lừa đến đầu tôi\"."
+   ],
+   "no": 439
+  },
+  {
+   "t": "Cấu trúc 不X不……，一X……",
+   "f": [
+    "不X不……",
+    "一X……"
+   ],
+   "d": "Không làm thì không biết, vừa làm là…",
+   "ex": [
+    [
+     "不学不知道，一学才知道汉字如此有魅力。",
+     "Bù xué bù zhīdào, yì xué cái zhīdào Hànzì rúcǐ yǒu mèilì.",
+     "Không học thì không biết, vừa học mới biết chữ Hán hấp dẫn đến vậy."
+    ],
+    [
+     "这茶不尝不知道，一尝就喜欢上了。",
+     "Zhè chá bù cháng bù zhīdào, yì cháng jiù xǐhuan shàng le.",
+     "Loại trà này không uống thì không biết, vừa nếm là mê ngay."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Loại trà này không uống thì không biết, vừa nếm là mê ngay.”",
+    [
+     "这茶不尝不知道，一尝就喜欢上了。",
+     "一尝这茶不尝不知道，就喜欢上了。",
+     "这茶不尝不知道，就喜欢一尝上了。"
+    ],
+    "Câu đúng là 这茶不尝不知道，一尝就喜欢上了。. Cấu trúc 不X不……，一X……: Không làm thì không biết, vừa làm là…"
+   ],
+   "no": 440
+  },
+  {
+   "t": "Cấu trúc 好你个X",
+   "f": [
+    "好你个X"
+   ],
+   "d": "Giọng trách móc, bất ngờ phát hiện: \"được lắm, cái anh…\"",
+   "ex": [
+    [
+     "好你个老张，原来是你在背后说我坏话！",
+     "Hǎonǐ gè Lǎo Zhāng, yuánlái shì nǐ zài bèihòu shuō wǒ huàihuà!",
+     "Được lắm, lão Trương, hóa ra là anh nói xấu sau lưng tôi!"
+    ],
+    [
+     "好你个骗子，赶紧把钱还给我，否则我就报警。",
+     "Hǎonǐ gè piànzi, gǎnjǐn bǎ qián huángěi wǒ, fǒuzé wǒ jiù bàojǐng.",
+     "Được lắm tên lừa đảo, mau trả tiền cho tôi, không thì tôi báo cảnh sát."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Được lắm, lão Trương, hóa ra là anh nói xấu sau lưng tôi!”",
+    [
+     "好你个老张，原来是你在背后说我坏话！",
+     "老张好你个，原来是你在背后说我坏话！",
+     "老张，原来是你好你个在背后说我坏话！"
+    ],
+    "Câu đúng là 好你个老张，原来是你在背后说我坏话！. Cấu trúc 好你个X: Giọng trách móc, bất ngờ phát hiện: \"được lắm, cái anh…\""
+   ],
+   "no": 441
+  },
+  {
+   "t": "Cấu trúc 早（也）不X，晚（也）不X",
+   "f": [
+    "早(也)不X，晚(也)不X"
+   ],
+   "d": "Trách sự việc xảy ra đúng lúc không thích hợp: không sớm không muộn mà lại…",
+   "ex": [
+    [
+     "早不来，晚不来，我正要出门你来了。",
+     "Zǎo bù lái, wǎn bù lái, wǒ zhèngyào chūmén nǐ lái le.",
+     "Không đến sớm không đến muộn, lại đến đúng lúc tôi chuẩn bị ra ngoài."
+    ],
+    [
+     "早也不下雨，晚也不下雨，比赛刚一开始就下起来了。",
+     "Zǎo yě bú xià yǔ, wǎn yě bú xià yǔ, bǐsài gāng yì kāishǐ jiù xià qǐlai le.",
+     "Mưa không sớm không muộn, trận đấu vừa bắt đầu là mưa."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Không đến sớm không đến muộn, lại đến đúng lúc tôi chuẩn bị ra ngoài.”",
+    [
+     "早不来，晚不来，我正要出门你来了。",
+     "早不来，，我正要出门你来晚不来了。",
+     "早不来，，我正要出门你晚不来来了。"
+    ],
+    "Câu đúng là 早不来，晚不来，我正要出门你来了。. Cấu trúc 早（也）不X，晚（也）不X: Trách sự việc xảy ra đúng lúc không thích hợp: không sớm không muộn mà lại…"
+   ],
+   "no": 442
+  },
+  {
+   "t": "Cấu trúc 看/瞧+把+……+X得",
+   "f": [
+    "看/瞧",
+    "把",
+    "宾语(施事)",
+    "X得"
+   ],
+   "d": "Cảm thán về trạng thái của ai đó: \"nhìn xem… đến mức…\"",
+   "ex": [
+    [
+     "瞧把他兴奋得，简直像个孩子一样。",
+     "Qiáo bǎ tā xīngfèn de, jiǎnzhí xiàng gè háizi yíyàng.",
+     "Nhìn anh ấy phấn khởi chưa kìa, cứ như một đứa trẻ vậy."
+    ],
+    [
+     "看把你笑得，腰都直不起来了。",
+     "Kàn bǎ nǐ xiào de, yāo dōu zhí bù qǐlai le.",
+     "Nhìn bạn cười chưa kìa, đến nỗi không đứng thẳng nổi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Nhìn bạn cười chưa kìa, đến nỗi không đứng thẳng nổi.”",
+    [
+     "看把你笑得，腰都直不起来了。",
+     "看你笑得，腰都直不起来了把。",
+     "把你笑得，腰都看直不起来了。"
+    ],
+    "Câu đúng là 看把你笑得，腰都直不起来了。. Cấu trúc 看/瞧+把+……+X得: Cảm thán về trạng thái của ai đó: \"nhìn xem… đến mức…\""
+   ],
+   "no": 443
+  },
+  {
+   "t": "Cấu trúc 放着X不Y",
+   "f": [
+    "放着X不Y"
+   ],
+   "d": "Có sẵn X mà không dùng, lại làm việc khác (trách móc).",
+   "ex": [
+    [
+     "你为什么放着自己的车不开，跑去借别人的车？",
+     "Nǐ wèishénme fàng zhe zìjǐ de chē bù kāi, pǎo qù jiè biérén de chē?",
+     "Sao bạn có xe mình không lái mà lại đi mượn xe người khác?"
+    ],
+    [
+     "他放着孩子不管，整天跑出去玩儿。",
+     "Tā fàng zhe háizi bùguǎn, zhěngtiān pǎo chūqù wánr.",
+     "Anh ấy mặc kệ con, suốt ngày chạy ra ngoài chơi."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Anh ấy mặc kệ con, suốt ngày chạy ra ngoài chơi.”",
+    [
+     "他放着孩子不管，整天跑出去玩儿。",
+     "他放着孩子，整天跑出去不管玩儿。",
+     "他放着孩子，整天跑出去玩儿不管。"
+    ],
+    "Câu đúng là 他放着孩子不管，整天跑出去玩儿。. Cấu trúc 放着X不Y: Có sẵn X mà không dùng, lại làm việc khác (trách móc)."
+   ],
+   "no": 444
+  },
+  {
+   "t": "Cấu trúc X了就X了，（没）有……",
+   "f": [
+    "X了就X了",
+    "(没)有……"
+   ],
+   "d": "Đã X thì cứ X, có gì phải…: thái độ không bận tâm.",
+   "ex": [
+    [
+     "他已经是大人了，走了就走了，有什么好担心的？",
+     "Tā yǐjīng shì dàren le, zǒu le jiù zǒu le, yǒu shénme hǎo dānxīn de?",
+     "Anh ấy đã là người lớn rồi, đi thì đi, có gì phải lo?"
+    ],
+    [
+     "东西丢了就丢了，没有什么好可惜的。",
+     "Dōngxi diū le jiù diū le, méiyǒu shénme hǎo kěxī de.",
+     "Đồ mất thì thôi, chẳng có gì đáng tiếc."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đồ mất thì thôi, chẳng có gì đáng tiếc.”",
+    [
+     "东西丢了就丢了，没有什么好可惜的。",
+     "东西丢了就丢了，什么好没有可惜的。",
+     "东西丢了了就丢，没有什么好可惜的。"
+    ],
+    "Câu đúng là 东西丢了就丢了，没有什么好可惜的。. Cấu trúc X了就X了，（没）有……: Đã X thì cứ X, có gì phải…: thái độ không bận tâm."
+   ],
+   "no": 445
+  },
+  {
+   "t": "Cấu trúc 这也不X，那也不Y",
+   "f": [
+    "这/那也不X，那/这也不Y"
+   ],
+   "d": "Chê cái này cái kia, khó tính.",
+   "ex": [
+    [
+     "这也不好吃，那也不好吃，你干脆饿着吧。",
+     "Zhè yě bù hǎochī, nà yě bù hǎochī, nǐ gāncuì è zhe ba.",
+     "Cái này không ngon, cái kia cũng không ngon, thôi bạn cứ nhịn đói đi."
+    ],
+    [
+     "那也不喜欢，这也不满意，你到底想找什么样的工作？",
+     "Nà yě bù xǐhuan, zhè yě bù mǎnyì, nǐ dàodǐ xiǎng zhǎo shénme yàng de gōngzuò?",
+     "Cái kia không thích, cái này cũng không vừa ý, rốt cuộc bạn muốn tìm công việc thế nào?"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Cái này không ngon, cái kia cũng không ngon, thôi bạn cứ nhịn đói đi.”",
+    [
+     "这也不好吃，那也不好吃，你干脆饿着吧。",
+     "也不这好吃，那也不好吃，你干脆饿着吧。",
+     "也不好吃，那也不这好吃，你干脆饿着吧。"
+    ],
+    "Câu đúng là 这也不好吃，那也不好吃，你干脆饿着吧。. Cấu trúc 这也不X，那也不Y: Chê cái này cái kia, khó tính."
+   ],
+   "no": 446
+  },
+  {
+   "t": "Cấu trúc X归X，Y归Y",
+   "f": [
+    "X归X，Y归Y"
+   ],
+   "d": "X là X, Y là Y: phân biệt rạch ròi hai việc.",
+   "ex": [
+    [
+     "打归打，骂归骂，父母永远是最疼你的人。",
+     "Dǎ guī dǎ, mà guī mà, fùmǔ yǒngyuǎn shì zuì téng nǐ de rén.",
+     "Đánh là đánh, mắng là mắng, cha mẹ mãi mãi là người thương bạn nhất."
+    ],
+    [
+     "计划归计划，行动归行动，二者并不完全一样。",
+     "Jìhuà guī jìhuà, xíngdòng guī xíngdòng, èr zhě bìng bù wánquán yíyàng.",
+     "Kế hoạch là kế hoạch, hành động là hành động, hai thứ không hoàn toàn giống nhau."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đánh là đánh, mắng là mắng, cha mẹ mãi mãi là người thương bạn nhất.”",
+    [
+     "打归打，骂归骂，父母永远是最疼你的人。",
+     "打，骂归骂打归，父母永远是最疼你的人。",
+     "打归打归，骂骂，父母永远是最疼你的人。"
+    ],
+    "Câu đúng là 打归打，骂归骂，父母永远是最疼你的人。. Cấu trúc X归X，Y归Y: X là X, Y là Y: phân biệt rạch ròi hai việc."
+   ],
+   "no": 447
+  },
+  {
+   "t": "Cấu trúc 看你X的/瞧他X的",
+   "f": [
+    "看你X的/瞧他X的"
+   ],
+   "d": "Cảm thán: \"nhìn bạn kìa…\", \"xem nó kìa…\" (trêu hoặc trách).",
+   "ex": [
+    [
+     "我跟你开玩笑呢！看你吓的！",
+     "Wǒ gēn nǐ kāi wánxiào ne! Kàn nǐ xià de!",
+     "Tôi đùa với bạn thôi mà! Nhìn bạn sợ chưa kìa!"
+    ],
+    [
+     "不就是得了奖学金吗？瞧他得意的！",
+     "Bú jiùshì déle jiǎngxuéjīn ma? Qiáo tā déyì de!",
+     "Chỉ là nhận được học bổng thôi mà? Xem anh ta đắc ý chưa kìa!"
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Tôi đùa với bạn thôi mà! Nhìn bạn sợ chưa kìa!”",
+    [
+     "我跟你开玩笑呢！看你吓的！",
+     "我跟你开玩笑呢！看的你吓！",
+     "我跟你开玩笑呢的！看你吓！"
+    ],
+    "Câu đúng là 我跟你开玩笑呢！看你吓的！. Cấu trúc 看你X的/瞧他X的: Cảm thán: \"nhìn bạn kìa…\", \"xem nó kìa…\" (trêu hoặc trách)."
+   ],
+   "no": 448
+  },
+  {
+   "t": "Bổ ngữ mức độ: 透了",
+   "f": [
+    "动词/形容词",
+    "透",
+    "了"
+   ],
+   "d": "V/A + 透了: đến cực điểm, thấm đẫm, thấu.",
+   "ex": [
+    [
+     "我恨透了那些不诚信的商家。",
+     "Wǒ hèntòu le nàxiē bù chéngxìn de shāngjiā.",
+     "Tôi ghét cay ghét đắng những thương nhân không trung thực."
+    ],
+    [
+     "大雨把他身上的衣服全都淋透了。",
+     "Dàyǔ bǎ tā shēnshàng de yīfu quándōu líntòu le.",
+     "Mưa lớn làm quần áo anh ấy ướt sũng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Tôi ghét cay ghét đắng những thương nhân không trung thực.”",
+    [
+     "我恨透了那些不诚信的商家。",
+     "我那些不诚信恨透了的商家。",
+     "我那些不恨透了诚信的商家。"
+    ],
+    "Câu đúng là 我恨透了那些不诚信的商家。. Bổ ngữ mức độ: 透了: V/A + 透了: đến cực điểm, thấm đẫm, thấu."
+   ],
+   "no": 449
+  },
+  {
+   "t": "Câu 把: chủ ngữ vô sinh",
+   "f": [
+    "主语(非生物体)",
+    "把",
+    "宾语",
+    "动词",
+    "其他成分"
+   ],
+   "d": "主语（非生物）+把+宾语+动词+其他成分: thiên nhiên/sự vật tác động lên tân ngữ.",
+   "ex": [
+    [
+     "阳光把大地染成了红色。",
+     "Yángguāng bǎ dàdì rǎnchéng le hóngsè.",
+     "Ánh nắng nhuộm mặt đất thành màu đỏ."
+    ],
+    [
+     "音乐声把游客都吸引过去了。",
+     "Yīnyuè shēng bǎ yóukè dōu xīyǐn guòqù le.",
+     "Tiếng nhạc đã thu hút du khách tới đó."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Ánh nắng nhuộm mặt đất thành màu đỏ.”",
+    [
+     "阳光把大地染成了红色。",
+     "阳光大地染成把了红色。",
+     "阳光大地染成了红色把。"
+    ],
+    "Câu đúng là 阳光把大地染成了红色。. Câu 把: chủ ngữ vô sinh: 主语（非生物）+把+宾语+动词+其他成分: thiên nhiên/sự vật tác động lên tân ngữ."
+   ],
+   "no": 450
+  },
+  {
+   "t": "Câu 把: tân ngữ là chủ thể hành động",
+   "f": [
+    "主语",
+    "把",
+    "宾语(施事)",
+    "动词",
+    "其他成分"
+   ],
+   "d": "主语+把+宾语（施事）+动词+其他成分: người bị tác động, kết quả cảm xúc.",
+   "ex": [
+    [
+     "孩子把妈妈气得睡不着觉。",
+     "Háizi bǎ māma qì de shuì bu zháo jiào.",
+     "Đứa trẻ làm mẹ tức đến mất ngủ."
+    ],
+    [
+     "她讲述的故事把大家感动哭了。",
+     "Tā jiǎngshù de gùshi bǎ dàjiā gǎndòng kū le.",
+     "Câu chuyện cô ấy kể làm mọi người cảm động đến khóc."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Đứa trẻ làm mẹ tức đến mất ngủ.”",
+    [
+     "孩子把妈妈气得睡不着觉。",
+     "孩子妈妈把气得睡不着觉。",
+     "把孩子妈妈气得睡不着觉。"
+    ],
+    "Câu đúng là 孩子把妈妈气得睡不着觉。. Câu 把: tân ngữ là chủ thể hành động: 主语+把+宾语（施事）+动词+其他成分: người bị tác động, kết quả cảm xúc."
+   ],
+   "no": 451
+  },
+  {
+   "t": "Câu phức: 一时……一时……",
+   "f": [
+    "一时……一时……"
+   ],
+   "d": "Hai trạng thái thay đổi liên tục: lúc thì…, lúc thì…",
+   "ex": [
+    [
+     "最近产品价格不太稳定，一时上升一时下降。",
+     "Zuìjìn chǎnpǐn jiàgé bú tài wěndìng, yìshí shàngshēng yìshí xiàjiàng.",
+     "Dạo này giá sản phẩm không ổn định, lúc tăng lúc giảm."
+    ],
+    [
+     "这段时间天气变化快，一时冷一时热。",
+     "Zhè duàn shíjiān tiānqì biànhuà kuài, yìshí lěng yìshí rè.",
+     "Thời gian này thời tiết thay đổi nhanh, lúc lạnh lúc nóng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Thời gian này thời tiết thay đổi nhanh, lúc lạnh lúc nóng.”",
+    [
+     "这段时间天气变化快，一时冷一时热。",
+     "这段时间一时天气变化快，冷一时热。",
+     "这一时段时间天气变化快，一时冷热。"
+    ],
+    "Câu đúng là 这段时间天气变化快，一时冷一时热。. Câu phức: 一时……一时……: Hai trạng thái thay đổi liên tục: lúc thì…, lúc thì…"
+   ],
+   "no": 452
+  },
+  {
+   "t": "Câu phức: 要么……，要么……",
+   "f": [
+    "要么……",
+    "要么……"
+   ],
+   "d": "Lựa chọn: hoặc là…, hoặc là…",
+   "ex": [
+    [
+     "我平常要么点外卖，要么自己做，很少去食堂吃。",
+     "Wǒ píngcháng yàome diǎn wàimài, yàome zìjǐ zuò, hěn shǎo qù shítáng chī.",
+     "Bình thường tôi hoặc đặt đồ ăn ngoài, hoặc tự nấu, rất ít khi ăn ở căng-tin."
+    ],
+    [
+     "那家饭馆的菜要么太咸，要么太辣，我都不爱吃。",
+     "Nà jiā fànguǎn de cài yàome tài xián, yàome tài là, wǒ dōu bú ài chī.",
+     "Món ở quán đó hoặc là quá mặn, hoặc là quá cay, tôi đều không thích."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bình thường tôi hoặc đặt đồ ăn ngoài, hoặc tự nấu, rất ít khi ăn ở căng-tin.”",
+    [
+     "我平常要么点外卖，要么自己做，很少去食堂吃。",
+     "我平常点外卖，要么自己做要么，很少去食堂吃。",
+     "我平常要么点外卖，自己做，很少去食堂吃要么。"
+    ],
+    "Câu đúng là 我平常要么点外卖，要么自己做，很少去食堂吃。. Câu phức: 要么……，要么……: Lựa chọn: hoặc là…, hoặc là…"
+   ],
+   "no": 453
+  },
+  {
+   "t": "Câu phức: 虽……，但/可/却/也……",
+   "f": [
+    "虽……",
+    "但/可/却/也……"
+   ],
+   "d": "Chuyển ngoặt: tuy… nhưng….",
+   "ex": [
+    [
+     "比赛虽未取得胜利，但我们收获了宝贵的经验。",
+     "Bǐsài suī wèi qǔdé shènglì, dàn wǒmen shōuhuò le bǎoguì de jīngyàn.",
+     "Trận đấu tuy không thắng, nhưng chúng tôi thu được kinh nghiệm quý báu."
+    ],
+    [
+     "文章虽短，读后却使人充满力量。",
+     "Wénzhāng suī duǎn, dúhòu què shǐ rén chōngmǎn lìliàng.",
+     "Bài viết tuy ngắn, nhưng đọc xong khiến người ta tràn đầy sức mạnh."
+    ],
+    [
+     "她心里虽不喜欢，也坚持来上班了。",
+     "Tā xīnlǐ suī bù xǐhuan, yě jiānchí lái shàngbān le.",
+     "Trong lòng cô ấy tuy không thích, vẫn kiên trì đi làm."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Bài viết tuy ngắn, nhưng đọc xong khiến người ta tràn đầy sức mạnh.”",
+    [
+     "文章虽短，读后却使人充满力量。",
+     "文章虽短却，读后使人充满力量。",
+     "文章，读后虽短却使人充满力量。"
+    ],
+    "Câu đúng là 文章虽短，读后却使人充满力量。. Câu phức: 虽……，但/可/却/也……: Chuyển ngoặt: tuy… nhưng…."
+   ],
+   "no": 454
+  },
+  {
+   "t": "Câu phức: 凡是……，都……",
+   "f": [
+    "凡是……",
+    "都……"
+   ],
+   "d": "Điều kiện: hễ là…, đều…",
+   "ex": [
+    [
+     "凡是有机会，他都会积极争取。",
+     "Fánshì yǒu jīhuì, tā dōu huì jījí zhēngqǔ.",
+     "Hễ có cơ hội, anh ấy đều tích cực giành lấy."
+    ],
+    [
+     "凡是错误的行为，我们都应该纠正。",
+     "Fánshì cuòwù de xíngwéi, wǒmen dōu yīnggāi jiūzhèng.",
+     "Mọi hành vi sai trái, chúng ta đều nên sửa chữa."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Hễ có cơ hội, anh ấy đều tích cực giành lấy.”",
+    [
+     "凡是有机会，他都会积极争取。",
+     "有机会，他都凡是会积极争取。",
+     "凡是都有机会，他会积极争取。"
+    ],
+    "Câu đúng là 凡是有机会，他都会积极争取。. Câu phức: 凡是……，都……: Điều kiện: hễ là…, đều…"
+   ],
+   "no": 455
+  },
+  {
+   "t": "Câu phức: 除非……，才……",
+   "f": [
+    "除非……",
+    "才……"
+   ],
+   "d": "Điều kiện duy nhất: trừ phi…, mới…",
+   "ex": [
+    [
+     "除非你亲自邀请，他才有可能同意参加。",
+     "Chúfēi nǐ qīnzì yāoqǐng, tā cái yǒu kěnéng tóngyì cānjiā.",
+     "Trừ phi bạn đích thân mời, anh ấy mới có thể đồng ý tham gia."
+    ],
+    [
+     "除非是紧急情况，我才会向他求助。",
+     "Chúfēi shì jǐnjí qíngkuàng, wǒ cái huì xiàng tā qiúzhù.",
+     "Trừ phi là trường hợp khẩn cấp, tôi mới nhờ anh ấy giúp."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trừ phi là trường hợp khẩn cấp, tôi mới nhờ anh ấy giúp.”",
+    [
+     "除非是紧急情况，我才会向他求助。",
+     "是紧急除非情况，我才会向他求助。",
+     "除非是紧急情况，我会才向他求助。"
+    ],
+    "Câu đúng là 除非是紧急情况，我才会向他求助。. Câu phức: 除非……，才……: Điều kiện duy nhất: trừ phi…, mới…"
+   ],
+   "no": 456
+  },
+  {
+   "t": "Câu phức: 除非……，否则/不然……",
+   "f": [
+    "除非……",
+    "否则/不然……"
+   ],
+   "d": "Trừ phi…, nếu không thì…",
+   "ex": [
+    [
+     "除非他承认错误并向我道歉，否则我不会原谅他。",
+     "Chúfēi tā chéngrèn cuòwù bìng xiàng wǒ dàoqiàn, fǒuzé wǒ bú huì yuánliàng tā.",
+     "Trừ phi anh ấy nhận lỗi và xin lỗi tôi, nếu không tôi sẽ không tha thứ."
+    ],
+    [
+     "除非你说清楚是什么事情，不然我不可能同意帮忙。",
+     "Chúfēi nǐ shuō qīngchu shì shénme shìqing, bùrán wǒ bù kěnéng tóngyì bāngmáng.",
+     "Trừ phi bạn nói rõ là chuyện gì, nếu không tôi không thể đồng ý giúp."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Trừ phi anh ấy nhận lỗi và xin lỗi tôi, nếu không tôi sẽ không tha thứ.”",
+    [
+     "除非他承认错误并向我道歉，否则我不会原谅他。",
+     "除非他承认错误并向我道歉，我不会否则原谅他。",
+     "他承认除非错误并向我道歉，否则我不会原谅他。"
+    ],
+    "Câu đúng là 除非他承认错误并向我道歉，否则我不会原谅他。. Câu phức: 除非……，否则/不然……: Trừ phi…, nếu không thì…"
+   ],
+   "no": 457
+  },
+  {
+   "t": "Câu phức: 就算……，也……",
+   "f": [
+    "就算……",
+    "也……"
+   ],
+   "d": "Nhượng bộ giả định: cho dù…, cũng…",
+   "ex": [
+    [
+     "就算再累，我也要坚持完成任务。",
+     "Jiùsuàn zài lèi, wǒ yě yào jiānchí wánchéng rènwu.",
+     "Dù có mệt đến đâu tôi cũng phải kiên trì hoàn thành nhiệm vụ."
+    ],
+    [
+     "就算他做错了，你也要注意教育方法。",
+     "Jiùsuàn tā zuò cuò le, nǐ yě yào zhùyì jiàoyù fāngfǎ.",
+     "Cho dù anh ấy làm sai, bạn cũng nên chú ý cách giáo dục."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Dù có mệt đến đâu tôi cũng phải kiên trì hoàn thành nhiệm vụ.”",
+    [
+     "就算再累，我也要坚持完成任务。",
+     "再累就算，我也要坚持完成任务。",
+     "就算再累，我要坚持完成也任务。"
+    ],
+    "Câu đúng là 就算再累，我也要坚持完成任务。. Câu phức: 就算……，也……: Nhượng bộ giả định: cho dù…, cũng…"
+   ],
+   "no": 458
+  },
+  {
+   "t": "Câu phức: ……，以便……",
+   "f": [
+    "……",
+    "以便……"
+   ],
+   "d": "Mục đích: …, để tiện/để có thể…",
+   "ex": [
+    [
+     "请留下您的联系方式，以便日后联系。",
+     "Qǐng liúxia nín de liánxì fāngshì, yǐbiàn rìhòu liánxì.",
+     "Xin để lại thông tin liên lạc của bạn, để tiện liên hệ sau này."
+    ],
+    [
+     "当地政府计划调整地铁的发车时间，以便更多的乘客能够乘坐公共交通。",
+     "Dāngdì zhèngfǔ jìhuà tiáozhěng dìtiě de fāchē shíjiān, yǐbiàn gèng duō de chéngkè nénggòu chéngzuò gōnggòng jiāotōng.",
+     "Chính quyền địa phương dự định điều chỉnh giờ xe tàu điện ngầm, để nhiều hành khách hơn có thể đi phương tiện công cộng."
+    ]
+   ],
+   "q": [
+    "Chọn câu đúng: “Xin để lại thông tin liên lạc của bạn, để tiện liên hệ sau này.”",
+    [
+     "请留下您的联系方式，以便日后联系。",
+     "请以便留下您的联系方式，日后联系。",
+     "以便请留下您的联系方式，日后联系。"
+    ],
+    "Câu đúng là 请留下您的联系方式，以便日后联系。. Câu phức: ……，以便……: Mục đích: …, để tiện/để có thể…"
+   ],
+   "no": 459
   }
  ]
 };

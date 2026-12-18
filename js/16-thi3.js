@@ -1,10 +1,10 @@
-/* HSK 3.0: luyện viết theo danh sách chữ phải viết tay, và luyện thi nói cấp 3–4.
+/* HSK 3.0: luyện viết theo danh sách chữ phải viết tay, và luyện thi nói cấp 3–6.
    Dữ liệu ở viet3.js (window.HSK3.HW, HWI, NOI). Nạp sau js/02-skills.js và js/03-extras.js. */
 
 /* ============ 1. Chữ phải viết tay HSK 3.0 ============ */
 let wrSrc = S.wrSrc || "b";
 const hwData = () => (window.HSK3 && window.HSK3.HW && window.HSK3.HWI ? window.HSK3 : null);
-const hwOn = () => STD === "3" && wrSrc === "h" && S.lv >= 2 && !!hwData();
+const hwOn = () => wrSrc === "h" && S.lv >= 2 && !!hwData();
 /* cấp đang chọn trước, rồi tới chữ các cấp dưới (đề cấp 3 vẫn có thể ra chữ cấp 2) */
 function hwChars() {
   const H = hwData().HW,
@@ -15,7 +15,7 @@ function hwChars() {
 const _wrInit = wrInit;
 wrInit = function () {
   const sw = $("wrSrc");
-  sw.classList.toggle("hide", STD !== "3" || !hwData());
+  sw.classList.toggle("hide", !hwData());
   sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === wrSrc));
   if (!hwOn()) {
     _wrInit();
@@ -32,13 +32,13 @@ wrInit = function () {
 };
 function hwPanel() {
   const P = $("hwPanel");
-  if (STD !== "3" || wrSrc !== "h" || !hwData()) {
+  if (wrSrc !== "h" || !hwData()) {
     P.classList.add("hide");
     return;
   }
   P.classList.remove("hide");
   if (S.lv < 2) {
-    P.innerHTML = `<h3>Chữ phải viết tay HSK 3.0</h3><p style="margin:0">HSK 3.0 cấp 1 chưa yêu cầu viết tay (chỉ cần nhận mặt chữ). Danh sách viết tay bắt đầu từ cấp 2: <b>100 chữ</b>, cấp 3 thêm 150 (<b>250</b>), cấp 4 thêm 150 (<b>400</b>). Chọn cấp 2–4 ở thanh trên cùng để luyện.</p>`;
+    P.innerHTML = `<h3>Chữ phải viết tay HSK 3.0</h3><p style="margin:0">HSK 3.0 cấp 1 chưa yêu cầu viết tay (chỉ cần nhận mặt chữ). Danh sách viết tay bắt đầu từ cấp 2: <b>100 chữ</b>; mỗi cấp sau thêm 150 chữ (cấp 3: <b>250</b>, cấp 4: <b>400</b>, cấp 5: <b>550</b>, cấp 6: <b>700</b>). Chọn cấp 2–6 ở thanh trên cùng để luyện.</p>`;
     return;
   }
   const ok = S.hwOk || {},
@@ -47,7 +47,7 @@ function hwPanel() {
     cur = wrChars[wrI % wrChars.length],
     byLv = {};
   list.forEach((x, i) => (byLv[x.l] = byLv[x.l] || []).push([x.c, i]));
-  P.innerHTML = `<div class="hwhd"><h3 style="margin:0">Chữ phải viết tay đến HSK ${S.lv} (chuẩn 3.0)</h3><b>${done}/${list.length} chữ đã viết đúng</b></div>
+  P.innerHTML = `<div class="hwhd"><h3 style="margin:0">Chữ phải viết tay đến HSK ${S.lv} </h3><b>${done}/${list.length} chữ đã viết đúng</b></div>
 <div class="meter" style="margin:8px 0 12px"><i style="width:${(done / list.length) * 100}%"></i></div>
 <p class="muted" style="margin:0 0 10px;font-size:14px">Đề HSK 3.0 từ cấp 2 có câu viết chữ Hán bằng tay. Bấm một chữ để luyện; chữ viết đúng (theo nét, sai không quá 2 nét) được tô xanh.</p>
 ${Object.keys(byLv)
@@ -101,12 +101,12 @@ rnd = function (k, ok) {
 };
 wrInit();
 
-/* ============ 2. Luyện thi nói HSK 3.0 (cấp 3, 4) ============ */
+/* ============ 2. Luyện thi nói HSK 3.0 (cấp 3–6) ============ */
 /* Dạng đề: cấp 3 có 15 câu (8 nghe nhắc lại, 5 nhìn tranh nói câu, 2 trả lời câu hỏi);
-   cấp 4 có 5 câu (2 nghe rồi kể lại, 1 nhìn tranh nói đoạn, 2 trả lời câu hỏi).
+   cấp 4–6 có 5 câu (2 nghe rồi kể lại, 1 nhìn tranh nói đoạn, 2 trả lời câu hỏi), cấp 5–6 dài hơn.
    Máy chỉ chấm ước tính: độ khớp chữ, có dùng từ yêu cầu không, nói đủ dài không. Không chấm thanh điệu. */
 let SNX = null,
-  snLv = S.lv >= 4 ? 4 : 3,
+  snLv = Math.max(3, Math.min(6, S.lv)),
   snRec = null,
   snTxt = "",
   snTm = 0;
@@ -133,21 +133,28 @@ function snBuild(lv) {
       .slice(0, 2)
       .forEach(([q, qv, ex, vi]) => task.push({ k: "q", part: 2, q, qv, ex, vi, min: 12, sec: 40 }));
   } else {
-    shuf(N.r4 || [])
+    /* cấp 4–6: 2 câu nghe rồi kể lại, 1 câu nhìn tranh nói đoạn, 2 câu trả lời. Cấp càng cao đoạn nói càng dài */
+    const k = lv === 4 ? "4" : String(lv),
+      M = { 4: [25, 40, 45], 5: [55, 70, 80], 6: [70, 90, 100] }[lv],
+      T2 = { 4: [90, 120, 120], 5: [100, 120, 150], 6: [110, 150, 180] }[lv],
+      pic = lv === 4 ? N.p4 : N["w" + lv];
+    shuf(N["r" + k] || [])
       .slice(0, 2)
-      .forEach(([z, vi, kw]) => task.push({ k: "re", part: 0, z, vi, kw: kw.split(" "), min: 25, sec: 90 }));
-    shuf(N.p4 || [])
+      .forEach(([z, vi, kw]) => task.push({ k: "re", part: 0, z, vi, kw: kw.split(" "), min: M[0], sec: T2[0] }));
+    shuf(pic || [])
       .slice(0, 1)
-      .forEach(([pic, ws, ex, vi]) => task.push({ k: "pic", part: 1, pic, w: ws.split(" · "), ex, vi, min: 40, sec: 120 }));
-    shuf(N.q4 || [])
+      .forEach(([pic, ws, ex, vi]) => task.push({ k: "pic", part: 1, pic, w: ws.split(" · "), ex, vi, min: M[1], sec: T2[1] }));
+    shuf(N["q" + k] || [])
       .slice(0, 2)
-      .forEach(([q, qv, ex, vi]) => task.push({ k: "q", part: 2, q, qv, ex, vi, min: 45, sec: 120 }));
+      .forEach(([q, qv, ex, vi]) => task.push({ k: "q", part: 2, q, qv, ex, vi, min: M[2], sec: T2[2] }));
   }
   return task;
 }
 const SNP = {
   3: ["Nghe và nhắc lại", "Nhìn tranh nói một câu", "Trả lời câu hỏi"],
   4: ["Nghe rồi kể lại", "Nhìn tranh nói một đoạn", "Trả lời câu hỏi"],
+  5: ["Nghe rồi kể lại", "Nhìn tranh nói một đoạn", "Trả lời câu hỏi"],
+  6: ["Nghe rồi kể lại", "Nhìn tranh nói một đoạn", "Trả lời câu hỏi"],
 };
 /* chữ Hán máy nghe được (bỏ dấu câu) */
 const snHz = (t) => (numZh(String(t)).match(/[一-鿿]/g) || []).join("");
@@ -182,7 +189,7 @@ function snHome() {
   SNX = null;
   const p = SNP[snLv];
   $("tnBox").innerHTML = `<div class="tstart"><div class="tcover"><h2>Luyện thi nói HSK ${snLv} · dạng đề 3.0</h2>
-<div class="seg" id="snLv"><button data-l="3" aria-pressed="${snLv === 3}">HSK 3</button><button data-l="4" aria-pressed="${snLv === 4}">HSK 4</button></div>
+<div class="seg" id="snLv">${[3, 4, 5, 6].map((l) => `<button data-l="${l}" aria-pressed="${snLv === l}">HSK ${l}</button>`).join("")}</div>
 <div class="tparts">${
     snLv === 3
       ? `<div><span>Phần 1 · ${p[0]}</span><b>8 câu</b></div><div><span>Phần 2 · ${p[1]}</span><b>5 câu</b></div><div><span>Phần 3 · ${p[2]}</span><b>2 câu</b></div>`
@@ -192,7 +199,7 @@ function snHome() {
 <button class="btn w big" id="tnGo" style="justify-self:start">Bắt đầu</button></div>
 <div class="panel" style="margin-top:12px"><h3>Máy chấm thế nào?</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px">
 <li><b>Nhắc lại:</b> so từng chữ máy nghe được với câu mẫu.</li>
-<li><b>Nhìn tranh, trả lời, kể lại:</b> có dùng từ yêu cầu hoặc ý chính không, và nói có đủ dài không (cấp 3: một câu ≥ 7 chữ; cấp 4: một đoạn ≥ 40 chữ).</li>
+<li><b>Nhìn tranh, trả lời, kể lại:</b> có dùng từ yêu cầu hoặc ý chính không, và nói có đủ dài không (cấp 3: một câu ≥ 7 chữ; cấp 4: đoạn ≥ 40 chữ; cấp 5: ≥ 70 chữ; cấp 6: ≥ 90 chữ).</li>
 <li>Máy <b>chưa chấm thanh điệu</b> và ngữ pháp, nên điểm chỉ để tham khảo. Hãy nghe lại câu mẫu và tự sửa.</li>
 ${snSR() ? "" : "<li><b>Trình duyệt này chưa nhận được giọng nói</b>, bạn vẫn luyện được: nói to theo đề rồi tự chấm. Nên mở bằng Chrome, Edge hoặc Safari mới.</li>"}</ul></div></div>`;
 }
@@ -208,7 +215,7 @@ function snShow() {
   else if (t.k === "pic")
     body = `<p class="lq">${t.w.length > 1 ? `Nhìn tranh, nói một đoạn ngắn có dùng <span class="hz">「${t.w.join("」「")}」</span>` : `Nhìn tranh, dùng <span class="hz">「${t.w[0]}」</span> nói một câu`}</p><div class="tpic" aria-hidden="true">${t.pic}</div>`;
   else
-    body = `<p class="lq">Nghe câu hỏi rồi trả lời${SNX.lv === 4 ? " thành một đoạn (khoảng 1–2 phút)" : " (2–3 câu)"}.</p><div class="lbig"><button class="spk xl" data-tns="q" aria-label="Nghe câu hỏi">${IC.spk}</button><button class="lnk" id="tnShowQ">Xem chữ</button></div><div class="tbig2 hz hide" id="tnQ">${esc(t.q)}<div class="muted" style="font-size:15px">${esc(t.qv)}</div></div>`;
+    body = `<p class="lq">Nghe câu hỏi rồi trả lời${SNX.lv >= 4 ? " thành một đoạn (khoảng 1–2 phút)" : " (2–3 câu)"}.</p><div class="lbig"><button class="spk xl" data-tns="q" aria-label="Nghe câu hỏi">${IC.spk}</button><button class="lnk" id="tnShowQ">Xem chữ</button></div><div class="tbig2 hz hide" id="tnQ">${esc(t.q)}<div class="muted" style="font-size:15px">${esc(t.qv)}</div></div>`;
   const sample =
     t.k === "rep" ? `${t.z}<div class="py">${esc(t.py)}</div>` : esc(t.k === "re" ? t.z : t.ex);
   $("tnBox").innerHTML = `<div class="ttop"><b>HSK ${SNX.lv} · Phần ${t.part + 1}: ${p[t.part]}</b><span>Câu ${SNX.i + 1} / ${SNX.t.length}</span><span class="clock" id="tnClock">${t.sec}s</span></div>

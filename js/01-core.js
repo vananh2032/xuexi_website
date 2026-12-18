@@ -1,40 +1,27 @@
 /* Nền tảng: dữ liệu từ, trạng thái người học (lưu trên trình duyệt), XP và chuỗi ngày, âm thanh, chuyển trang, đổi cấp, trang chủ.
    Các tệp trong js/ dùng chung tên biến với nhau và phải nạp đúng thứ tự số trong index.html. */
 
-const HD = window.HSK || { T: {}, SEN: {}, RD: {}, DLG: {} };
-/* Chuẩn HSK: "3" = HSK 3.0 (đề cương 2025, thi từ 13/12/2026), "2" = HSK 2.0.
-   Người mới mặc định HSK 3.0; người đã có tiến độ giữ HSK 2.0 cho tới khi tự đổi ở Hồ sơ.
-   Đổi chuẩn thì tải lại trang, vì danh sách từ của mỗi cấp khác nhau. */
-const STD = (() => {
-  if (!window.HSK3) return "2";
-  try {
-    const t = JSON.parse(localStorage.getItem("hanyu-v1") || "null");
-    return !t ? "3" : t.std === "3" ? "3" : "2";
-  } catch (e) {
-    return "2";
-  }
-})();
-if (STD === "3") HD.T = window.HSK3.T;
-/* Phần tiến độ gắn với vị trí bài/cấp nên tách riêng cho từng chuẩn; từ đã thuộc, lịch ôn, XP… dùng chung. */
+const HD = window.HSK || { SEN: {}, RD: {}, DLG: {} };
+/* Trang học theo HSK 3.0 (đề cương 2025, kỳ thi từ 13/12/2026), 6 cấp. Chuẩn HSK 2.0 cũ đã bỏ. */
+const LVS = [1, 2, 3, 4, 5, 6];
+HD.T = window.HSK3.T;
+/* tiến độ gắn với vị trí bài/cấp; từ đã thuộc, lịch ôn, XP… là phần chung */
 const STD_KEYS = ["les", "test", "testF", "open", "lv", "gok"];
-function stdView(s, to) {
-  const cur = s.std || "2";
-  if (cur === to) return s;
+/* Người dùng từng học HSK 2.0: chuyển sang 3.0, giữ từ đã thuộc, lịch ôn, XP, chuỗi ngày;
+   tiến độ bài/thi lấy từ phần 3.0 nếu từng học, nếu không thì bắt đầu lại ở HSK 1. */
+function to3(s) {
+  if (!s || s.std === "3") return s;
   const o = Object.assign({}, s),
-    alt = Object.assign({}, s.alt || {}),
-    keep = {};
-  STD_KEYS.forEach((k) => (keep[k] = s[k]));
-  alt[cur] = keep;
-  const nx = alt[to] || {};
-  STD_KEYS.forEach((k) => (o[k] = nx[k] != null ? nx[k] : k === "lv" ? 1 : {}));
-  delete alt[to];
-  o.alt = alt;
-  o.std = to;
+    a = (s.alt && s.alt["3"]) || {};
+  STD_KEYS.forEach((k) => (o[k] = a[k] != null ? a[k] : k === "lv" ? 1 : {}));
+  o.std = "3";
+  delete o.alt;
+  delete o.g3;
   return o;
 }
 const TOP = {},
   W = {};
-for (const l of [1, 2, 3, 4]) {
+for (const l of LVS) {
   TOP[l] = (HD.T[l] || []).map((t, ti) => ({
     t: t.t,
     ws: t.w.split(";").map((x) => {
@@ -147,17 +134,7 @@ try {
   const t = JSON.parse(localStorage.getItem("hanyu-v1") || "null");
   if (t) S = Object.assign(S, t);
 } catch (e) {}
-if (!S.std) S.std = STD;
-/* một lần: ngữ pháp đã nắm (gok) giờ tách theo chuẩn, vì danh sách điểm ngữ pháp HSK 2.0 và 3.0 khác nhau */
-if (!S.g3) {
-  if (S.std === "3" && S.gok && Object.keys(S.gok).length) {
-    S.alt = Object.assign({}, S.alt);
-    S.alt["2"] = Object.assign({}, S.alt["2"]);
-    if (!S.alt["2"].gok) S.alt["2"].gok = S.gok;
-    S.gok = {};
-  }
-  S.g3 = 1;
-}
+S = to3(S);
 const save = () => {
   try {
     localStorage.setItem("hanyu-v1", JSON.stringify(S));
@@ -431,7 +408,7 @@ function segs(id, fn) {
 /* home */
 function home() {
   let learned = 0;
-  $("bookRows").innerHTML = [1, 2, 3, 4]
+  $("bookRows").innerHTML = LVS
     .map((l) => {
       const ws = W[l];
       let n = 0;
@@ -453,7 +430,7 @@ function home() {
       bs.textContent =
         learned +
         " / " +
-        [1, 2, 3, 4].reduce((a, l) => a + W[l].length, 0) +
+        LVS.reduce((a, l) => a + W[l].length, 0) +
         " từ đã nhớ · bấm để xem chi tiết từng chữ";
   }
   $("sXp").textContent = S.xp;
@@ -566,11 +543,11 @@ function dash() {
       })
       .join("");
   }
-  const NW = [0, 150, 300, 600, 1200];
-  $("hskR").innerHTML = [1, 2, 3, 4]
+  const NW = [0, 300, 500, 1000, 2000, 3600, 5400];
+  $("hskR").innerHTML = LVS
     .map(
       (l) =>
-        `<button data-hl="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "ps" : lvOpen(l) ? "" : "lk"}"><span class="sl">${["", "一", "二", "三", "四"][l]}</span><span><b>HSK ${l}</b><small>${NW[l]} từ · ${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</small></span></button>`,
+        `<button data-hl="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "ps" : lvOpen(l) ? "" : "lk"}"><span class="sl">${["", "一", "二", "三", "四", "五", "六"][l]}</span><span><b>HSK ${l}</b><small>${NW[l]} từ · ${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</small></span></button>`,
     )
     .join("");
   miniBoard();
@@ -623,7 +600,7 @@ $("topS").onsubmit = (e) => {
   const hit = (l) =>
     W[l].some((w) => w.h.includes(q) || (sq && strip(w.p).includes(sq)) || w.m.toLowerCase().includes(ql));
   if (!hit(S.lv)) {
-    const l = [1, 2, 3, 4].find(hit);
+    const l = LVS.find(hit);
     if (l) setLv(l);
   }
   $("wlQ").value = q;
