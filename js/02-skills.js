@@ -93,6 +93,10 @@ function fcShow() {
     $("fcH2").textContent = "";
     $("fcP").textContent = "";
     $("fcM").textContent = wr ? "Sổ từ sai đang trống!" : "Hôm nay đã ôn xong!";
+    $("fcSeal").textContent = "";
+    $("fcBox").textContent = "";
+    $("fcEx").innerHTML = "";
+    $("fc").classList.remove("stack", "stack2");
     $("fcCount").textContent = wr
       ? "Từ nào bạn làm sai sẽ được ghi vào sổ để ôn lại."
       : 'Chuyển sang "Lần lượt" để xem lại toàn bộ.';
@@ -105,7 +109,18 @@ function fcShow() {
   $("fcM").textContent = w.m;
   $("fcHv").textContent = hvOf(w.h) ? "Hán Việt: " + hvOf(w.h) : "";
   const b = S.box[w.h] || 0;
-  $("fcBox").textContent = b ? "Hộp nhớ " + b + " / 5" : "Từ mới";
+  const sl = b ? "Hộp " + b + "/5" : "Từ mới";
+  $("fcBox").textContent = sl;
+  $("fcSeal").textContent = sl;
+  $("fcSeal").classList.toggle("new", !b);
+  $("fcBox").classList.toggle("new", !b);
+  const left = fcMode === "all" ? words().length : fcQ.length;
+  $("fc").classList.toggle("stack", left > 1);
+  $("fc").classList.toggle("stack2", left > 2);
+  const se = (typeof senOf === "function" && senOf(w, S.lv)) || null;
+  $("fcEx").innerHTML = se
+    ? `<span class="hz">${esc(se[0].replace(/ /g, ""))}</span><i>${esc(se[1])}</i><em>${esc(se[2])}</em>`
+    : "";
   $("fcCount").textContent =
     fcMode === "wrong"
       ? `Sổ từ sai: còn ${fcQ.length} từ`

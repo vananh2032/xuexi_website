@@ -1094,3 +1094,44 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 .wrap{max-width:clamp(1240px,78vw,2000px)}
 @media(min-width:1800px){.hwide .hcard{min-height:440px}.hwide .hcard .htx h1{font-size:clamp(44px,3.2vw,64px)}}
 @media(min-width:1800px){.hwide .htx{max-width:min(900px,62%)}.hwide .hcard .htx h1{font-size:clamp(44px,2.8vw,60px)}}
+
+/* ===== Thẻ học: tấm thẻ giấy với ô mễ tự và ấn đỏ ===== */
+.fc{position:relative;--paper:light-dark(#fffdf9,#241d1f);--ink2:light-dark(#2a1b1e,#f2ece8)}
+.fc::before,.fc::after{content:"";position:absolute;inset:0;border-radius:22px;background:var(--paper);border:1.5px solid var(--line);opacity:0;transition:opacity .25s,transform .25s;z-index:0}
+.fc.stack::before{opacity:1;transform:translate(7px,9px) rotate(1.6deg)}
+.fc.stack2::after{opacity:1;transform:translate(-6px,15px) rotate(-1.8deg);z-index:-1}
+.fc.stack::before{z-index:-1}
+.fcin{z-index:1;min-height:380px;border-radius:22px}
+.face{border-radius:22px;background:var(--paper);border:1.5px solid var(--line);box-shadow:0 16px 24px -14px light-dark(rgb(120 40 30/.25),rgb(0 0 0/.6))}
+.fc+.fcbar{margin-top:30px}
+.front{background-image:none!important;padding-top:56px}
+.back{background:var(--paper)!important;color:var(--ink);gap:4px;align-content:center}
+.back::before{content:"";position:absolute;left:28px;right:28px;top:0;height:5px;border-radius:0 0 6px 6px;background:var(--red)}
+.mzg{position:relative;width:min(100%,260px);aspect-ratio:1;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--red) 55%,transparent);border-radius:6px;
+ background:
+  linear-gradient(to top right,transparent calc(50% - .6px),color-mix(in srgb,var(--red) 28%,transparent) 50%,transparent calc(50% + .6px)),
+  linear-gradient(to bottom right,transparent calc(50% - .6px),color-mix(in srgb,var(--red) 28%,transparent) 50%,transparent calc(50% + .6px)),
+  linear-gradient(to right,transparent calc(50% - .6px),color-mix(in srgb,var(--red) 38%,transparent) 50%,transparent calc(50% + .6px)),
+  linear-gradient(to bottom,transparent calc(50% - .6px),color-mix(in srgb,var(--red) 38%,transparent) 50%,transparent calc(50% + .6px))}
+.front .hz{font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC",serif;font-size:clamp(86px,13vw,140px);font-weight:600;line-height:1;color:var(--ink2)}
+.back .hz{font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC",serif;font-size:54px;font-weight:600;color:var(--ink2);line-height:1.1}
+.back .py{font-size:clamp(26px,3.4vw,34px);font-weight:700;color:var(--red)}
+.back .mn{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--ink)}
+.fc .back .hvt{color:var(--redd);opacity:1;font-size:14px;font-weight:700;margin-top:4px;padding:3px 12px;border:1.5px solid currentColor;border-radius:5px}
+.fc .back .hvt:empty{display:none}
+.seal{position:absolute;top:16px;left:18px;padding:5px 10px;border-radius:6px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.02em;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px color-mix(in srgb,#fff 40%,transparent)}
+.seal:empty{display:none}
+.seal.new{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.fcex{display:grid;gap:1px;margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line);width:min(100%,420px)}
+.fcex:empty{display:none}
+.fcex .hz{font-family:"Noto Sans SC",sans-serif;font-size:19px;font-weight:600}
+.fcex i,.fcex em{font-style:normal;font-size:13.5px;color:var(--mut)}
+.hint{bottom:14px}
+.fcbar #fcYes{padding-inline:26px}
+@media(max-width:600px){.fcin{min-height:330px}.mzg{width:min(70vw,220px)}.back .hz{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.fcin,.fc::before,.fc::after{transition:none}}
+/* thẻ làm quen từ mới và ô trong danh sách cùng ngôn ngữ giấy + mễ tự */
+.ic{position:relative;border:1.5px solid var(--line);border-bottom-width:4px;background:var(--card) linear-gradient(color-mix(in srgb,var(--red) 18%,transparent),color-mix(in srgb,var(--red) 18%,transparent)) center 50px/1px 62px no-repeat}
+.ic .hz{font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC",serif;font-weight:600}
+.wi .hz{font-family:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC",serif}
+.back .fcex .hz{font-family:"Noto Sans SC",sans-serif;font-size:19px;font-weight:600}
