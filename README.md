@@ -121,7 +121,12 @@ Rules ở bước 5 cũng chống gian lận bảng xếp hạng: không ai tự
 
 Khoảng 1.700 từ vựng có **bản ghi âm người đọc thật** trong thư mục `audio/`, nên nghe được cả trên máy không có giọng tiếng Trung. 60 từ khác có bản ghép từ bản ghi từng âm tiết (đã áp dụng biến điệu), chỉ dùng khi máy không có giọng tiếng Trung. Từ chưa có bản ghi, cùng các câu và bài đọc, dùng giọng đọc có sẵn trong máy người học (Web Speech API). Nếu máy chưa có giọng này, trang hiện hướng dẫn cài cho iPhone, Android, Windows và Mac (Hồ sơ → Cài đặt → Cách cài giọng), và cho chọn giọng khi máy có nhiều giọng.
 
-Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari. Máy chỉ nhận ra chữ, **chưa chấm được thanh điệu**; trang có ghi rõ điều này cho người học.
+Nhận giọng nói ở phần Luyện nói dùng tính năng có sẵn của Chrome, Edge và Safari. Máy chỉ nhận ra chữ, nên có thêm nút **Chấm thanh điệu**: ghi âm bằng micro, đo cao độ giọng (F0) ngay trong trình duyệt, tách từng âm tiết rồi so với thanh mong đợi (có biến điệu 3+3, 不, 一). Âm thanh không gửi đi đâu.
+
+- Mã: `js/17-thanh-dieu.js` (phân tích, chạy được cả trong Node) và `js/18-cham-thanh-dieu.js` (giao diện).
+- Cách làm: dò F0 bằng thuật toán YIN, sửa lỗi nhảy quãng tám, lọc trung vị, đổi sang nửa cung, chia âm tiết theo đoạn có tiếng, rồi một mô hình hồi quy logistic nhỏ (12 đặc trưng) phân loại thanh 1–4. Ý tưởng tham khảo: [tonara](https://github.com/dima-xd/tonara) (MIT), [pitchy](https://github.com/ianprime0509/pitchy) (0BSD) và bài báo YIN (de Cheveigné & Kawahara, 2002). Mã viết lại từ đầu, không sao chép.
+- Độ chính xác đo trên chính các bản ghi người đọc thật trong `audio/` (kiểm chéo theo từng từ): khoảng 87% mỗi âm tiết (thanh 1 95%, thanh 2 93%, thanh 3 64%, thanh 4 89%). Người học phát âm lệch sẽ khó hơn người bản ngữ, nên kết quả chỉ là gợi ý.
+- Kiểm thử và huấn luyện lại: `node tools/kiem-thu-thanh-dieu.js` (cần ffmpeg), rồi `python3 tools/huan-luyen-thanh-dieu.py`.
 
 ## Nguồn dữ liệu
 

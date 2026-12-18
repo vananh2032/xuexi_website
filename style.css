@@ -1172,3 +1172,23 @@ html.cute .snb{background:var(--soft)}
 /* nhãn trạng thái cấp: Đang mở = xanh lá, Đã vượt = xanh đậm */
 .hskr button:not(.lk):not(.ps) .lst{background:#dcfce7;color:#15803d}
 .hskr .ps .lst{background:#15803d;color:#fff}
+/* chấm thanh điệu (trang Luyện nói) */
+.tcBox{display:grid;gap:8px;justify-items:center;width:100%;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.tcBox .btn.on{background:var(--red);animation:pulse 1.2s infinite}
+.tcHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tcHead b{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--jade)}
+.tcHead span{font-weight:600}
+.tcChart{display:block;width:100%;height:auto;margin-top:8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.tcKey{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:4px}
+.tcKey .ln{display:inline-block;width:22px;border-top:3px solid var(--ink);vertical-align:middle;margin-right:4px}
+.tcKey .ln.dash{border-top-style:dotted}
+.tcList{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.tsy{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 10px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);border-inline-start-width:5px}
+.tsy .hz{font-size:20px;font-weight:700}
+.tsy b{font-weight:800}
+.tsy small{font-size:13px;color:var(--mut);grid-column:1/-1}
+.tsy.ok{border-color:var(--jade);background:var(--jadebg)}
+.tsy.near{border-color:#c98a00}
+.tsy.no{border-color:var(--red)}
+.tsy.neu{opacity:.8}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 22%,transparent)}}
