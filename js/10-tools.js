@@ -528,7 +528,7 @@ function profRender() {
   }
   $("frz").innerHTML =
     `<span class="ice" aria-hidden="true">冰</span><span><b>${S.frz || 0}/2 băng giữ chuỗi</b><small>Học đủ mỗi 7 ngày liên tiếp được tặng 1 băng. Lỡ nghỉ một ngày, băng tự dùng để giữ chuỗi.</small></span>`;
-  $("mute2").textContent = S.mute ? "Bật âm hiệu" : "Tắt âm hiệu";
+  
   $("hvB").textContent = "Âm Hán Việt: " + (S.hvOff ? "Tắt" : "Bật");
   $("recB").textContent = "Giọng đọc từ vựng: " + (S.recOff ? "Chỉ giọng máy" : "Giọng người thật");
   $("recVol").value = Math.round(recVol() * 100);
@@ -571,12 +571,6 @@ $("recVol").onchange = () => {
 $("recVolTest").onclick = () => {
   say("学习");
   setTimeout(() => say("我们一起学习汉语吧。"), 1400);
-};
-$("mute2").onclick = () => {
-  S.mute = !S.mute;
-  save();
-  muteUI();
-  profRender();
 };
 $("hideMe").onclick = () => {
   S.hideBoard = !S.hideBoard;

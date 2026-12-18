@@ -5,7 +5,7 @@ const stkSvg=t=>`<svg viewBox="0 0 64 64" aria-hidden="true">${t.s}</svg>`;
 function stkGive(){S.stk=S.stk||{};const miss=STK.filter(t=>!S.stk[t.id]),pool=miss.length&&Math.random()<.8?miss:STK,t=pool[Math.floor(Math.random()*pool.length)];const nw=!S.stk[t.id];S.stk[t.id]=(S.stk[t.id]||0)+1;save();return{t,nw}}
 const isCute=()=>document.documentElement.classList.contains('cute');
 function cuteSet(on){document.documentElement.classList.toggle('cute',on);try{localStorage.setItem('xuexi-cute',on?'1':'0')}catch(e){}cuteUI()}
-function cuteUI(){const on=isCute();if($('cuteT'))$('cuteT').setAttribute('aria-pressed',on);if($('cuteB'))$('cuteB').textContent='Chế độ dễ thương: '+(on?'Bật':'Tắt')}
-$('cuteT').onclick=()=>cuteSet(!isCute());$('cuteB').onclick=()=>cuteSet(!isCute());cuteUI();
+function cuteUI(){const on=isCute();if($('cuteT'))$('cuteT').setAttribute('aria-pressed',on);}
+$('cuteT').onclick=()=>cuteSet(!isCute());cuteUI();
 let lastPt=null;addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY]},true);
 function heartPop(){if(!isCute()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const[x,y]=lastPt||[innerWidth/2,innerHeight/2];for(let i=0;i<5;i++){const h=document.createElement('i');h.className='hpop';h.textContent='♥';h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--dx',(Math.random()*90-45)+'px');h.style.setProperty('--d',(i*.06)+'s');h.style.fontSize=(14+Math.random()*12)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}}

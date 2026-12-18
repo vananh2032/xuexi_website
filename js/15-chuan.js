@@ -16,8 +16,7 @@ function stdUI() {
   const i = $("stdInfo");
   if (i)
     i.innerHTML =
-      STD_TXT[STD] +
-      " Mỗi chuẩn có tiến độ bài học, cấp đã mở và điểm thi thử riêng; từ đã thuộc, lịch ôn, XP và chuỗi ngày dùng chung.";
+      STD_TXT[STD];
 }
 if ($("stdSeg"))
   $("stdSeg").onclick = (e) => {
