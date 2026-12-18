@@ -139,7 +139,7 @@ function revRender() {
     fresh = !S.xp && !Object.keys(S.les).length && !S.place;
   let h = "";
   if (fresh)
-    h += `<div class="card rev place"><span class="revi hz">测</span><div><b>Bạn đã biết chút tiếng Trung?</b><small>Làm bài xếp lớp 10 câu (khoảng 2 phút) để biết nên bắt đầu từ HSK mấy.</small></div><div class="revb"><button class="btn p" id="plGo">Làm bài xếp lớp</button><button class="btn" id="plNo">Học từ đầu</button></div></div>`;
+    h += `<div class="card rev place"><span class="revi hz">测</span><div><b>Bạn đã biết chút tiếng Trung?</b><small>Làm bài xếp lớp 14 câu (khoảng 3 phút) để biết nên bắt đầu từ HSK mấy.</small></div><div class="revb"><button class="btn p" id="plGo">Làm bài xếp lớp</button><button class="btn" id="plNo">Học từ đầu</button></div></div>`;
   if (wr || du)
     h += `<div class="card rev"><span class="revi hz">复</span><div><b>Ôn tập hôm nay</b><small>${[du ? du + " thẻ đến hạn ôn" : "", wr ? wr + " từ trong sổ từ sai" : ""].filter(Boolean).join(" · ")}. Ôn 5 phút để không quên.</small></div><div class="revb">${du ? `<button class="btn p" data-go="due">Ôn thẻ đến hạn</button>` : ""}${wr ? `<button class="btn ${du ? "" : "p"}" data-go="wrong">Ôn từ sai</button>` : ""}</div></div>`;
   el.innerHTML = h;
@@ -162,7 +162,7 @@ function revRender() {
   };
 }
 
-/* bài xếp lớp: 10 câu (3 HSK1, 3 HSK2, 2 HSK3, 2 HSK4), chọn nghĩa đúng */
+/* bài xếp lớp: 14 câu (3 HSK1, 3 HSK2, 2 mỗi cấp 3–6), chọn nghĩa đúng */
 let PL = null;
 function placeStart() {
   const pick = (a, n) => a.slice().sort(() => Math.random() - 0.5).slice(0, n);
@@ -172,6 +172,8 @@ function placeStart() {
     [2, 3],
     [3, 2],
     [4, 2],
+    [5, 2],
+    [6, 2],
   ].forEach(([l, n]) =>
     pick(W[l], n).forEach((w) => {
       const wrong = pick(
@@ -181,7 +183,7 @@ function placeStart() {
       qs.push({ l, w, o: pick([w.m, ...wrong], 4) });
     }),
   );
-  PL = { qs, i: 0, ok: { 1: 0, 2: 0, 3: 0, 4: 0 } };
+  PL = { qs, i: 0, ok: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } };
   let m = $("plModal");
   if (!m) {
     m = document.createElement("div");
@@ -243,15 +245,17 @@ function placeEnd() {
   if (k[1] >= 2) rec = 2;
   if (rec === 2 && k[2] >= 2) rec = 3;
   if (rec === 3 && k[3] >= 2) rec = 4;
+  if (rec === 4 && k[4] >= 2) rec = 5;
+  if (rec === 5 && k[5] >= 2) rec = 6;
   S.place = rec;
   save();
-  const total = k[1] + k[2] + k[3] + k[4],
+  const total = k[1] + k[2] + k[3] + k[4] + k[5] + k[6],
     open = lvOpen(rec);
   const btn =
     rec === 1 || open
       ? `<button class="btn p big" data-plstart="${rec}">Bắt đầu học HSK ${rec}</button>`
       : `<button class="btn p big" data-plstart="${rec - 1}" data-t="1">Thi thử HSK ${rec - 1} để mở HSK ${rec}</button><button class="btn big" data-plstart="1">Học từ HSK 1</button>`;
-  $("plModal").innerHTML = `<div class="plbox"><button class="plx" data-plx aria-label="Đóng">✕</button><div class="plres"><small>HSK</small>${rec}</div><h2>Gợi ý: bắt đầu từ HSK ${rec}</h2><p class="muted">Bạn đúng ${total}/10 câu (HSK 1: ${k[1]}/3 · HSK 2: ${k[2]}/3 · HSK 3: ${k[3]}/2 · HSK 4: ${k[4]}/2).${rec > 1 && !open ? ` Các cấp mở lần lượt: đạt từ 60% bài thi thử HSK ${rec - 1} là mở được HSK ${rec}.` : ""}</p><div class="setrow" style="justify-content:center">${btn}</div></div>`;
+  $("plModal").innerHTML = `<div class="plbox"><button class="plx" data-plx aria-label="Đóng">✕</button><div class="plres"><small>HSK</small>${rec}</div><h2>Gợi ý: bắt đầu từ HSK ${rec}</h2><p class="muted">Bạn đúng ${total}/14 câu (HSK 1: ${k[1]}/3 · HSK 2: ${k[2]}/3 · HSK 3: ${k[3]}/2 · HSK 4: ${k[4]}/2 · HSK 5: ${k[5]}/2 · HSK 6: ${k[6]}/2).${rec > 1 && !open ? ` Các cấp mở lần lượt: đạt từ 60% bài thi thử HSK ${rec - 1} là mở được HSK ${rec}.` : ""}</p><div class="setrow" style="justify-content:center">${btn}</div></div>`;
   revRender();
 }
 

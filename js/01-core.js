@@ -361,6 +361,14 @@ function snavMove(now) {
 }
 addEventListener("resize", () => snavMove(true));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => snavMove(true));
+$("skipLk").onclick = (e) => {
+  e.preventDefault();
+  const m = document.querySelector("main.view:not(.hide)");
+  if (m) {
+    m.setAttribute("tabindex", "-1");
+    m.focus({ preventScroll: false });
+  }
+};
 function route() {
   let v = location.hash.slice(1);
   if (!VIEWS.includes(v)) v = "home";

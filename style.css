@@ -1172,3 +1172,9 @@ html.cute .snb{background:var(--soft)}
 /* nhãn trạng thái cấp: Đang mở = xanh lá, Đã vượt = xanh đậm */
 .hskr button:not(.lk):not(.ps) .lst{background:#dcfce7;color:#15803d}
 .hskr .ps .lst{background:#15803d;color:#fff}
+
+/* trợ năng: liên kết bỏ qua, vùng nhấn đủ lớn trên màn hình cảm ứng */
+.skip{position:fixed;left:12px;top:-60px;z-index:9999;padding:10px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:12px}
+main.view:focus{outline:none}
+@media(pointer:coarse){.tlogo{min-height:44px;display:inline-flex;align-items:center}.lvlinks a,.foot a,footer a{display:inline-block;padding:11px 3px}.btn.sm,.chip{min-height:40px}}

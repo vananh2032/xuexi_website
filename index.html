@@ -19,13 +19,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tiếng Trung">
-<meta name="claude:search" content="Chinh phục tiếng Trung: ứng dụng học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK4, dùng tốt trên điện thoại. Lộ trình chia thành chặng theo chủ đề với các ải phải vượt, thẻ từ ôn ngắt quãng, luyện nghe nói đọc viết, ngữ pháp, hội thoại, bộ thủ và mẹo nhớ chữ, trò chơi chữ Hán, thi thử tính giờ, hồ sơ học viên và bảng xếp hạng. Giao diện đỏ son điểm hồng với linh vật rồng đỏ chibi đang đọc sách và logo chữ ký Vân Anh, giống Duolingo.">
+<meta name="claude:search" content="Chinh phục tiếng Trung: ứng dụng học tiếng Trung kiểu trò chơi cho người Việt, từ con số 0 đến HSK 6 (chuẩn HSK 3.0), dùng tốt trên điện thoại. Lộ trình chia thành chặng theo chủ đề với các ải phải vượt, thẻ từ ôn ngắt quãng, luyện nghe nói đọc viết, ngữ pháp, hội thoại, bộ thủ và mẹo nhớ chữ, trò chơi chữ Hán, thi thử tính giờ, hồ sơ học viên và bảng xếp hạng. Giao diện đỏ son điểm hồng với linh vật rồng đỏ chibi đang đọc sách và logo chữ ký Vân Anh, giống Duolingo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261218t">
 </head>
 <body>
+<a class="skip" href="#main" id="skipLk">Bỏ qua, tới nội dung</a>
 
 <aside class="sbar" aria-label="Thanh bên">
   <a class="logo" href="#home"><span class="lm"><svg><use href="#mascot"/></svg></span><span><b>Chinh phục<br>tiếng Trung</b><small>by Vân Anh</small></span></a>
@@ -108,7 +109,7 @@
    <div class="htx">
     <a class="hpill" href="#bai-hoc"><span class="sl">中</span>Đang học <b id="sLv">HSK 1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <h1><span id="hGreet">Xin chào</span>,<br><em id="hName">bạn</em>! 👋</h1>
-    <p>Mỗi ngày một bài nhỏ, mỗi bài một bước gần hơn tới HSK&nbsp;4.</p>
+    <p>Mỗi ngày một bài nhỏ, mỗi bài một bước gần hơn tới HSK&nbsp;6.</p>
     <a class="hgo" id="heroGoA" href="#bai-hoc"><span id="heroGo">Học bài tiếp theo</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     <div class="hmeta"><span><b id="sLearn">0</b>từ đã nhớ</span><span><b id="sXp">0</b>tổng XP</span><span><b id="sGates">0</b>cúp chặng</span></div>
    </div>
