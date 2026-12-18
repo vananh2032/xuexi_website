@@ -200,7 +200,7 @@ function snHome() {
 <div class="panel" style="margin-top:12px"><h3>Máy chấm thế nào?</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px">
 <li><b>Nhắc lại:</b> so từng chữ máy nghe được với câu mẫu.</li>
 <li><b>Nhìn tranh, trả lời, kể lại:</b> có dùng từ yêu cầu hoặc ý chính không, và nói có đủ dài không (cấp 3: một câu ≥ 7 chữ; cấp 4: đoạn ≥ 40 chữ; cấp 5: ≥ 70 chữ; cấp 6: ≥ 90 chữ).</li>
-<li>Máy <b>chưa chấm thanh điệu</b> và ngữ pháp, nên điểm chỉ để tham khảo. Hãy nghe lại câu mẫu và tự sửa.</li>
+<li>Điểm thi nói <b>chưa tính thanh điệu</b> và ngữ pháp, nên chỉ để tham khảo. Muốn kiểm tra thanh điệu, dùng nút <b>Chấm thanh điệu</b> ở chế độ Từ hoặc Câu.</li>
 ${snSR() ? "" : "<li><b>Trình duyệt này chưa nhận được giọng nói</b>, bạn vẫn luyện được: nói to theo đề rồi tự chấm. Nên mở bằng Chrome, Edge hoặc Safari mới.</li>"}</ul></div></div>`;
 }
 function snShow() {
