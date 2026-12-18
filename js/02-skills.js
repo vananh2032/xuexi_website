@@ -250,6 +250,7 @@ function grade(g) {
     d: +n.d.toFixed(3),
     s: +n.s.toFixed(3),
     t: T,
+    f: prev && prev.f ? prev.f : T,
     n: (prev ? prev.n || 0 : 0) + 1,
     l: (prev ? prev.l || 0 : 0) + (g === 1 ? 1 : 0),
     u: g === 1 ? 0 : T + fsIv(n.s) * 864e5,
@@ -958,12 +959,15 @@ function hwQuiz() {
     onComplete: ({ totalMistakes: m }) => {
       const ok = m <= 2;
       $("wrFb").className = "fb " + (ok ? "ok" : "no");
+      const stars = m === 0 ? "★★★" : m <= 2 ? "★★☆" : "★☆☆";
       $("wrFb").textContent =
-        m === 0
+        stars +
+        "  " +
+        (m === 0
           ? "Hoàn hảo! Đúng hết nét và thứ tự nét."
           : ok
             ? `Tốt lắm! Sai ${m} nét.`
-            : `Sai ${m} nét. Bấm "Xem mẫu" rồi viết lại nhé.`;
+            : `Sai ${m} nét. Bấm "Xem mẫu" rồi viết lại nhé.`);
       if (ok) {
         gain(5);
         beep("ok");

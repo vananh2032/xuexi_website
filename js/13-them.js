@@ -128,7 +128,7 @@ async function cupShare(lv, ti) {
 function dueCount() {
   const now = Date.now();
   let n = 0;
-  for (const w of W[S.lv] || []) if (S.due[w.h] && S.due[w.h] <= now) n++;
+  for (const w of W[S.lv] || []) if (S.box[w.h] > 0 && (S.due[w.h] || 0) <= now) n++;
   return n;
 }
 function revRender() {
@@ -380,3 +380,61 @@ try {
   revRender();
   if (!$("v-ho-so").classList.contains("hide")) profRender();
 } catch (e) {}
+
+
+/* ---------- Hồ sơ › Ôn tập: thống kê thẻ từ (FSRS) ---------- */
+function revStat() {
+  const el = $("revStat");
+  if (!el) return;
+  const ws = W[S.lv] || [],
+    T = today0(),
+    DAY = 864e5;
+  let firm = 0,
+    learning = 0,
+    rsum = 0,
+    rn = 0;
+  const fc = new Array(14).fill(0);
+  let nxt = 0;
+  for (const w of ws) {
+    const b = S.box[w.h] || 0;
+    if (!b) continue;
+    b >= 3 ? firm++ : learning++;
+    const m = fsGet(w.h);
+    if (m) {
+      rsum += fsR(fsDays(m), m.s);
+      rn++;
+    }
+    const u = S.due[w.h] || 0,
+      k = Math.max(0, Math.floor((u - T) / DAY));
+    k < 14 ? fc[k]++ : nxt++;
+  }
+  const fresh = ws.length - firm - learning,
+    avg = rn ? Math.round((rsum / rn) * 100) : null,
+    mx = Math.max(1, ...fc);
+  /* tốc độ học: số từ bắt đầu học trong 14 ngày gần đây (chỉ tính từ có ghi ngày bắt đầu) */
+  let recent = 0;
+  for (const h in S.fs || {}) if (S.fs[h].f && S.fs[h].f > T - 14 * DAY && WALL[h] && WALL[h].l === S.lv) recent++;
+  const rate = recent / 14;
+  let eta = "Học thêm vài ngày để có ước tính.";
+  if (!fresh) eta = "Bạn đã bắt đầu học mọi từ của cấp này.";
+  else if (recent >= 3) {
+    const d = new Date(T + Math.ceil(fresh / rate) * DAY);
+    eta = `Với tốc độ ~${rate.toFixed(1).replace(".", ",")} từ mới mỗi ngày, bạn bắt đầu học hết từ HSK ${S.lv} vào ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}.`;
+  }
+  const lab = (i) => (i === 0 ? "Nay" : i === 1 ? "Mai" : ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][new Date(T + i * DAY).getDay()]);
+  el.innerHTML = `<h3>Thống kê thẻ từ HSK ${S.lv}</h3>
+  <div class="rsg"><div><b>${firm}</b><span>nhớ vững</span></div><div><b>${learning}</b><span>đang học</span></div><div><b>${fresh}</b><span>chưa học</span></div><div><b>${avg == null ? "–" : avg + "%"}</b><span>khả năng nhớ</span></div></div>
+  <h4 class="rsh">Thẻ đến hạn 14 ngày tới</h4>
+  <div class="rsbars" role="img" aria-label="Số thẻ đến hạn mỗi ngày trong 14 ngày tới: ${fc.join(", ")}">${fc.map((n, i) => `<div class="rsb"><i style="height:${Math.round((n / mx) * 100)}%" title="${n} thẻ"></i><em>${n || ""}</em><span>${lab(i)}</span></div>`).join("")}</div>
+  <p class="note">${nxt ? nxt + " thẻ nữa đến hạn sau đó. " : ""}Ngày "Nay" gồm cả thẻ quá hạn. "Khả năng nhớ" là xác suất bạn còn nhớ trung bình các từ đã học, theo mô hình FSRS.</p>
+  <p class="note"><b>Dự kiến:</b> ${eta}</p>`;
+}
+{
+  const _pr = profRender;
+  profRender = function () {
+    _pr();
+    try {
+      revStat();
+    } catch (e) {}
+  };
+}

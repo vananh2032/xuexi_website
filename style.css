@@ -1202,3 +1202,15 @@ main.view:focus{outline:none}
 .wpm{margin:8px 0 12px;font-size:16px;font-weight:600}
 .wpb{display:flex;gap:8px;flex-wrap:wrap}.wpb .btn{min-height:40px;padding:0 12px;font-size:14px;flex:1 1 auto;justify-content:center}.wpb .btn:disabled{opacity:.55;cursor:default}
 .bb .w{cursor:pointer}
+
+/* thống kê thẻ từ */
+.rsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.rsg div{padding:10px 8px;border-radius:14px;background:var(--soft);text-align:center}
+.rsg b{display:block;font-size:22px;line-height:1.2}.rsg span{font-size:12px;color:var(--mut)}
+.rsh{margin:16px 0 6px;font-size:14px;color:var(--mut)}
+.rsbars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px}
+.rsb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;position:relative}
+.rsb i{display:block;width:100%;max-width:22px;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--red),color-mix(in srgb,var(--red) 55%,#ff8fb8))}
+.rsb:first-child i{background:linear-gradient(180deg,var(--jade),color-mix(in srgb,var(--jade) 60%,#fff))}
+.rsb em{font-style:normal;font-size:11px;font-weight:700;order:-1;min-height:14px}.rsb span{font-size:10.5px;color:var(--mut);margin-top:3px}
+@media(max-width:420px){.rsg b{font-size:19px}.rsb span{font-size:9.5px}}
