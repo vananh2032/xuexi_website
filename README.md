@@ -9,7 +9,9 @@ Trang web học tiếng Trung kiểu trò chơi cho người Việt, từ con s�
 - Xuất danh sách từ hoặc sổ từ sai sang Anki; thông báo nhắc học hằng ngày.
 - Luyện phát âm, nghe, nói (chấm bằng nhận giọng nói), đọc, viết chữ **theo đúng thứ tự nét** (Hanzi Writer), gõ pinyin, xếp câu.
 - Trang chi tiết từng từ: thứ tự nét, bộ thủ, câu ví dụ, từ có chung chữ.
-- Sổ từ sai tự động, ôn ngắt quãng, chuỗi ngày học có băng giữ chuỗi, thống kê XP 14 ngày.
+- Sổ từ sai tự động, chuỗi ngày học có băng giữ chuỗi, thống kê XP 14 ngày.
+- **Thẻ từ vựng ôn ngắt quãng bằng FSRS-6** (4 nút Quên / Khó / Nhớ / Dễ, hiện sẵn khoảng ôn dự kiến, phím tắt 1–4), giới hạn thẻ mới mỗi ngày (chỉnh ở Hồ sơ › Cài đặt) và nút "Học thêm".
+- Bấm một từ trong bài đọc hoặc hội thoại để xem nghĩa, nghe, và thêm vào thẻ ôn; Hồ sơ › Ôn tập có dự báo thẻ đến hạn 14 ngày, khả năng nhớ và ngày dự kiến học hết từ của cấp.
 - Thi thử: đề nhanh 27 câu hoặc **đề chuẩn HSK** (đúng số câu, số phần, thời gian và thang điểm 200/300).
 - Trò chơi: Mưa chữ, Ghép cặp tốc độ, Lắp ghép bộ thủ, Bắt thanh điệu.
 - Cài được như ứng dụng trên điện thoại (PWA), mở được khi mất mạng.
@@ -67,7 +69,7 @@ Trang tự chọn một trong ba chế độ:
        match /progress/{uid} {
          allow read: if request.auth != null && request.auth.uid == uid;
          allow write: if request.auth != null && request.auth.uid == uid
-           && request.resource.data.s is string && request.resource.data.s.size() < 900000;
+           && request.resource.data.s is string && request.resource.data.s.size() < 1000000;
        }
        match /board/{uid} {
          function okRow() {
@@ -76,9 +78,9 @@ Trang tự chọn một trong ba chế độ:
              && d.u == request.auth.uid
              && d.name is string && d.name.size() <= 40
              && d.xp is int && d.xp >= 0
-             && d.words is int && d.words >= 0 && d.words <= 1300
-             && d.gates is int && d.gates >= 0 && d.gates <= 60
-             && d.lv is int && d.lv >= 1 && d.lv <= 4
+             && d.words is int && d.words >= 0 && d.words <= 6000
+             && d.gates is int && d.gates >= 0 && d.gates <= 250
+             && d.lv is int && d.lv >= 1 && d.lv <= 6
              && d.h is bool
              && d.at == request.time;
          }
@@ -116,6 +118,34 @@ Trang tự chọn một trong ba chế độ:
 Các khóa trong `config.js` được phép để công khai trên GitHub: dữ liệu được bảo vệ bằng Rules ở bước 5 (mỗi người chỉ đọc và ghi tiến độ của chính mình).
 
 Rules ở bước 5 cũng chống gian lận bảng xếp hạng: không ai tự sửa được XP thành con số khổng lồ, vì lần đầu lên bảng tối đa 30.000 XP và mỗi lần ghi sau chỉ tăng thêm có giới hạn. Người học thật có nhiều XP hơn mức đó vẫn được ghi đủ dần qua các lần học tiếp. "Ẩn tôi khỏi bảng xếp hạng" giờ đánh dấu ẩn thay vì xóa, nên không ai xóa rồi tạo lại để lách giới hạn. **Nếu đã dán Rules cũ, hãy dán lại đoạn mới này.**
+
+## Dữ liệu người học và thẻ FSRS
+
+Tiến độ nằm trong một đối tượng `S`, lưu ở `localStorage` khóa `hanyu-v1` (và đồng bộ lên Firestore nếu có đăng nhập). Phần liên quan đến ôn tập:
+
+| Khóa | Ý nghĩa |
+|---|---|
+| `S.fs[từ]` | Trạng thái FSRS của từng từ: `d` độ khó (1–10), `s` độ ổn định (ngày), `t` ngày ôn gần nhất, `f` ngày bắt đầu học, `n` số lần ôn, `l` số lần quên, `u` hạn ôn (`0` nghĩa là vừa quên, đến hạn ngay) |
+| `S.box[từ]`, `S.due[từ]` | Suy ra từ `S.fs` mỗi lần chấm (hộp 1–5 theo `s`, hạn ôn tính bằng mili giây). Các màn hình khác (đếm từ đã nhớ, thẻ đến hạn, bảng xếp hạng) vẫn đọc hai khóa này |
+| `S.nlim`, `S.nd` | Số thẻ mới mỗi ngày người học chọn, và bộ đếm của hôm nay (`d` ngày, `n` đã học, `x` số thẻ học thêm) |
+| `S.qd[từ]` | Từ người học tự thêm vào thẻ ôn từ thẻ tra nhanh; được học trước và không bị tính vào giới hạn thẻ mới |
+
+- Thuật toán nằm đầu `js/02-skills.js` (công thức và tham số mặc định của FSRS-6 lấy từ [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), giấy phép MIT). Đã đối chiếu 28.000 bước với `ts-fsrs 5.4.2`: khoảng ôn giống hệt, sai lệch ổn định dưới 0,0001.
+- **Dữ liệu cũ (hộp Leitner)** không cần chuyển tay: từ nào có `box` mà chưa có `fs` sẽ được quy đổi khi cần (`fsGet`), độ ổn định lấy theo khoảng cách hộp cũ (1, 2, 4, 8, 16 ngày), rồi ghi sang `fs` ở lần chấm đầu tiên.
+- **Khi gộp hai bản tiến độ** (đồng bộ, khôi phục từ tệp): với mỗi từ lấy bản có ngày ôn gần nhất, rồi ghi lại `box`/`due` cho khớp (`merge` trong `js/09-account.js`).
+- Muốn đổi khóa lưu hoặc cấu trúc `S`: viết bước chuyển đổi trong `js/01-core.js` (xem `to3`), gọi trước khi `S` được dùng, và đừng bỏ khóa cũ trong lần phát hành đầu để người học quay lại vẫn thấy dữ liệu.
+- Kích thước: tiến độ của người học đã ôn cả 5.383 từ khoảng 0,7 MB. Giới hạn 1 MB của một tài liệu Firestore là giới hạn cứng, nên nếu thêm dữ liệu mới vào `S.fs` hãy giữ ngắn gọn.
+
+## Kiểm tra trước khi đẩy lên
+
+```
+node tools/kiem-tra.js                       # tệp, ?v=, sw.js, cú pháp, FSRS (không cần trình duyệt)
+BASE_REF=origin/main node tools/kiem-tra.js  # thêm: nhắc nếu sửa mã mà quên tăng ?v= và V
+npm i --no-save playwright && npx playwright install chromium
+node tools/kiem-tra-trinh-duyet.mjs          # mở trang, vào mọi màn hình ở cỡ điện thoại và máy tính, báo lỗi JS
+```
+
+GitHub Actions (`.github/workflows/kiem-tra.yml`) chạy cả hai cho mỗi pull request và mỗi lần đẩy lên `main`. Khi gộp PR của nhiều người, nhớ tăng lại `?v=` trong `index.html` và `V` trong `sw.js` sau cùng.
 
 ## Âm thanh
 

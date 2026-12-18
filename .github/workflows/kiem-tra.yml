@@ -1,0 +1,26 @@
+name: Kiểm tra trang
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kiểm tra tĩnh (tệp, phiên bản, cú pháp, FSRS)
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: node tools/kiem-tra.js
+      - name: Kiểm tra trên trình duyệt (không lỗi JavaScript ở mọi màn hình)
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          node tools/kiem-tra-trinh-duyet.mjs
