@@ -6,7 +6,8 @@ let gI = 0;
 function gRender(i) {
   gI = i;
   const g = GR[S.lv];
-  $("gT").textContent = "Ngữ pháp HSK " + S.lv;
+  const dn = g.filter((_, k) => S.gok[S.lv + "-" + k]).length;
+  $("gT").textContent = "Ngữ pháp HSK " + S.lv + " · đã nắm " + dn + "/" + g.length;
   $("glist").innerHTML = g
     .map(
       (x, k) =>
@@ -18,8 +19,23 @@ function gRender(i) {
   $("gdet").innerHTML =
     `<h2 style="font-size:clamp(24px,3vw,32px);font-weight:800">${esc(x.t)}</h2><div class="formula">${x.f.map((p) => `<span class="${/[一-鿿]/.test(p) && !/[a-zà-ỹ]/i.test(p) ? "k" : ""}">${esc(p)}</span>`).join('<b class="muted">+</b>')}</div><p style="margin:0">${esc(x.d)}</p>
  <div class="exs">${x.ex.map((e) => `<div class="ex"><button class="spk" data-say="${esc(e[0])}" aria-label="Nghe">${IC.spk}</button><div><div class="hz">${esc(e[0])}</div><div class="p">${esc(e[1])}</div><div class="v">${esc(e[2])}</div></div></div>`).join("")}</div>
- <div class="gq"><h3>Đố nhanh</h3><p class="hz" style="font-size:20px;margin:0 0 10px">${esc(x.q[0])}</p><div class="lopts" style="grid-template-columns:minmax(0,1fr)">${opts.map((o, k) => `<button class="lo" data-c="${o.k === 0 ? 1 : 0}"><kbd>${k + 1}</kbd><span class="hz" style="font-size:20px">${esc(o.o)}</span></button>`).join("")}</div><div class="fb" id="gFb"></div>
+ <div class="gq"><h3>Đố nhanh</h3><p class="hz" style="font-size:20px;margin:0 0 10px">${esc(x.q[0])}</p><div class="lopts" style="grid-template-columns:minmax(0,1fr)">${opts.map((o, k) => `<button class="lo" data-c="${o.k === 0 ? 1 : 0}"><kbd>${k + 1}</kbd><span class="hz" style="font-size:20px">${esc(o.o)}</span></button>`).join("")}</div><div class="fb" id="gFb"></div>${gMean(x, i)}
  <div class="fcbar">${i > 0 ? '<button class="btn" data-g="-1">Điểm trước</button>' : ""}<span class="grow"></span>${i < g.length - 1 ? '<button class="btn p" data-g="1">Điểm tiếp theo</button>' : ""}</div></div>`;
+}
+/* câu thứ hai: hiểu nghĩa một ví dụ (khác câu đã học nếu có), nhiễu lấy từ các điểm khác */
+function gMean(x, i) {
+  if (!x.ex.length) return "";
+  const e = x.ex[x.ex.length > 1 ? 1 + Math.floor(Math.random() * (x.ex.length - 1)) : 0],
+    pool = [];
+  GR[S.lv].forEach((y, k) => {
+    if (k !== i) y.ex.forEach((z) => z[2] !== e[2] && pool.push(z[2]));
+  });
+  const ds = shuf(pool)
+    .slice(0, 40)
+    .sort((a, b) => Math.abs(a.length - e[2].length) - Math.abs(b.length - e[2].length))
+    .slice(0, 2);
+  const o = shuf([{ t: e[2], c: 1 }, ...ds.map((t) => ({ t, c: 0 }))]);
+  return `<div class="gq gm"><h3>Hiểu nghĩa</h3><button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])} · bấm để nghe</i></button><div class="lopts" style="grid-template-columns:minmax(0,1fr)">${o.map((z, k) => `<button class="lo" data-c="${z.c}" data-m="1"><kbd>${k + 1}</kbd><span>${esc(z.t)}</span></button>`).join("")}</div><div class="fb"></div></div>`;
 }
 $("glist").onclick = (e) => {
   const b = e.target.closest("button");
@@ -41,9 +57,10 @@ $("gdet").onclick = (e) => {
   b.classList.add(ok ? "ok" : "no");
   if (!ok) b.parentNode.querySelector('[data-c="1"]').classList.add("ok");
   beep(ok ? "ok" : "no");
-  $("gFb").className = "fb " + (ok ? "ok" : "no");
-  $("gFb").textContent = (ok ? "Chính xác! " : "Chưa đúng. ") + GR[S.lv][gI].q[2];
-  if (ok) {
+  const fb = b.parentNode.nextElementSibling;
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.textContent = b.dataset.m ? (ok ? "Chính xác!" : "Chưa đúng. Xem lại giải thích và ví dụ ở trên.") : (ok ? "Chính xác! " : "Chưa đúng. ") + GR[S.lv][gI].q[2];
+  if (ok && !b.dataset.m) {
     gain(5);
     S.gok[S.lv + "-" + gI] = 1;
     save();

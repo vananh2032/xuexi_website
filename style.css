@@ -1267,3 +1267,5 @@ main.view:focus{outline:none}
 .rvw .hz{font-size:16px}
 .rvg.bad{border-color:#f59e0b;background:#fffbeb;color:#92400e}
 .rvb:last-child{margin-bottom:96px}
+.gm .gex{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:10px 14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.gm .gex .hz{font-size:21px}.gm .gex i{font-style:normal;font-size:13px;color:var(--mut)}
