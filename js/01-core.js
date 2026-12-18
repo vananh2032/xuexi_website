@@ -356,7 +356,7 @@ $("lsPlay").innerHTML = IC.spk.replace("<svg", '<svg style="width:52px;height:52
 $("mic").innerHTML = IC.mic;
 
 /* routing + level */
-const SK = ["phat-am", "tu-vung", "nghe", "noi", "doc", "viet", "hoi-thoai"],
+const SK = ["phat-am", "tu-vung", "nghe", "noi", "doc", "viet", "hoi-thoai", "so-gio", "luong-tu"],
   SK2 = [...SK, "ngu-phap", "bo-thu", "kiem-tra"];
 const VIEWS = ["home", "bai-hoc", "ngu-phap", "bo-thu", "tro-choi", "kiem-tra", "ho-so", ...SK];
 function route() {
@@ -387,6 +387,7 @@ function route() {
   if (v === "bai-hoc") pathRender();
   if (v === "ho-so") profRender();
   if (v !== "tro-choi") gamesStop();
+  if (typeof skillShow === "function") skillShow(v);
   if (typeof gateView === "function") gateView(v);
   window.scrollTo(0, 0);
 }
