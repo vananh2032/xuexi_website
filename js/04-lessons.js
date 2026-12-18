@@ -136,6 +136,13 @@ const gramOf = (lv, ti) => {
   for (let k = a; k < b; k++) out.push(k);
   return out;
 };
+/* ngữ pháp lồng vào từng bài: các điểm của chặng được chia đều cho các bài nhỏ trong chặng */
+const lessonGram = (lv, node) => {
+  if (node.type !== "les") return [];
+  const ks = gramOf(lv, node.ti),
+    nL = stages(lv).filter((n) => n.ti === node.ti && n.type === "les").length;
+  return ks.slice(Math.floor((node.i * ks.length) / nL), Math.floor(((node.i + 1) * ks.length) / nL));
+};
 const gramNode = (lv, ti) => {
   const ks = gramOf(lv, ti);
   if (!ks.length) return "";
@@ -183,12 +190,14 @@ function pathRender() {
         h += `<div class="node ${sv ? "done" : ""} ${lock ? "lock" : ""} ${i === cur ? "cur" : ""}" style="--x:${xo}">${i === cur ? '<div class="bub">Bắt đầu!</div>' : ""}<button class="n hz" data-i="${i}" aria-label="Bài ${n.i + 1}${lock ? " (đang khóa)" : ""}">${lock ? LOCK : BIGSTAR}</button>${stars}<b>Bài ${n.i + 1}</b><small class="hz">${n.ws
           .slice(0, 4)
           .map((w) => esc(w.h))
-          .join(" · ")}</small></div>`;
+          .join(" · ")}</small>${(() => {
+          const g = lessonGram(lv, n);
+          return g.length ? `<small class="gchip">Ngữ pháp: ${esc(GR[lv][g[0]].t)}${g.length > 1 ? " +" + (g.length - 1) : ""}</small>` : "";
+        })()}</div>`;
       else
         h +=
           `<div class="node boss ${sv ? "done" : ""} ${lock ? "lock" : ""} ${i === cur ? "cur" : ""}" style="--x:0">${i === cur ? '<div class="bub">Vượt ải!</div>' : ""}<button class="n hz" data-i="${i}" aria-label="Ải chặng ${ti + 1}${lock ? " (đang khóa)" : ""}">${lock ? LOCK : "关"}</button>${stars}<b>Ải chặng ${ti + 1}</b><small>12 câu · sai tối đa 2</small></div>` +
-          cupNode(lv, ti) +
-          gramNode(lv, ti);
+          cupNode(lv, ti);
     });
   });
   h += `<div class="node final ${cur < 0 ? "cur" : ""}" style="--x:0">${cur < 0 ? '<div class="bub">Ải cuối!</div>' : ""}<button class="n hz" data-gotest="${lv}">考</button><b>Ải cuối: Thi thử HSK ${lv}</b><small>${S.test[lv] != null ? "Điểm cao nhất " + S.test[lv] + "%" + (lvPassed(lv) ? " · Đã vượt" : "") : lv < 4 ? "Đạt 60% để mở HSK " + (lv + 1) : "Đạt 60% để hoàn thành lộ trình"}</small></div>`;
@@ -331,7 +340,10 @@ function startLesson(lv, idx) {
       s2 = pick(rel.length > 1 ? rel.filter((x) => x !== s1) : sens);
     qs.splice(Math.min(6, qs.length), 0, { t: "trans", s: s2 });
     qs.push({ t: "order", s: s1 });
+    lessonGram(lv, node).forEach((k, j) => qs.splice(Math.min(qs.length, 5 + j * 3), 0, { t: "gq", k }));
   }
+  if (node.type === "boss")
+    shuf(gramOf(lv, node.ti)).slice(0, 2).forEach((k, j) => qs.splice(Math.min(qs.length, 4 + j * 5), 0, { t: "gq", k }));
   L = {
     lv,
     idx,
@@ -383,8 +395,25 @@ function lesIntro() {
   foot(
     "",
     '<span class="muted" style="font-weight:600">Bạn có 3 trái tim. Sai 3 lần sẽ phải làm lại.</span>',
-    "Bắt đầu thử thách",
+    lessonGram(L.lv, L.node).length ? "Tiếp: ngữ pháp bài này" : "Bắt đầu thử thách",
   );
+  L.go = () => {
+    if (lessonGram(L.lv, L.node).length) return lesGram();
+    L.i = 0;
+    lesQ();
+  };
+}
+function lesGram() {
+  $("lesIn").innerHTML =
+    `<div class="lq">Ngữ pháp bài này</div><p class="muted" style="margin:-6px 0 0">Học cùng từ mới để nhớ lâu hơn. Bài sẽ có câu hỏi về phần này.</p>` +
+    lessonGram(L.lv, L.node)
+      .map((k) => {
+        const x = GR[L.lv][k],
+          e = x.ex[0];
+        return `<div class="gcard"><b>${esc(x.t)}</b><div class="gf">${x.f.map((p) => esc(p)).join(" + ")}</div><p>${esc(x.d)}</p>${e ? `<button class="gex" data-say="${esc(e[0])}"><span class="hz">${esc(e[0])}</span><i>${esc(e[1])}</i><em>${esc(e[2])}</em></button>` : ""}</div>`;
+      })
+      .join("");
+  foot("", '<span class="muted" style="font-weight:600">Bấm ví dụ để nghe.</span>', "Bắt đầu thử thách");
   L.go = () => {
     L.i = 0;
     lesQ();
@@ -401,6 +430,16 @@ function lesQ() {
     `<div class="lopts">${arr.map((o, k) => `<button class="lo" data-k="${k}"><kbd>${k + 1}</kbd><span class="${hz ? "hz big" : ""}">${lab(o)}</span></button>`).join("")}</div>`;
   const TN = ["Thanh 1 · ngang", "Thanh 2 · lên", "Thanh 3 · xuống rồi lên", "Thanh 4 · xuống"],
     TS = ["ā", "á", "ǎ", "à"];
+  if (q.t === "gq") {
+    const x = GR[L.lv][q.k];
+    if (!q.o) {
+      q.o = shuf(x.q[1].map((t, i) => ({ t, c: i === 0 })));
+      q.a = q.o.findIndex((z) => z.c);
+    }
+    box.innerHTML = `<div class="lq">Ngữ pháp: ${esc(x.t)}</div><div class="fillc"><div style="font-size:18px;font-weight:600;line-height:1.5">${esc(x.q[0])}</div></div>` + opt(q.o, (z) => esc(z.t), 1);
+    box.querySelectorAll(".lo").forEach((b) => (b.onclick = () => answer(+b.dataset.k === q.a, b, q)));
+    return;
+  }
   if (q.w && ["tf", "lmean", "tone", "fill", "type"].includes(q.t)) {
     const w = q.w,
       pool = W[L.lv];
@@ -587,8 +626,14 @@ function answer(ok, b, q, err) {
   const bs = $("lesIn").querySelectorAll(".lo");
   if (b) b.classList.add(ok ? "ok" : "no");
   if (!ok && q.a != null && bs[q.a]) bs[q.a].classList.add("ok");
+  if (q.t === "gq" && ok) {
+    S.gok[L.lv + "-" + q.k] = 1;
+    save();
+  }
   const w = q.w,
-    info = w
+    info = q.t === "gq"
+      ? `<b>${esc(GR[L.lv][q.k].t)}</b> · ${esc(GR[L.lv][q.k].f.join(" + "))}`
+      : w
       ? `<span class="hz">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.m)}`
       : q.s
         ? `<span class="hz">${esc(q.s[0].replace(/ /g, ""))}</span> · ${esc(q.s[1])}`

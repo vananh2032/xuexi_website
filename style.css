@@ -1082,3 +1082,11 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 #rdPick button,#dPick button,#lsMode button,#fcMode button,#lsSub button{flex:none;white-space:nowrap}
 #v-phat-am .ptab{margin-bottom:20px}
 #wlQ{display:none}
+
+/* ngữ pháp lồng trong bài */
+.gchip{display:block;margin-top:2px;max-width:200px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--redd);font-size:12px;font-weight:700;line-height:1.3;text-align:center}
+.gcard{margin:14px auto 0;width:100%;max-width:520px;box-sizing:border-box;padding:14px 16px;border-radius:16px;background:var(--soft);border:1.5px dashed var(--line);text-align:left;display:flex;flex-direction:column;gap:6px}
+.gcard small{color:var(--redd);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.gcard b{font-size:18px}.gcard .gf{font-weight:800;color:var(--redd)}.gcard p{margin:0;font-size:14.5px;color:var(--mut)}
+.gcard .gex{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.gcard .gex .hz{font-size:20px}.gcard .gex i,.gcard .gex em{font-style:normal;font-size:13px;color:var(--mut)}
