@@ -1081,3 +1081,4 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 #rdPick::-webkit-scrollbar,#dPick::-webkit-scrollbar,#lsMode::-webkit-scrollbar,#fcMode::-webkit-scrollbar{display:none}
 #rdPick button,#dPick button,#lsMode button,#fcMode button,#lsSub button{flex:none;white-space:nowrap}
 #v-phat-am .ptab{margin-bottom:20px}
+#wlQ{display:none}

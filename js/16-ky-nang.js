@@ -117,3 +117,11 @@ $("paTabs").onclick = (e) => {
   $("paTabs").querySelectorAll("[data-pab]").forEach((x) => x.setAttribute("aria-selected", x === b));
   document.querySelectorAll("#v-phat-am .ptab").forEach((t) => (t.hidden = t.dataset.pa !== b.dataset.pab));
 };
+
+/* Thanh tìm trên cùng lọc luôn danh sách từ khi đang ở Từ vựng (ô tìm riêng trong danh sách đã ẩn) */
+$("topQ").addEventListener("input", () => {
+  if (location.hash === "#tu-vung") {
+    $("wlQ").value = $("topQ").value.trim();
+    wl();
+  }
+});
