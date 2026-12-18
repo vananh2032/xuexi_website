@@ -95,7 +95,7 @@ $("ltOpts").onclick = (e) => {
   ltN++;
   const c = lt.o[+b.dataset.i], ok = c === lt.n[3];
   if (ok) { ltOk++; gain(5); }
-  rnd("luong-tu", ok);
+  rnd("tu-vung", ok);
   b.classList.add(ok ? "ok" : "no");
   [...$("ltOpts").children].find((x) => lt.o[+x.dataset.i] === lt.n[3]).classList.add("ok");
   const m = lt.n[3], tone4 = /[àèìòùǜ]/.test(LT[m][0]);
@@ -109,6 +109,3 @@ $("ltOpts").onclick = (e) => {
   autoNext(() => $("ltNext").click(), ok);
 };
 $("ltNext").onclick = ltNew;
-function skillShow(v) {
-  if (v === "luong-tu" && !lt) ltNew();
-}

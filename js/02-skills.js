@@ -157,6 +157,13 @@ function grade(ok) {
 $("fcYes").onclick = () => grade(true);
 $("fcNo").onclick = () => grade(false);
 segs("fcMode", (d) => {
+  const lt = d.m === "lt";
+  $("ltBox").classList.toggle("hide", !lt);
+  $("v-tu-vung").querySelector(".two").classList.toggle("hide", lt);
+  if (lt) {
+    if (typeof ltNew === "function") ltNew();
+    return;
+  }
   fcMode = d.m;
   fcInit();
 });
