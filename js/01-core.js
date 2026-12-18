@@ -240,7 +240,7 @@ const AUD_PY = Object.fromEntries(
   String(window.AUDIO_PY || "").split("|").filter(Boolean).map((x) => x.split(":")),
 );
 let audEl = null;
-const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3?v=3";
+const audUrl = (w) => "audio/" + [...w].map((c) => c.codePointAt(0).toString(16)).join("-") + ".mp3?v=4";
 /* Câu (có dấu câu: hội thoại, câu ví dụ, bài đọc) đọc trọn bằng giọng máy để cả đoạn cùng một giọng;
    chỉ khi máy không có giọng tiếng Trung mới dùng bản ghi cho câu trùng với một từ có bản ghi. */
 const SENT_P = /[。？！，、；：…,.?!;:]/;
@@ -290,16 +290,34 @@ function say(text, r, mode) {
   if (sayRec(text, r, mode)) return;
   sayTTS(text, r);
 }
+/* Chrome hay làm rơi hoặc cắt đầu câu khi gọi speak() ngay sau cancel(), và có thể thu dọn đối tượng đọc trước khi đọc xong:
+   chờ một nhịp sau khi hủy, giữ tham chiếu tới câu đang đọc. */
+let uttRef = null,
+  ttsT = 0;
+function speakNow(u) {
+  uttRef = u;
+  u.volume = 1;
+  clearTimeout(ttsT);
+  const go = () => {
+    try {
+      speechSynthesis.resume();
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  if (speechSynthesis.speaking || speechSynthesis.pending) {
+    speechSynthesis.cancel();
+    ttsT = setTimeout(go, 90);
+  } else go();
+}
 function sayTTS(text, r) {
   if (audEl) audEl.pause();
   if (zh) {
     try {
-      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = zh.lang || "zh-CN";
       u.voice = zh;
       u.rate = r;
-      speechSynthesis.speak(u);
+      speakNow(u);
       return;
     } catch (e) {}
   }
@@ -311,11 +329,10 @@ function sayTTS(text, r) {
   }
   if ("speechSynthesis" in window) {
     try {
-      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "zh-CN";
       u.rate = r;
-      speechSynthesis.speak(u);
+      speakNow(u);
       if (!voiceWarned) {
         voiceWarned = true;
         voiceHelp(true);
