@@ -308,12 +308,67 @@ document.addEventListener("click", (e) => {
     try {
       calRender();
       cabFold();
+      accExtra();
     } catch (e) {}
   };
 }
 {
   const pl = $("plAgain");
   if (pl) pl.onclick = placeStart;
+}
+
+
+/* ---------- Hồ sơ: chia thẻ (Tổng quan / Bộ sưu tập / Ôn tập / Cài đặt) ---------- */
+function ptabSet(t) {
+  const v = $("v-ho-so");
+  if (!v || !v.querySelector('[data-pt="' + t + '"]')) t = "tq";
+  v.querySelectorAll(".ptab").forEach((x) => (x.hidden = x.dataset.pt !== t));
+  v.querySelectorAll("[data-ptb]").forEach((b) => b.setAttribute("aria-selected", b.dataset.ptb === t));
+  try {
+    localStorage.setItem("xuexi-ptab", t);
+  } catch (e) {}
+}
+{
+  const v = $("v-ho-so");
+  if (v) {
+    v.querySelector(".ptabs").onclick = (e) => {
+      const b = e.target.closest("[data-ptb]");
+      if (b) ptabSet(b.dataset.ptb);
+    };
+    let t = "tq";
+    try {
+      t = localStorage.getItem("xuexi-ptab") || "tq";
+    } catch (e) {}
+    ptabSet(t);
+  }
+}
+
+/* thẻ tài khoản: thêm mục tiêu hôm nay, tiến độ cấp và bài tiếp theo cho đỡ trống */
+function accExtra() {
+  const el = $("accExtra");
+  if (!el) return;
+  const t = dstr(new Date()),
+    td = S.day === t ? S.today : 0,
+    lv = S.lv,
+    st = stages(lv),
+    dn = st.filter(nodeDone).length,
+    open = lvOpen(lv),
+    c = open ? st.findIndex((n) => !nodeDone(n)) : -2,
+    nn = c >= 0 ? st[c] : null;
+  const next =
+    c === -2
+      ? { t: "HSK " + lv + " đang khóa", s: "Thi thử HSK " + (lv - 1) + " đạt từ 60% để mở", b: "Thi thử" }
+      : c === -1
+        ? { t: "Ải cuối HSK " + lv, s: "Bài thi thử tổng hợp cả cấp", b: "Thi thử" }
+        : { t: TOP[lv][nn.ti].t, s: "Chặng " + (nn.ti + 1) + " · " + (nn.type === "boss" ? "ải cuối chặng" : "bài " + (nn.i + 1)), b: "Học tiếp" };
+  el.innerHTML = `<div class="axrow"><span>Hôm nay</span><div class="cbar"><i style="width:${Math.min(td, 50) * 2}%"></i></div><b>${Math.min(td, 50)}/50 XP</b></div><div class="axrow"><span>HSK ${lv}</span><div class="cbar"><i style="width:${st.length ? Math.round((dn / st.length) * 100) : 0}%"></i></div><b>${dn}/${st.length} bài</b></div><div class="axnext"><div><small>Bài tiếp theo</small><b>${esc(next.t)}</b><small>${esc(next.s)}</small></div><button class="btn p" id="axGo">${next.b}</button></div>`;
+  $("axGo").onclick = () => {
+    if (c >= 0) startLesson(lv, c);
+    else {
+      if (c === -2 && lv > 1) setLv(lv - 1);
+      location.hash = "kiem-tra";
+    }
+  };
 }
 
 /* vẽ lại ngay lần đầu, vì 12-main.js đã vẽ trước khi các hàm trên được bọc */

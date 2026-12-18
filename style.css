@@ -1040,3 +1040,27 @@ textarea.tinp{font-size:19px;line-height:1.7;resize:vertical}
 .hwgrid button.cur{outline:3px solid var(--red);outline-offset:1px}
 #tnBox .lq{font-size:clamp(18px,2.2vw,21px)}
 #tnBox .tnSample summary{cursor:pointer;font-weight:600}
+/* ===== Hồ sơ: chia thẻ, bố cục gọn ===== */
+.ptabs{display:flex;gap:6px;padding:5px;margin:0 0 20px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.ptabs button{flex:none;min-height:42px;padding:0 20px;border:0;border-radius:99px;background:transparent;color:var(--mut);font-weight:700;font-size:15px}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button[aria-selected=true]{background:var(--red);color:#fff;box-shadow:0 6px 14px -8px var(--red)}
+.ptab{display:grid;gap:20px}
+.ptab>*{margin-top:0!important}
+.ptab .pgrid{align-items:stretch}
+.accw{display:flex;flex-direction:column;gap:18px}
+.accx{display:grid;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.axrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.axrow span{color:var(--mut);font-weight:600}.axrow b{font-size:14px;min-width:72px;text-align:right}
+.axrow .cbar{max-width:none}
+.axnext{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft)}
+.axnext small{display:block;color:var(--mut);font-size:12.5px}.axnext b{display:block;font-size:16px;margin:1px 0}
+html.cute .ptabs{border:2px solid var(--line)}
+html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#ff9cc0,#fc76a5)}
+@media(max-width:640px){.ptabs{width:100%}.ptabs button{padding:0 14px;font-size:14px}.axrow{grid-template-columns:56px minmax(0,1fr) auto}}
+.ptab[hidden]{display:none}
+.ptab .pgrid{align-items:start}
+.ptab>.pgrid:first-child{align-items:stretch}
+.calp .calg{max-width:none}
+.axrow span,.axrow b,.axnext .btn{white-space:nowrap}
+@media(max-width:640px){.axrow{grid-template-columns:64px minmax(0,1fr) auto}.axnext{padding:10px 12px}.axnext .btn{padding-inline:16px}}

@@ -451,44 +451,57 @@
 
 <main id="v-ho-so" class="viewbox wrap view hide">
   <div class="vh"><div><h1>Hồ sơ học viên</h1><p>Tài khoản, thành tích, thống kê, sổ từ sai và cài đặt.</p></div></div>
-  <div class="pgrid">
-    <div class="panel acc" id="acc"></div>
-    <div class="panel"><h3>Thành tích</h3><div class="achv" id="achv"></div><div class="tbest" id="tbest"></div><div class="frz" id="frz"></div></div>
+  <div class="ptabs" role="tablist" aria-label="Mục trong hồ sơ">
+    <button role="tab" data-ptb="tq">Tổng quan</button><button role="tab" data-ptb="bst">Bộ sưu tập</button><button role="tab" data-ptb="on">Ôn tập</button><button role="tab" data-ptb="cd">Cài đặt</button>
   </div>
-  <details class="panel calp fold" style="margin-top:20px" open><summary><h3>Lịch học</h3></summary><div id="cal"></div></details>
-  <details class="panel stkb fold" style="margin-top:20px" open><summary><h3 id="stkT">Sổ tay sticker</h3></summary><div id="stkG"></div><p class="note">Mỗi bài học xong được tặng một sticker ngẫu nhiên, ưu tiên sticker bạn chưa có. Sưu tầm đủ 16 sticker nhé!</p></details>
-  <details class="panel cab fold" style="margin-top:20px" open><summary><h3 id="cupsT">Tủ cúp</h3></summary><div id="cups"></div><p class="note">Vượt ải cuối mỗi chặng để nhận cúp. Tổng sao của chặng quyết định màu cúp: từ 90% sao là cúp vàng, từ 67% là cúp bạc, còn lại là cúp đồng. Làm lại bài để nâng cúp.</p></details>
-  <div class="pgrid" style="margin-top:20px">
-    <details class="panel fold" open><summary><h3>Thống kê học tập</h3></summary><div id="stats"></div></details>
+  <section class="ptab" data-pt="tq">
+    <div class="pgrid">
+      <div class="panel accw"><div class="acc" id="acc"></div><div class="accx" id="accExtra"></div></div>
+      <div class="panel"><h3>Thành tích</h3><div class="achv" id="achv"></div><div class="tbest" id="tbest"></div><div class="frz" id="frz"></div></div>
+    </div>
+    <details class="panel calp fold" open><summary><h3>Lịch học</h3></summary><div id="cal"></div></details>
+    <div class="pgrid">
+      <div class="panel" id="boardPanel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
+      <details class="panel fold" open><summary><h3>Thống kê học tập</h3></summary><div id="stats"></div></details>
+    </div>
+  </section>
+  <section class="ptab" data-pt="bst" hidden>
+    <details class="panel cab fold" open><summary><h3 id="cupsT">Tủ cúp</h3></summary><div id="cups"></div><p class="note">Vượt ải cuối mỗi chặng để nhận cúp. Tổng sao của chặng quyết định màu cúp: từ 90% sao là cúp vàng, từ 67% là cúp bạc, còn lại là cúp đồng. Làm lại bài để nâng cúp.</p></details>
+    <details class="panel stkb fold" open><summary><h3 id="stkT">Sổ tay sticker</h3></summary><div id="stkG"></div><p class="note">Mỗi bài học xong được tặng một sticker ngẫu nhiên, ưu tiên sticker bạn chưa có. Sưu tầm đủ 16 sticker nhé!</p></details>
+  </section>
+  <section class="ptab" data-pt="on" hidden>
     <div class="panel"><h3>Sổ từ sai</h3><div id="wrongBox"></div></div>
-  </div>
-  <div class="pgrid" style="margin-top:20px">
-    <div class="panel" id="boardPanel"><h3>Bảng xếp hạng</h3><div id="board"></div><p class="note" id="boardNote"></p></div>
-    <div class="panel"><h3>Chuẩn HSK đang học</h3>
+  </section>
+  <section class="ptab" data-pt="cd" hidden>
+    <div class="pgrid">
+      <div class="panel"><h3>Giao diện &amp; học tập</h3>
+      <div class="setrow"><button class="btn" id="cuteB"></button><button class="btn" id="plAgain">Làm bài xếp lớp</button><button class="btn" id="hvB"></button><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
+        <h3 class="sub3">Chuẩn HSK đang học</h3>
       <div class="seg" id="stdSeg" role="group" aria-label="Chọn chuẩn HSK"><button data-std="3">HSK 3.0 (mới)</button><button data-std="2">HSK 2.0 (cũ)</button></div>
       <p class="note" id="stdInfo"></p>
-    </div>
-    <div class="panel"><h3>Cài đặt</h3>
-      <div class="setrow"><button class="btn" id="cuteB"></button><button class="btn" id="plAgain">Làm bài xếp lớp</button><button class="btn" id="hvB"></button><button class="btn" id="mute2"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
-      <h3 class="sub3">Giọng đọc tiếng Trung</h3>
+    
+      </div>
+      <div class="panel"><h3>Giọng đọc tiếng Trung</h3>
       <div class="setrow"><select class="search" id="voiceSel" aria-label="Chọn giọng đọc" style="margin:0;flex:1 1 220px"></select><button class="btn" id="voiceTest">Nghe thử</button><button class="btn" id="voiceHelpB">Cách cài giọng</button></div>
       <div class="setrow" style="margin-top:10px"><button class="btn" id="recB"></button></div>
       <div class="setrow" style="margin-top:10px"><label class="tlab" style="flex:1 1 220px">Độ to giọng người <input type="range" id="recVol" min="20" max="100" step="5" aria-label="Độ to giọng người so với giọng máy" style="flex:1"></label><button class="btn" id="recVolTest">Nghe so sánh</button></div>
       <p class="note">Nếu từ đứng riêng (giọng người) nghe to hơn hoặc nhỏ hơn câu (giọng máy), kéo thanh này rồi bấm "Nghe so sánh" đến khi hai bên to ngang nhau.</p>
       <p class="note" id="voiceSt"></p>
-      <p class="note">Mặc định: từ vựng và bài phát âm dùng bản ghi người đọc thật, câu và hội thoại dùng giọng máy. Chọn "Chỉ giọng máy" nếu muốn mọi thứ cùng một giọng.</p>
-      <h3 class="sub3">Nhắc học mỗi ngày</h3>
+      <p class="note">Mặc định: từ vựng và bài phát âm dùng bản ghi người đọc thật, câu và hội thoại dùng giọng máy. Chọn "Chỉ giọng máy" nếu muốn mọi thứ cùng một giọng.</p></div>
+      <div class="panel"><h3>Nhắc học mỗi ngày</h3>
       <div class="setrow"><label class="tlab">Giờ học <input type="time" id="remT" class="search" value="20:00"></label><button class="btn" id="remIcs">Thêm lời nhắc vào lịch</button></div>
       <div class="setrow" style="margin-top:10px"><button class="btn" id="remNotif">Bật thông báo nhắc học</button></div><p class="note" id="remNotifSt"></p>
-      <p class="note">Tải một sự kiện lặp lại hằng ngày vào lịch của điện thoại hoặc máy tính (Google Calendar, Lịch iPhone, Outlook), lịch sẽ tự báo đúng giờ.</p>
-      <h3 class="sub3">Sao lưu tiến độ</h3>
+      <p class="note">Tải một sự kiện lặp lại hằng ngày vào lịch của điện thoại hoặc máy tính (Google Calendar, Lịch iPhone, Outlook), lịch sẽ tự báo đúng giờ.</p></div>
+      <div class="panel"><h3>Sao lưu tiến độ</h3>
       <div class="setrow"><button class="btn" id="bkOut">Sao lưu tiến độ</button><button class="btn" id="bkIn">Khôi phục từ tệp</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <p class="note">Tải tiến độ về một tệp nhỏ để giữ an toàn hoặc chuyển sang máy khác. Khôi phục sẽ gộp với tiến độ đang có, không xóa gì.</p>
     </div>
-  </div>
-  <details class="panel fold" style="margin-top:20px" open><summary><h3>Học trên điện thoại</h3></summary>
+    </div>
+    <details class="panel fold" open><summary><h3>Học trên điện thoại</h3></summary>
     <ol class="steps"><li>Mở đường link của trang này trên điện thoại.</li><li><b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn "Thêm vào MH chính".</li><li><b>Android (Chrome):</b> bấm menu ⋮, chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".</li><li>Biểu tượng xuất hiện như một ứng dụng và mở được cả khi mất mạng (trừ giọng đọc online và dữ liệu nét chữ chưa tải). Muốn tiến độ khớp với máy tính: đăng nhập (nếu trang có bật tài khoản) hoặc dùng Sao lưu / Khôi phục.</li></ol>
   </details>
+
+  </section>
 </main>
 <nav class="bnav" id="bnav" aria-label="Điều hướng chính">
   <a href="#home" data-b="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
