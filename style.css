@@ -1189,3 +1189,16 @@ main.view:focus{outline:none}
 .fcbar .gb,.fcbar #fcYes{padding:6px 4px;min-width:0}
 .fcbar .gb small{white-space:nowrap}
 #fcMore{flex:1 1 100%;justify-content:center}
+
+/* thẻ tra nhanh khi bấm từ */
+.w{cursor:pointer;border-radius:6px;transition:background .15s}
+.w:hover,.w.on{background:color-mix(in srgb,var(--red) 14%,transparent)}
+#wpop{position:fixed;z-index:60;width:min(300px,calc(100vw - 16px));padding:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 18px 40px -12px #0005;animation:wpin .18s ease}
+#wpop.up{transform-origin:bottom}#wpop.dn{transform-origin:top}
+@keyframes wpin{from{opacity:0;transform:scale(.94) translateY(4px)}to{opacity:1;transform:none}}
+.wph{display:flex;align-items:center;gap:12px}.wph .hz{font-size:34px;font-weight:700;line-height:1;font-family:"Noto Sans SC",sans-serif}
+.wph b{display:block;color:var(--red);font-size:17px}.wph small{color:var(--mut);font-size:12.5px}
+.wpx{margin-left:auto;align-self:flex-start;width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--mut)}
+.wpm{margin:8px 0 12px;font-size:16px;font-weight:600}
+.wpb{display:flex;gap:8px;flex-wrap:wrap}.wpb .btn{min-height:40px;padding:0 12px;font-size:14px;flex:1 1 auto;justify-content:center}.wpb .btn:disabled{opacity:.55;cursor:default}
+.bb .w{cursor:pointer}

@@ -15,7 +15,7 @@ function dlgStart(k) {
   if (!$("v-hoi-thoai").classList.contains("hide")) setTimeout(() => say(d.l[0][0][0]), 300);
 }
 function bubble(m, me) {
-  return `<div class="msg ${me ? "me" : ""}"><span class="av hz">${me ? "我" : esc(D.d.n)}</span><div class="bb"><span class="hz">${esc(m[0])}</span> <button class="mini" data-say="${esc(m[0])}" aria-label="Nghe">${IC.spk}</button>${dPy || me ? `<div class="p">${esc(m[1])}</div>` : ""}${me || dPy ? `<div class="v">${esc(m[2])}</div>` : ""}</div></div>`;
+  return `<div class="msg ${me ? "me" : ""}"><span class="av hz">${me ? "我" : esc(D.d.n)}</span><div class="bb"><span class="hz">${wordize(m[0])}</span> <button class="mini" data-say="${esc(m[0])}" aria-label="Nghe">${IC.spk}</button>${dPy || me ? `<div class="p">${esc(m[1])}</div>` : ""}${me || dPy ? `<div class="v">${esc(m[2])}</div>` : ""}</div></div>`;
 }
 function dlgRender() {
   const d = D.d;
@@ -31,6 +31,11 @@ function dlgRender() {
   $("chat").innerHTML = h;
 }
 $("chat").onclick = (e) => {
+  const wd = e.target.closest(".w");
+  if (wd) {
+    wordPop(wd);
+    return;
+  }
   if (e.target.closest("#dAgain")) {
     dlgStart(D.k);
     return;

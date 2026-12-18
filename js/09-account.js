@@ -49,6 +49,8 @@ function merge(a, b) {
     o.due[h] = m.u || 0;
   });
   if (o.nlim == null && b.nlim != null) o.nlim = b.nlim;
+  o.qd = Object.assign({}, b.qd || {}, a.qd || {});
+  Object.keys(o.qd).forEach((h) => o.box[h] > 0 && delete o.qd[h]);
   o.best = {};
   new Set([...Object.keys(a.best || {}), ...Object.keys(b.best || {})]).forEach((k) => {
     const x = (a.best || {})[k],

@@ -135,9 +135,12 @@ function fcInit() {
       })
       .sort((a, b) => a[1] - b[1])
       .map((x) => x[0]);
-    const nw = words().filter(isNewW);
-    fcQ = rev.concat(nw.slice(0, newLeft()));
-    fcQ.nNew = Math.min(nw.length, newLeft());
+    const nw = words().filter((w) => isNewW(w) && !(S.qd && S.qd[w.h]));
+    const qd = Object.keys(S.qd || {})
+      .map((h) => WALL[h])
+      .filter((w) => w && isNewW(w));
+    fcQ = rev.concat(qd, nw.slice(0, newLeft()));
+    fcQ.nNew = qd.length + Math.min(nw.length, newLeft());
   } else fcQ = fcMode === "wrong" ? wrongList() : words().slice();
   fcI = 0;
   fcShow();
@@ -253,7 +256,10 @@ function grade(g) {
   };
   S.box[h] = fsBox(n.s);
   S.due[h] = S.fs[h].u;
-  if (wasNew) ndToday().n++;
+  if (wasNew) {
+    if (S.qd && S.qd[h]) delete S.qd[h];
+    else ndToday().n++;
+  }
   if (!ok) miss(w);
   else if (fcMode === "wrong" && S.wrong && S.wrong[h]) {
     S.wrong[h] = S.wrong[h] > 1 ? S.wrong[h] - 1 : 0;
@@ -775,9 +781,7 @@ function rdShow(i) {
     .querySelectorAll("#rdPick button")
     .forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
   $("rdT").textContent = r.t;
-  const vs = words()
-    .concat(...Object.values(W))
-    .sort((a, b) => b.h.length - a.h.length);
+  const vs = vocabSorted();
   let out = "",
     s = r.z;
   const pq = pyQueue(r.z, r.p);
@@ -810,7 +814,7 @@ function rdShow(i) {
 }
 $("rdText").onclick = (e) => {
   const w = e.target.closest(".w");
-  if (w) wordDetail(w.dataset.h);
+  if (w) wordPop(w);
 };
 $("rdQs").onclick = (e) => {
   const b = e.target.closest(".opt");

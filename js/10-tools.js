@@ -579,3 +579,78 @@ $("hideMe").onclick = () => {
   profRender();
   toast(S.hideBoard ? "Đã ẩn bạn khỏi bảng xếp hạng" : "Bạn đã có mặt trên bảng xếp hạng");
 };
+
+/* ---------- thẻ tra nhanh khi bấm một từ trong bài đọc / hội thoại ---------- */
+let VSORT = null;
+const vocabSorted = () =>
+  VSORT || (VSORT = Object.values(WALL).sort((a, b) => b.h.length - a.h.length || a.l - b.l));
+/* bọc các từ HSK trong câu thành <span class="w"> (khớp từ dài nhất trước) */
+function wordize(str) {
+  const vs = vocabSorted();
+  let out = "",
+    s = String(str);
+  while (s) {
+    const w = vs.find((v) => s.startsWith(v.h));
+    if (w) {
+      out += `<span class="w" data-h="${esc(w.h)}">${esc(w.h)}</span>`;
+      s = s.slice(w.h.length);
+    } else {
+      out += esc(s[0]);
+      s = s.slice(1);
+    }
+  }
+  return out;
+}
+function wpClose() {
+  const el = $("wpop");
+  if (el) el.remove();
+  document.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
+}
+function wordPop(span) {
+  const h = span.dataset.h,
+    w = WALL[h];
+  if (!w) return;
+  const was = $("wpop") && $("wpop").dataset.h === h;
+  wpClose();
+  if (was) return;
+  span.classList.add("on");
+  const hv = hvOf(h),
+    inBox = S.box[h] > 0,
+    queued = S.qd && S.qd[h];
+  const el = document.createElement("div");
+  el.id = "wpop";
+  el.dataset.h = h;
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", "Nghĩa của " + h);
+  el.innerHTML = `<div class="wph"><span class="hz">${esc(h)}</span><div><b>${esc(w.p)}</b><small>HSK ${w.l}${hv ? " · Hán Việt: " + esc(hv) : ""}</small></div><button class="wpx" aria-label="Đóng">✕</button></div><div class="wpm">${esc(w.m)}</div><div class="wpb"><button class="btn" data-wps>${IC.spk}Nghe</button><button class="btn" data-wpa ${inBox || queued ? "disabled" : ""}>${inBox ? "Trong thẻ ôn ✓" : queued ? "Đã thêm ✓" : "+ Thẻ ôn"}</button><button class="btn" data-wpd>Chi tiết</button></div>`;
+  document.body.appendChild(el);
+  const r = span.getBoundingClientRect(),
+    pw = el.offsetWidth,
+    ph = el.offsetHeight;
+  let x = Math.min(Math.max(8, r.left + r.width / 2 - pw / 2), innerWidth - pw - 8);
+  const below = r.bottom + 10 + ph < innerHeight - 70;
+  el.style.left = x + "px";
+  el.style.top = (below ? r.bottom + 10 : Math.max(8, r.top - 10 - ph)) + "px";
+  el.classList.add(below ? "dn" : "up");
+  say(h);
+  el.onclick = (e) => {
+    if (e.target.closest(".wpx")) wpClose();
+    else if (e.target.closest("[data-wps]")) say(h);
+    else if (e.target.closest("[data-wpd]")) {
+      wpClose();
+      wordDetail(h);
+    } else if (e.target.closest("[data-wpa]")) {
+      S.qd = S.qd || {};
+      S.qd[h] = 1;
+      save();
+      const b = e.target.closest("[data-wpa]");
+      b.disabled = true;
+      b.textContent = "Đã thêm ✓";
+    }
+  };
+}
+document.addEventListener("click", (e) => {
+  if ($("wpop") && !e.target.closest("#wpop") && !e.target.closest(".w")) wpClose();
+});
+addEventListener("keydown", (e) => e.key === "Escape" && wpClose());
+addEventListener("hashchange", wpClose);
