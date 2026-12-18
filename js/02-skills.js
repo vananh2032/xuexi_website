@@ -204,6 +204,12 @@ function lsNew() {
   $("lsFb").textContent = "";
   $("lsReveal").textContent = "";
   const m = lsM === "x" ? pick(["w", "w", "h", "s", "d"]) : lsM;
+  if ("ntmk".includes(m)) {
+    ls = lsNum(m === "k" ? "d" : m);
+    $("lsQ").textContent = ls.q;
+    $("lsOpts").innerHTML = ls.o.map((x, i) => `<button class="opt" data-i="${i}" style="font-size:22px;font-weight:800">${esc(x)}</button>`).join("");
+    return;
+  }
   if (m === "h") {
     const w = pick(words());
     const o = mc(w, words(), "h");

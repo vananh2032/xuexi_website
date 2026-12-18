@@ -356,7 +356,7 @@ $("lsPlay").innerHTML = IC.spk.replace("<svg", '<svg style="width:52px;height:52
 $("mic").innerHTML = IC.mic;
 
 /* routing + level */
-const SK = ["phat-am", "tu-vung", "nghe", "noi", "doc", "viet", "hoi-thoai", "so-gio", "luong-tu"],
+const SK = ["phat-am", "tu-vung", "nghe", "noi", "doc", "viet", "hoi-thoai", "luong-tu"],
   SK2 = [...SK, "ngu-phap", "bo-thu", "kiem-tra"];
 const VIEWS = ["home", "bai-hoc", "ngu-phap", "bo-thu", "tro-choi", "kiem-tra", "ho-so", ...SK];
 function route() {

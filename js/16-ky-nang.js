@@ -1,4 +1,3 @@
-$("sgPlay").innerHTML = IC.spk.replace("<svg", `<svg style="width:52px;height:52px"`);
 /* Hai kỹ năng thêm: Số & giờ (nghe số, giờ, giá tiền, ngày tháng) và Lượng từ */
 const ZP = {零:"líng",一:"yī",二:"èr",两:"liǎng",三:"sān",四:"sì",五:"wǔ",六:"liù",七:"qī",八:"bā",九:"jiǔ",十:"shí",百:"bǎi",千:"qiān",点:"diǎn",分:"fēn",半:"bàn",刻:"kè",块:"kuài",毛:"máo",月:"yuè",号:"hào",星:"xīng",期:"qī",日:"rì",天:"tiān"};
 const ZD = "零一二三四五六七八九";
@@ -25,7 +24,7 @@ function zhNum(n) {
   }
   return s;
 }
-const hr = (h) => (h === 2 ? "两" : ZD[h]);
+const hr = (h) => (h === 2 ? "两" : zhNum(h));
 function mk(mode) {
   const lv = S.lv || 1, R = (a, b) => a + ((Math.random() * (b - a + 1)) | 0);
   if (mode === "n") {
@@ -63,37 +62,17 @@ function mk(mode) {
   while (alt.size < 4) alt.add(f(R(0, 1) ? M : R(1, 12), R(0, 1) ? D : R(1, 28)));
   return { h: zhNum(M) + "月" + zhNum(D) + "号", ans: f(M, D), o: shuf([...alt]), q: "Đó là ngày nào?" };
 }
-let sgM = "n", sg, sgOk = 0, sgN = 0, sgDone = false;
-function sgNew() {
-  clearTimeout(AT);
-  sgDone = false;
-  sg = mk(sgM);
-  $("sgFb").textContent = "";
-  $("sgReveal").textContent = "";
-  $("sgQ").textContent = sg.q;
-  $("sgOpts").innerHTML = sg.o.map((x, i) => `<button class="opt" data-i="${i}" style="font-size:22px;font-weight:800">${esc(x)}</button>`).join("");
+/* chế độ số/giờ/tiền/ngày trong kỹ năng Nghe */
+function lsNum(m) {
+  const q = mk(m);
+  return {
+    say: q.h,
+    ans: q.ans,
+    o: q.o,
+    q: q.q,
+    rev: `<span class="hz" style="font-size:40px;color:var(--ink)">${esc(q.h)}</span><br><b style="color:var(--red)">${esc(zpy(q.h))}</b>${q.note ? `<br><small>${esc(q.note)}</small>` : ""}`,
+  };
 }
-$("sgPlay").onclick = () => say(sg.h, rate);
-$("sgNext").onclick = () => { sgNew(); say(sg.h, rate); };
-$("sgOpts").onclick = (e) => {
-  const b = e.target.closest(".opt");
-  if (!b || sgDone) return;
-  sgDone = true;
-  sgN++;
-  const ok = sg.o[+b.dataset.i] === sg.ans;
-  if (ok) { sgOk++; gain(5); }
-  rnd("so-gio", ok);
-  b.classList.add(ok ? "ok" : "no");
-  [...$("sgOpts").children].find((x) => sg.o[+x.dataset.i] === sg.ans).classList.add("ok");
-  $("sgFb").className = "fb " + (ok ? "ok" : "no");
-  $("sgFb").textContent = ok ? "Chính xác!" : "Chưa đúng, nghe lại rồi so với đáp án nhé.";
-  $("sgReveal").innerHTML = `<span class="hz" style="font-size:40px;color:var(--ink)">${esc(sg.h)}</span><br><b style="color:var(--red)">${esc(zpy(sg.h))}</b>${sg.note ? `<br><small>${esc(sg.note)}</small>` : ""}`;
-  $("sgScore").textContent = `Đúng ${sgOk} / ${sgN}`;
-  autoNext(() => $("sgNext").click(), ok);
-};
-segs("sgMode", (d) => { sgM = d.m; sgNew(); });
-segs("sgRate", (d) => { rate = +d.r; });
-
 /* ---------- Lượng từ ---------- */
 const LT = {个:["ge","chung: người, đồ vật, quả"],本:["běn","quyển (sách, vở)"],杯:["bēi","cốc, ly"],只:["zhī","con (thú nhỏ), chiếc"],条:["tiáo","vật dài: cá, quần, sông"],张:["zhāng","tờ, vật phẳng: giấy, bàn, vé"],辆:["liàng","chiếc (xe)"],件:["jiàn","cái (áo, việc)"],瓶:["píng","chai"],家:["jiā","cửa hàng, công ty"],双:["shuāng","đôi (giày, đũa)"],把:["bǎ","vật có cán: ô, ghế, dao"],位:["wèi","vị (lịch sự: thầy cô, khách)"],碗:["wǎn","bát"],块:["kuài","miếng, cục"],口:["kǒu","người trong gia đình"],间:["jiān","gian (phòng)"],支:["zhī","cây (bút)"],台:["tái","máy (máy tính, TV)"]};
 const LN = [["书","shū","sách","本"],["茶","chá","trà","杯"],["咖啡","kāfēi","cà phê","杯"],["人","rén","người","个"],["苹果","píngguǒ","táo","个"],["猫","māo","mèo","只"],["狗","gǒu","chó","只"],["鱼","yú","cá","条"],["裤子","kùzi","quần","条"],["河","hé","sông","条"],["纸","zhǐ","giấy","张"],["桌子","zhuōzi","bàn","张"],["电影票","diànyǐngpiào","vé xem phim","张"],["车","chē","xe","辆"],["衣服","yīfu","áo quần","件"],["水","shuǐ","nước","瓶"],["商店","shāngdiàn","cửa hàng","家"],["鞋","xié","giày","双"],["雨伞","yǔsǎn","ô","把"],["椅子","yǐzi","ghế","把"],["老师","lǎoshī","giáo viên","位"],["米饭","mǐfàn","cơm","碗"],["蛋糕","dàngāo","bánh ngọt","块"],["房间","fángjiān","phòng","间"],["笔","bǐ","bút","支"],["电脑","diànnǎo","máy tính","台"]];
@@ -131,6 +110,5 @@ $("ltOpts").onclick = (e) => {
 };
 $("ltNext").onclick = ltNew;
 function skillShow(v) {
-  if (v === "so-gio" && !sg) sgNew();
   if (v === "luong-tu" && !lt) ltNew();
 }
