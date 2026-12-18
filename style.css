@@ -1090,3 +1090,7 @@ html.cute .ptabs button[aria-selected=true]{background:linear-gradient(170deg,#f
 .gcard b{font-size:18px}.gcard .gf{font-weight:800;color:var(--redd)}.gcard p{margin:0;font-size:14.5px;color:var(--mut)}
 .gcard .gex{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .gcard .gex .hz{font-size:20px}.gcard .gex i,.gcard .gex em{font-style:normal;font-size:13px;color:var(--mut)}
+/* màn hình rộng: nội dung rộng ra theo màn hình, bớt khoảng trống hai bên */
+.wrap{max-width:clamp(1240px,78vw,2000px)}
+@media(min-width:1800px){.hwide .hcard{min-height:440px}.hwide .hcard .htx h1{font-size:clamp(44px,3.2vw,64px)}}
+@media(min-width:1800px){.hwide .htx{max-width:min(900px,62%)}.hwide .hcard .htx h1{font-size:clamp(44px,2.8vw,60px)}}
