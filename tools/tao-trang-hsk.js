@@ -1,7 +1,6 @@
 /* Sinh các trang tĩnh danh sách từ từng cấp và sitemap.xml để Google tìm thấy trang:
-     hsk1.html … hsk4.html              theo chuẩn HSK 3.0 (hsk3.js, kèm chữ phải viết tay ở viet3.js)
-     hsk1-chuan-2.html … hsk4-chuan-2.html  theo chuẩn HSK 2.0 cũ (data.js)
-   Chạy lại mỗi khi sửa data.js, hsk3.js, viet3.js hoặc hanviet.js:
+     hsk1.html … hsk6.html   theo chuẩn HSK 3.0 (hsk3.js, kèm chữ phải viết tay ở viet3.js)
+   Chạy lại mỗi khi sửa hsk3.js, viet3.js hoặc hanviet.js:
 
      node tools/tao-trang-hsk.js
 
@@ -13,12 +12,10 @@ const vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://vananh2032.github.io/xuexi_website/";
 const ctx = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data.js"), "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "hanviet.js"), "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "hsk3.js"), "utf8"), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "viet3.js"), "utf8"), ctx);
-const H2 = ctx.window.HSK,
-  H3 = ctx.window.HSK3,
+const H3 = ctx.window.HSK3,
   HVW = ctx.window.HV_W || {},
   HVC = ctx.window.HV_C || {};
 /* âm Hán Việt: theo từ, nếu không có thì ghép từng chữ (giống hvRaw trong js/01-core.js) */
@@ -53,18 +50,16 @@ footer{color:var(--mut);font-size:13px;padding:40px 20px}
 .hwg b{font-size:26px;font-weight:500}.hwg small{color:var(--red);font-weight:600}
 @media(max-width:560px){th.hvh,td.hv{display:none}}`;
 
-const COUNT = { 1: 150, 2: 150, 3: 300, 4: 600 };
 /* HSK 3.0: số từ mới mỗi cấp và tổng cộng dồn theo đề cương */
-const NEW3 = { 1: 300, 2: 200, 3: 500, 4: 1000 },
-  CUM3 = { 1: 300, 2: 500, 3: 1000, 4: 2000 },
-  HWN = { 2: 100, 3: 250, 4: 400 };
+const NEW3 = { 1: 300, 2: 200, 3: 500, 4: 1000, 5: 1600, 6: 1800 },
+  CUM3 = { 1: 300, 2: 500, 3: 1000, 4: 2000, 5: 3600, 6: 5400 },
+  HWN = { 2: 100, 3: 250, 4: 400, 5: 550, 6: 700 };
 const files = [];
-const fname = (std, l) => (std === "3" ? `hsk${l}.html` : `hsk${l}-chuan-2.html`);
-for (const std of ["3", "2"])
-for (const lv of [1, 2, 3, 4]) {
-  const H = std === "3" ? H3 : H2,
-    me = fname(std, lv),
-    other = fname(std === "3" ? "2" : "3", lv);
+const std = "3";
+const fname = (std, l) => `hsk${l}.html`;
+for (const lv of [1, 2, 3, 4, 5, 6]) {
+  const H = H3,
+    me = fname(std, lv);
   const tops = H.T[lv] || [];
   const n = tops.reduce((a, t) => a + t.w.split(";").length, 0);
   const title =
@@ -134,10 +129,10 @@ ${t.w
 </head>
 <body>
 <header><a class="home" href="./"><img src="icons/icon-192.png" alt="">Chinh phục tiếng Trung</a>
-<nav class="lv" aria-label="Cấp độ">${[1, 2, 3, 4].map((l) => `<a href="${fname(std, l)}"${l === lv ? ' aria-current="page"' : ""}>HSK ${l}</a>`).join(" ")} <a href="${other}">${std === "3" ? "Chuẩn 2.0 cũ" : "Chuẩn 3.0 mới"}</a></nav></header>
+<nav class="lv" aria-label="Cấp độ">${[1, 2, 3, 4, 5, 6].map((l) => `<a href="${fname(std, l)}"${l === lv ? ' aria-current="page"' : ""}>HSK ${l}</a>`).join(" ")}</nav></header>
 <main>
 <h1>${esc(title)}</h1>
-<p class="lead">${std === "3" ? `Theo chuẩn HSK 3.0 (kỳ thi mới từ 13/12/2026), HSK ${lv} có ${NEW3[lv]} từ mới, cộng dồn từ cấp 1 là ${CUM3[lv]} từ${n !== NEW3[lv] ? ` (trang gộp ${NEW3[lv] - n} mục trùng cách viết nên còn ${n} dòng)` : ""}.${HWN[lv] ? ` Cấp này còn yêu cầu viết tay ${HWN[lv]} chữ, xem <a href="#viet-tay">danh sách bên dưới</a>.` : ""} Danh sách theo chuẩn 2.0 cũ vẫn ở <a href="${other}">trang này</a>.` : `HSK ${lv} gồm ${COUNT[lv]} từ theo danh sách HSK 2.0${n > COUNT[lv] ? `, trang thêm ${n - COUNT[lv]} từ thông dụng` : ""}. Từ 13/12/2026 kỳ thi dùng chuẩn 3.0, xem <a href="${other}">danh sách HSK ${lv} mới</a>.`} Các từ được chia theo chủ đề, đúng như các chặng trong lộ trình học của trang. Âm Hán Việt giúp người Việt đoán nghĩa và nhớ chữ nhanh hơn.</p>
+<p class="lead">Theo chuẩn HSK 3.0 (kỳ thi mới từ 13/12/2026), HSK ${lv} có ${NEW3[lv]} từ mới, cộng dồn từ cấp 1 là ${CUM3[lv]} từ${n !== NEW3[lv] ? ` (trang gộp ${NEW3[lv] - n} mục trùng cách viết nên còn ${n} dòng)` : ""}.${HWN[lv] ? ` Cấp này còn yêu cầu viết tay ${HWN[lv]} chữ, xem <a href="#viet-tay">danh sách bên dưới</a>.` : ""} Các từ được chia theo chủ đề, đúng như các chặng trong lộ trình học của trang. Âm Hán Việt giúp người Việt đoán nghĩa và nhớ chữ nhanh hơn.</p>
 <a class="cta" href="./?lv=${lv}#bai-hoc">Học HSK ${lv} miễn phí ngay</a>
 ${hwSec}
 ${sections}

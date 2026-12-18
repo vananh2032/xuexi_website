@@ -1,7 +1,7 @@
 {
   "name": "Chinh phục tiếng Trung",
   "short_name": "Tiếng Trung",
-  "description": "Học tiếng Trung kiểu trò chơi cho người Việt, từ số 0 đến HSK 4.",
+  "description": "Học tiếng Trung kiểu trò chơi cho người Việt, từ số 0 đến HSK 6.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

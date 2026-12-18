@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{if(localStorage.getItem('xuexi-cute')==='1')document.documentElement.classList.add('cute')}catch(e){}</script>
 <title>Chinh phục tiếng Trung</title>
-<meta name="description" content="Học tiếng Trung miễn phí kiểu trò chơi cho người Việt, từ con số 0 đến HSK 4 (chuẩn HSK 2.0): 1.200 từ vựng HSK có câu ví dụ, bảng pinyin, thứ tự nét chữ, luyện nghe nói đọc viết, ngữ pháp, hội thoại và đề thi thử chuẩn HSK.">
+<meta name="description" content="Học tiếng Trung miễn phí kiểu trò chơi cho người Việt, từ con số 0 đến HSK 6 (chuẩn HSK 3.0 mới): 5.400 từ vựng, 459 điểm ngữ pháp, bảng pinyin, thứ tự nét chữ, luyện nghe nói đọc viết, ngữ pháp, hội thoại và đề thi thử chuẩn HSK.">
 <meta name="theme-color" content="#c8281f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chinh phục tiếng Trung · Học từ số 0 đến HSK 4">
-<meta property="og:description" content="Học tiếng Trung như chơi game: bài học 5 phút, 1.200 từ HSK, viết chữ theo nét, thi thử chuẩn HSK.">
+<meta property="og:title" content="Chinh phục tiếng Trung · Học từ số 0 đến HSK 6">
+<meta property="og:description" content="Học tiếng Trung như chơi game: bài học 5 phút, 5.400 từ HSK 3.0, viết chữ theo nét, thi thử chuẩn HSK.">
 <meta property="og:image" content="https://vananh2032.github.io/xuexi_website/icons/og.png">
 <meta property="og:url" content="https://vananh2032.github.io/xuexi_website/">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218r">
+<link rel="stylesheet" href="style.css?v=20261218t">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     <a class="tlogo" href="#home"><svg><use href="#mascot"/></svg>Chinh phục</a>
     <form class="tsearch" id="topS" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="topQ" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa…" aria-label="Tìm từ vựng"></form>
     <div class="lv" id="lv" role="group" aria-label="Chọn cấp độ">
-      <button data-l="1">HSK 1</button><button data-l="2">HSK 2</button><button data-l="3">HSK 3</button><button data-l="4">HSK 4</button>
+      <button data-l="1">HSK 1</button><button data-l="2">HSK 2</button><button data-l="3">HSK 3</button><button data-l="4">HSK 4</button><button data-l="5">HSK 5</button><button data-l="6">HSK 6</button>
     </div>
     <div class="chips">
       <span class="chip" title="Chuỗi ngày học liên tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c4.6 0 7.5-3 7.5-7 0-3.7-2.4-5.9-3.8-8.1-.5 1.8-1.5 2.9-2.7 3.4.4-3.6-1-7-4-9.3.2 3.3-1.6 5.6-3.3 7.8C4.400 11.900 4.500 13.500 4.500 16c0 4 2.900 7 7.500 7z" fill="url(#gfl)"/><path d="M12 22c2.200 0 3.600-1.500 3.600-3.400 0-1.900-1.300-3-2.100-4.300-.4 1-1 1.500-1.700 1.800.1-1.700-.5-3.100-1.700-4.200 0 1.700-.9 2.700-1.600 3.700-.5.700-.4 1.500-.4 2.900C8.100 20.500 9.800 22 12 22z" fill="#ffe27a"/></svg><b id="cStreak">0</b><small>ngày</small></span>
@@ -137,13 +137,13 @@
       <div class="lgd"><span><i></i>chưa học</span><span><i style="background:color-mix(in srgb,var(--red) 16%,var(--card))"></i>đang học</span><span><i style="background:var(--red)"></i>đã nhớ</span></div>
     </div>
     <div id="bookRows"></div>
-    <p class="note">Bấm vào một ô để mở thẻ từ đó. Vở gồm toàn bộ khoảng 1.200 từ của danh sách HSK 2.0 cấp 1–4, chia theo chủ đề.</p>
+    <p class="note">Bấm vào một ô để mở thẻ từ đó. Vở gồm toàn bộ 5.400 từ của HSK 3.0 cấp 1–6, chia theo chủ đề.</p>
   </details></section>
  </div>
 
 
 </div>
-  <nav class="lvlinks" aria-label="Danh sách từ vựng theo cấp">Danh sách từ vựng có pinyin, nghĩa và Hán Việt: <a href="hsk1.html">HSK 1</a> · <a href="hsk2.html">HSK 2</a> · <a href="hsk3.html">HSK 3</a> · <a href="hsk4.html">HSK 4</a></nav>
+  <nav class="lvlinks" aria-label="Danh sách từ vựng theo cấp">Danh sách từ vựng có pinyin, nghĩa và Hán Việt: <a href="hsk1.html">HSK 1</a> · <a href="hsk2.html">HSK 2</a> · <a href="hsk3.html">HSK 3</a> · <a href="hsk4.html">HSK 4</a> · <a href="hsk5.html">HSK 5</a> · <a href="hsk6.html">HSK 6</a></nav>
 </main>
 
 <main id="v-phat-am" class="viewbox wrap view hide">
@@ -376,7 +376,6 @@
 
 <main id="v-bai-hoc" class="viewbox wrap view hide">
   <div class="vh"><div><h1 id="phT">Lộ trình HSK 1</h1><p>Mỗi cấp gồm các chặng theo chủ đề. Học từng bài nhỏ, rồi vượt ải cuối chặng (sai tối đa 2 câu) để sang chặng mới. Vượt ải cuối là bài thi thử đạt 60% sẽ mở cấp HSK tiếp theo.</p></div></div>
-  <div class="hsknote" role="note" id="stdNote"></div>
   <div class="pathwrap"><div class="path" id="path"></div><aside class="side" id="pside"></aside></div>
 </main>
 
@@ -403,7 +402,7 @@
   <section class="sec"><h2>Bộ thủ thường gặp</h2>
     <div class="radtools"><input class="search" id="radQ" type="search" placeholder="Tìm bộ thủ, tên Hán Việt hoặc nghĩa…" aria-label="Tìm bộ thủ"><a class="btn" href="#tro-choi" id="radPlay">Chơi lắp ghép bộ thủ</a></div>
     <div class="rads" id="rads"></div>
-    <p class="note">Có 214 bộ thủ truyền thống; đây là các bộ gặp nhiều nhất trong từ vựng HSK 1–4. Bấm vào chữ ví dụ để nghe.</p>
+    <p class="note">Có 214 bộ thủ truyền thống; đây là các bộ gặp nhiều nhất trong từ vựng HSK 1–6. Bấm vào chữ ví dụ để nghe.</p>
   </section>
 </main>
 
@@ -476,15 +475,11 @@
   <section class="ptab" data-pt="cd" hidden>
     <div class="pgrid">
       <div class="panel"><h3>Giao diện &amp; học tập</h3>
-      <div class="setrow"><button class="btn" id="plAgain">Làm bài xếp lớp</button><button class="btn" id="hvB"></button><button class="btn hide" id="hideMe"></button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
-        <h3 class="sub3">Chuẩn HSK đang học</h3>
-      <div class="seg" id="stdSeg" role="group" aria-label="Chọn chuẩn HSK"><button data-std="3">HSK 3.0 (mới)</button><button data-std="2">HSK 2.0 (cũ)</button></div>
-      <p class="note" id="stdInfo"></p>
-    
+      <div class="setrow"><button class="btn" id="plAgain">Làm bài xếp lớp</button><button class="btn" id="hvB">Âm Hán Việt</button><button class="btn hide" id="hideMe">Bảng xếp hạng</button><button class="btn p hide" id="installB">Cài như ứng dụng</button></div>
       </div>
       <div class="panel"><h3>Giọng đọc tiếng Trung</h3>
       <div class="setrow"><select class="search" id="voiceSel" aria-label="Chọn giọng đọc" style="margin:0;flex:1 1 220px"></select><button class="btn" id="voiceTest">Nghe thử</button><button class="btn" id="voiceHelpB">Cách cài giọng</button></div>
-      <div class="setrow" style="margin-top:10px"><button class="btn" id="recB"></button></div>
+      <div class="setrow" style="margin-top:10px"><button class="btn" id="recB">Giọng đọc từ vựng</button></div>
       <div class="setrow" style="margin-top:10px"><label class="tlab" style="flex:1 1 220px">Độ to giọng người <input type="range" id="recVol" min="20" max="100" step="5" aria-label="Độ to giọng người so với giọng máy" style="flex:1"></label><button class="btn" id="recVolTest">Nghe so sánh</button></div>
       
       <p class="note" id="voiceSt"></p>
@@ -494,7 +489,7 @@
       <div class="setrow" style="margin-top:10px"><button class="btn" id="remNotif">Bật thông báo nhắc học</button></div><p class="note" id="remNotifSt"></p>
       </div>
       <div class="panel"><h3>Sao lưu tiến độ</h3>
-      <div class="setrow"><button class="btn" id="bkOut">Sao lưu tiến độ</button><button class="btn" id="bkIn">Khôi phục từ tệp</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+      <div class="setrow"><button class="btn" id="bkOut">Sao lưu tiến độ</button><button class="btn" id="bkIn">Khôi phục từ tệp</button><input type="file" id="bkFile" accept=".json,application/json" hidden aria-label="Chọn tệp sao lưu tiến độ"></div>
       
     </div>
     </div>
@@ -520,7 +515,7 @@
     <h2 id="regT">Đăng ký miễn phí để học tiếp</h2>
     <p id="regWhy" class="regWhy"></p>
     <ul>
-      <li>Mở toàn bộ lộ trình HSK 1–4, luyện nghe nói đọc viết, ngữ pháp, trò chơi và thi thử</li>
+      <li>Mở toàn bộ lộ trình HSK 1–6, luyện nghe nói đọc viết, ngữ pháp, trò chơi và thi thử</li>
       <li>Tiến độ học thử được giữ nguyên và gộp vào tài khoản</li>
       <li>Học tiếp đúng chỗ trên điện thoại hay máy tính khác</li>
     </ul>
@@ -531,35 +526,33 @@
 </div>
 <div class="toast hide" id="toast" role="status"></div>
 
-<script src="data.js?v=20261218r"></script>
-<script src="vidu.js?v=20261218r"></script>
-<script src="nguphap.js?v=20261218r"></script>
-<script src="hanviet.js?v=20261218r"></script>
-<script src="hsk3.js?v=20261218r"></script>
-<script src="nguphap3.js?v=20261218r"></script>
-<script src="viet3.js?v=20261218r"></script>
-<script src="pinyin-zi.js?v=20261218r"></script>
-<script src="audio/list.js?v=20261218r"></script>
-<script src="config.js?v=20261218r"></script>
-<script src="js/01-core.js?v=20261218r"></script>
-<script src="js/02-skills.js?v=20261218r"></script>
-<script src="js/03-extras.js?v=20261218r"></script>
-<script src="js/03b-cute.js?v=20261218r"></script>
-<script src="js/03c-sandhi.js?v=20261218r"></script>
-<script src="js/03d-pinyin.js?v=20261218r"></script>
-<script src="js/04-lessons.js?v=20261218r"></script>
-<script src="js/05-grammar.js?v=20261218r"></script>
-<script src="js/06-games.js?v=20261218r"></script>
-<script src="js/07-tests.js?v=20261218r"></script>
-<script src="js/08-dialogues.js?v=20261218r"></script>
-<script src="js/09-account.js?v=20261218r"></script>
-<script src="js/10-tools.js?v=20261218r"></script>
-<script src="js/11-tonegame.js?v=20261218r"></script>
-<script src="js/12-main.js?v=20261218r"></script>
-<script src="js/13-them.js?v=20261218r"></script>
-<script src="js/14-dangky.js?v=20261218r"></script>
-<script src="js/15-chuan.js?v=20261218r"></script>
-<script src="js/16-thi3.js?v=20261218r"></script>
-<script src="js/16-ky-nang.js?v=20261218r"></script>
+<script src="data.js?v=20261218t"></script>
+<script src="vidu.js?v=20261218t"></script>
+<script src="hanviet.js?v=20261218t"></script>
+<script src="hsk3.js?v=20261218t"></script>
+<script src="nguphap3.js?v=20261218t"></script>
+<script src="viet3.js?v=20261218t"></script>
+<script src="pinyin-zi.js?v=20261218t"></script>
+<script src="audio/list.js?v=20261218t"></script>
+<script src="config.js?v=20261218t"></script>
+<script src="js/01-core.js?v=20261218t"></script>
+<script src="js/02-skills.js?v=20261218t"></script>
+<script src="js/03-extras.js?v=20261218t"></script>
+<script src="js/03b-cute.js?v=20261218t"></script>
+<script src="js/03c-sandhi.js?v=20261218t"></script>
+<script src="js/03d-pinyin.js?v=20261218t"></script>
+<script src="js/04-lessons.js?v=20261218t"></script>
+<script src="js/05-grammar.js?v=20261218t"></script>
+<script src="js/06-games.js?v=20261218t"></script>
+<script src="js/07-tests.js?v=20261218t"></script>
+<script src="js/08-dialogues.js?v=20261218t"></script>
+<script src="js/09-account.js?v=20261218t"></script>
+<script src="js/10-tools.js?v=20261218t"></script>
+<script src="js/11-tonegame.js?v=20261218t"></script>
+<script src="js/12-main.js?v=20261218t"></script>
+<script src="js/13-them.js?v=20261218t"></script>
+<script src="js/14-dangky.js?v=20261218t"></script>
+<script src="js/16-thi3.js?v=20261218t"></script>
+<script src="js/16-ky-nang.js?v=20261218t"></script>
 </body>
 </html>

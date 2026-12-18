@@ -165,7 +165,7 @@ function pathRender() {
   const lv = S.lv,
     st = stages(lv);
   $("phT").textContent = "Lộ trình HSK " + lv;
-  const map = `<div class="panel"><h3>Bản đồ 4 cấp</h3><div class="lvmap">${[1, 2, 3, 4].map((l) => `<button data-golv="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "pass" : lvOpen(l) ? "" : "lk"}"><span class="hz">${["", "一", "二", "三", "四"][l]}</span><b>HSK ${l}</b><small>${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</small></button>`).join("")}</div></div>`;
+  const map = `<div class="panel"><h3>Bản đồ 6 cấp</h3><div class="lvmap">${LVS.map((l) => `<button data-golv="${l}" class="${l === lv ? "on" : ""} ${lvPassed(l) ? "pass" : lvOpen(l) ? "" : "lk"}"><span class="hz">${["", "一", "二", "三", "四", "五", "六"][l]}</span><b>HSK ${l}</b><small>${lvPassed(l) ? "Đã vượt" : lvOpen(l) ? "Đang mở" : "Đang khóa"}</small></button>`).join("")}</div></div>`;
   if (!lvOpen(lv)) {
     $("path").innerHTML =
       `<div class="lockbox"><div class="lk hz">锁</div><h2>HSK ${lv} đang khóa</h2><p>Vượt ải cuối của HSK ${lv - 1}, tức bài thi thử đạt từ 60%, để mở lộ trình này. Các phần luyện tập, trò chơi và thi thử vẫn dùng tự do.</p><div class="cta2"><button class="btn p big" data-gotest="${lv - 1}">Thi ải cuối HSK ${lv - 1}</button><button class="btn big" data-golv="${lv - 1}">Quay lại HSK ${lv - 1}</button></div></div>`;
@@ -200,7 +200,7 @@ function pathRender() {
           cupNode(lv, ti);
     });
   });
-  h += `<div class="node final ${cur < 0 ? "cur" : ""}" style="--x:0">${cur < 0 ? '<div class="bub">Ải cuối!</div>' : ""}<button class="n hz" data-gotest="${lv}">考</button><b>Ải cuối: Thi thử HSK ${lv}</b><small>${S.test[lv] != null ? "Điểm cao nhất " + S.test[lv] + "%" + (lvPassed(lv) ? " · Đã vượt" : "") : lv < 4 ? "Đạt 60% để mở HSK " + (lv + 1) : "Đạt 60% để hoàn thành lộ trình"}</small></div>`;
+  h += `<div class="node final ${cur < 0 ? "cur" : ""}" style="--x:0">${cur < 0 ? '<div class="bub">Ải cuối!</div>' : ""}<button class="n hz" data-gotest="${lv}">考</button><b>Ải cuối: Thi thử HSK ${lv}</b><small>${S.test[lv] != null ? "Điểm cao nhất " + S.test[lv] + "%" + (lvPassed(lv) ? " · Đã vượt" : "") : lv < 6 ? "Đạt 60% để mở HSK " + (lv + 1) : "Đạt 60% để hoàn thành lộ trình"}</small></div>`;
   $("path").innerHTML = h;
   const doneN = st.filter(nodeDone).length,
     starN = st.reduce((a, n) => a + (S.les[n.k] || 0), 0),
