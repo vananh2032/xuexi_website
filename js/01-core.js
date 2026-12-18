@@ -505,7 +505,7 @@ function dash() {
   } catch (e) {}
   $("sGates").textContent = g;
   $("sideLv").textContent = "HSK " + lv + " · " + S.xp + " XP";
-  $("kVoc").textContent = W[lv].length + " từ HSK " + lv;
+  if ($("kVoc")) $("kVoc").textContent = W[lv].length + " từ HSK " + lv;
   const ti = nn ? nn.ti : Math.max(0, TOP[lv].length - 1),
     tn = st.filter((n) => n.ti === ti),
     dn = tn.filter(nodeDone).length,
